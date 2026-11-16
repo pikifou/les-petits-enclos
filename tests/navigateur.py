@@ -10,7 +10,8 @@ async def main():
     async with async_playwright() as p:
         browser=await p.chromium.launch()
         ctx=await browser.new_context(viewport={'width':390,'height':844},locale='fr-FR',has_touch=True)
-        await ctx.add_init_script("const seed=sessionStorage.getItem('testseed');if(seed){localStorage.setItem('les-petits-enclos.v1',seed);sessionStorage.removeItem('testseed');}")
+        # L'intro de l'histoire est vérifiée dans histoire.py : ici, elle est déjà vue.
+        await ctx.add_init_script("const seed=sessionStorage.getItem('testseed');if(seed){localStorage.setItem('les-petits-enclos.v1',JSON.stringify(Object.assign({introSeen:true},JSON.parse(seed))));sessionStorage.removeItem('testseed');}else if(!localStorage.getItem('les-petits-enclos.v1'))localStorage.setItem('les-petits-enclos.v1','{\"introSeen\":true}')")
         page=await ctx.new_page();errors=[]
         page.set_default_timeout(8000)
         page.on('pageerror',lambda e:errors.append(str(e)))

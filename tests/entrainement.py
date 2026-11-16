@@ -11,6 +11,8 @@ async def drag(page,a,b):
 async def main():
  async with async_playwright() as p:
   browser=await p.chromium.launch();ctx=await browser.new_context(viewport={'width':390,'height':844},locale='fr-FR',has_touch=True)
+  # L'intro de l'histoire est vérifiée dans histoire.py : ici, elle est déjà vue.
+  await ctx.add_init_script("if(!localStorage.getItem('les-petits-enclos.v1'))localStorage.setItem('les-petits-enclos.v1','{\"introSeen\":true}')")
   page=await ctx.new_page();page.set_default_timeout(8000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto(URL);await page.locator('#training').click();assert await page.locator('#trainingTry').count()==0
   dims=[(1,4)]*5+[(4,1),(2,4),(4,2)]+[(3,4)]*2+[(5,5)]*4+[(4,4)]

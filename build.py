@@ -14,6 +14,8 @@ for file in (ROOT / 'pwa').iterdir(): shutil.copy2(file, OUT / file.name)
 shutil.copy2(ROOT / 'ludi.json', OUT / 'ludi.json')
 (OUT / '.nojekyll').touch()
 files = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob('*') if p.is_file())
+# Les petites vidéos de l'histoire ne sont pas mises en cache : lues par morceaux au réseau, sinon l'image fixe.
+cached = [f for f in files if '/cine/' not in '/'+f]
 digest = hashlib.sha256(b''.join((OUT/f).read_bytes() for f in files)).hexdigest()[:12]
 worker = """const CACHE = 'enclos-HASH';
 const FILES = LIST;
@@ -21,6 +23,7 @@ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('enclos-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;
+  if(new URL(event.request.url).pathname.includes('/cine/'))return;
   event.respondWith(caches.open(CACHE).then(async cache=>{
     const url = new URL(event.request.url);
     const key = event.request.mode==='navigate' ? new URL('index.html',self.registration.scope).href : url.href;
@@ -28,7 +31,7 @@ self.addEventListener('fetch',event=>{
     return cached||fetch(event.request);
   }));
 });
-""".replace('HASH',digest).replace('LIST',json.dumps(['./']+files))
+""".replace('HASH',digest).replace('LIST',json.dumps(['./']+cached))
 (OUT / 'sw.js').write_text(worker,encoding='utf-8')
 (OUT / 'index.html').touch()
 print(f'{len(files)} fichiers, cache {digest}')

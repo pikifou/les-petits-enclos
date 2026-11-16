@@ -22,6 +22,7 @@
     <nav class="topbar"><span class="brand">ludiworld <i aria-hidden="true">✳</i></span><div><button id="language" class="small">EN</button><button id="sound" class="small" aria-label="Son">♪</button><button id="help" class="small" aria-label="Règles">?</button></div></nav>
     <section id="home" class="screen">
       <header class="title"><p data-t="eyebrow">Une aventure de logique</p><h1 data-t="title">Les Petits<br>Enclos</h1></header>
+      <div id="fini" class="fini" hidden><button id="finiBadge" class="fini-badge"><span class="fini-seal" aria-hidden="true">✓</span><strong data-t="finiMark">Fini</strong></button><span id="complet" class="complet"></span></div>
       <div class="story"><img class="boy" src="assets/berger.webp" alt=""><p data-t="story">Viens avec moi ! On traverse cinq mondes pour aider chaque animal à trouver sa place.</p></div>
       <button id="training" class="training-entry"><span class="training-symbol" aria-hidden="true">✦</span><span><strong data-t="training">Entraînement</strong><small id="trainingSummary"></small></span><b id="trainingCount"></b></button>
       <button id="continue" class="primary"></button><p id="total" class="total"></p>
@@ -46,6 +47,7 @@
   <dialog id="victory"><img class="victory-boy" src="assets/berger.webp" alt=""><h2 id="winTitle"></h2><div id="winStars" class="stars win-stars"></div><p id="winScore"></p><p id="winText"></p><div id="winHeads" class="win-heads"></div><button id="next" class="primary" data-t="next">Continuer</button><button id="winMap" class="text-button" data-t="worlds">Les cinq mondes</button><button id="replay" class="text-button" data-t="reset">Reprendre</button></dialog>
   <dialog id="pause"><h2 data-t="pause">Petite pause</h2><p data-t="paused">Ta grille est gardée.</p></dialog>
   <dialog id="mistake" class="rule-sheet" aria-labelledby="errorTitle" aria-describedby="errorRule"><span class="mistake-sign" aria-hidden="true">!</span><h2 id="errorTitle" data-t="errorTitle">Regarde la règle</h2><p id="errorMessage"></p><div id="errorDrawing" aria-hidden="true"></div><p id="errorRule"></p><button id="ackError" class="primary" data-t="errorOK">J’ai compris</button></dialog>
+  <div id="cine" hidden><div class="cadre"><video playsinline muted preload="none"></video><img src="assets/histoire-debut.webp" loading="lazy" alt=""><h2></h2><div class="txt"><p class="l1"></p><p class="l2"></p><button type="button" class="go primary"></button></div><button type="button" class="passer"></button></div></div>
   <noscript>Active JavaScript pour jouer. / Enable JavaScript to play.</noscript>
 </body>
 </html>

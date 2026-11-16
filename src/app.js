@@ -48,6 +48,19 @@
     errorAllRules:'One animal per row, column and enclosure. Animals cannot touch, even at a corner.',
     errorNoFinish:'This place would stop you settling all the animals while following the rules.'
   });
+  // L'histoire : les animaux se sont échappés, le berger les ramène ; la fin quand les cinq mondes sont rangés.
+  Object.assign(texts.fr, {
+    story:'Viens avec moi ! Les animaux se sont échappés. On traverse cinq mondes pour aider chacun à retrouver sa place.',
+    intro1:'Oh non ! Les barrières se sont ouvertes : les animaux des cinq mondes se sont échappés !',intro2:'Aide le petit berger à ramener chaque animal dans son enclos.',introGo:'C’est parti !',
+    end1:'Tous les animaux sont rentrés !',end2:'Dans les cinq mondes, chacun a retrouvé sa place. Merci de ton aide !',endTitle:'Fin',endGo:'Continuer',skip:'Passer',
+    finiMark:'Fini',finiReplay:'Revoir la fin',complet:'{n} / 600 étoiles',storyReplay:'Revoir le début de l’histoire'
+  });
+  Object.assign(texts.en, {
+    story:'Come with me! The animals ran away. Let’s travel through five worlds and help each one find its place again.',
+    intro1:'Oh no! The gates came open: the animals of the five worlds ran away!',intro2:'Help the little shepherd bring every animal back to its enclosure.',introGo:'Let’s go!',
+    end1:'All the animals are home!',end2:'In all five worlds, everyone has found their place again. Thank you for your help!',endTitle:'The End',endGo:'Continue',skip:'Skip',
+    finiMark:'Finished',finiReplay:'Watch the ending again',complet:'{n} / 600 stars',storyReplay:'Watch the start of the story again'
+  });
   const KEY = 'les-petits-enclos.v1';
   let saved;
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
@@ -60,7 +73,7 @@
   const bestStars = {};
   if (saved.bestStars && typeof saved.bestStars === 'object') for (let id=1;id<=200;id++) if ([1,2,3].includes(saved.bestStars[id])) bestStars[id]=saved.bestStars[id];
   let paused = false, wrapping = false, won = false, mode = 'home', shownWorld = 0, audio;
-  let training = null;
+  let training = null, introSeen = saved.introSeen === true;
   const storedTraining=Training.migrate(saved.training);
   const trainingProgress={version:Training.version,completed:[...new Set((Array.isArray(storedTraining.completed)?storedTraining.completed:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<Training.steps.length))],session:storedTraining.session||null};
   let notice = null, noticeTimer, effectTimers = [], lastCount = -1, lastStars = -1;
@@ -74,7 +87,7 @@
   if (kit?.inLauncher()) document.body.classList.add('embedded');
   const headFile = (w, head, id=training?1:current) => `assets/${w.id}-${(head + (id-1)%8)%8}.webp`;
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({version:1,lang,sound,current:adventureCurrent,completed:[...completed],bestStars,records,training:trainingProgress})); }
+    try { localStorage.setItem(KEY, JSON.stringify({version:1,lang,sound,current:adventureCurrent,completed:[...completed],bestStars,records,training:trainingProgress,introSeen})); }
     catch { $('feedback').textContent = t('saveError'); }
   }
   function remember() {
@@ -83,6 +96,36 @@
     save();
   }
   function clearTap() { pendingTap = null; }
+  // Fini quand les 200 enclos (les cinq mondes) sont rangés ; complet = étoiles gagnées sur les 600 possibles.
+  const starTotal = () => Object.values(bestStars).reduce((sum,n)=>sum+n,0);
+  function reportState() {
+    if (completed.size===200) kit?.fini();
+    if (starTotal()>0) kit?.complet(starTotal()/600);
+  }
+  // L'histoire : une petite vidéo si elle est là, puis l'image fixe avec le texte et un bouton.
+  // Sans vidéo (hors ligne, mouvement réduit, fichier manquant) : directement l'image et le texte.
+  const CINE = {
+    intro:{video:'assets/cine/intro.mp4',image:'assets/histoire-debut.webp',title:null,l1:'intro1',l2:'intro2',go:'introGo'},
+    fin:{video:'assets/cine/fin.mp4',image:'assets/histoire-fin.webp',title:'endTitle',l1:'end1',l2:'end2',go:'endGo'}
+  };
+  function cinematic(name, then) {
+    const c=CINE[name], box=$('cine'), video=box.querySelector('video'), img=box.querySelector('img'), h2=box.querySelector('h2');
+    cancelGesture(); clearTap(); closeDialogs();
+    h2.textContent=c.title?t(c.title):''; h2.hidden=!c.title;
+    box.querySelector('.l1').textContent=t(c.l1); box.querySelector('.l2').textContent=t(c.l2);
+    box.querySelector('.go').textContent=t(c.go); box.querySelector('.passer').textContent=t('skip');
+    img.src=c.image; box.classList.remove('texte'); box.dataset.scene=name; box.hidden=false;
+    const showText=()=>{video.pause();box.classList.add('texte');box.querySelector('.go').focus({preventScroll:true});};
+    video.onended=showText; video.onerror=showText;
+    if(c.video&&!reducedMotion&&navigator.onLine!==false){video.hidden=false;video.src=c.video;const p=video.play();if(p&&p.catch)p.catch(showText);}
+    else {video.hidden=true;video.removeAttribute('src');showText();}
+    box.querySelector('.go').onclick=()=>{video.onerror=null;video.onended=null;video.pause();video.removeAttribute('src');video.load();box.hidden=true;if(then)then();};
+    box.querySelector('.passer').onclick=showText;
+  }
+  function withIntro(action) {
+    if(introSeen){action();return;}
+    introSeen=true;save();cinematic('intro',action);
+  }
   function tone(kind='place') {
     if (!sound) return;
     try {
@@ -155,8 +198,11 @@
     backdrop(worlds[0]); translate();
     const resume = Number.isInteger(saved.current) && saved.current>=1 && saved.current<=unlocked() && !completed.has(saved.current) ? saved.current : unlocked();
     $('continue').textContent=completed.size===200?t('worlds'):completed.size || records[resume] ? `${t('resume')} ${resume}`:t('start');
-    $('continue').onclick=()=>completed.size===200?openWorld(4):loadLevel(resume);
+    $('continue').onclick=()=>completed.size===200?openWorld(4):withIntro(()=>loadLevel(resume));
     $('total').textContent=`${completed.size} / 200 ${t('solved')}`;
+    $('fini').hidden=completed.size!==200;
+    $('complet').innerHTML=`<span aria-hidden="true">★</span> ${t('complet').replace('{n}',starTotal())}`;
+    $('finiBadge').setAttribute('aria-label',`${t('finiMark')}. ${t('finiReplay')}`);$('finiBadge').title=t('finiReplay');
     $('trainingSummary').textContent=t(trainingProgress.completed.length===Training.steps.length?'trainingReplay':trainingProgress.session?'trainingResume':'trainingIntro');
     $('trainingCount').textContent=`${trainingProgress.completed.length} / ${Training.steps.length}`;
     $('worlds').replaceChildren();
@@ -315,9 +361,14 @@
     if(report) {
       const first=!completed.has(current); completed.add(current); bestStars[current]=Math.max(bestStars[current]||0,S.stars(state.errors)); remember();
       if(first) { kit?.progress('enclos_termines',completed.size);kit?.progress('dernier_niveau_termine',current);kit?.score('enclos_termines',completed.size,{better:'higher'}); }
-      kit?.checkpoint('fin-enclos'); tone('win');
+      reportState(); kit?.checkpoint('fin-enclos'); tone('win');
+      // Les cinq mondes viennent d'être rangés : la fin de l'histoire, puis l'écran de victoire de la grille.
+      if(first&&completed.size===200&&!paused){cinematic('fin',()=>{if(mode==='play'&&won)showVictory();});return;}
     }
     if(paused) return;
+    showVictory();
+  }
+  function showVictory() {
     const all=completed.size===200, chapter=current%40===0&&current<200;
     $('winTitle').textContent=t(all?'finished':'won'); $('winText').textContent=t(all?'finishedText':chapter?'chapter':'winText');
     $('winStars').innerHTML=starMarkup(S.stars(state.errors));$('winStars').setAttribute('aria-label',`${S.stars(state.errors)} ${t('stars')}`);$('winScore').textContent=errorText(state.errors);
@@ -442,9 +493,14 @@
   $('starHelp').onclick=()=>info(t('starTitle'),`<div class="stars star-example">${starMarkup(3)}</div><p>${t('starRules')}</p>`,t('starNote'));
   $('language').onclick=()=>{clearTap();lang=lang==='fr'?'en':'fr';save();if(mode==='home')showHome();else{translate();$('worldName').textContent=world[lang];render();if(won){closeDialogs();celebrate(false);}}};
   $('sound').onclick=()=>{sound=!sound;save();translate();renderTraining();tone();};
+  $('finiBadge').onclick=()=>cinematic('fin');
+  const storyButton=document.querySelector('#home .story');
+  storyButton.setAttribute('role','button');storyButton.tabIndex=0;
+  storyButton.onclick=()=>cinematic('intro');
+  storyButton.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();cinematic('intro');}};
   $('training').onclick=()=>{
     const session=trainingProgress.session,index=Number.isInteger(session?.index)?session.index:0;
-    startTraining(trainingProgress.completed.length===Training.steps.length?0:session?.done?Math.min(index+1,Training.steps.length-1):index,true);
+    withIntro(()=>startTraining(trainingProgress.completed.length===Training.steps.length?0:session?.done?Math.min(index+1,Training.steps.length-1):index,true));
   };
   $('trainingNext').onclick=()=>{if(!training?.done||wrapping)return;if(training.index===Training.steps.length-1)loadLevel(unlocked());else startTraining(training.index+1,false);};
   $('next').onclick=()=>{if(!wrapping)loadLevel(current+1);};$('winMap').onclick=showHome;
@@ -464,6 +520,7 @@
   };
   window.addEventListener('resize',()=>{if(training)requestAnimationFrame(positionGuide);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);});
   showHome();
+  reportState();
   const requested=Number(new URLSearchParams(location.search).get('level'));
   let practice=Number(new URLSearchParams(location.search).get('practice'));
   if(saved.training?.version===3&&practice===saved.training.session?.index+1&&practice>2)practice--;

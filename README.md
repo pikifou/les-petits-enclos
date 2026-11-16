@@ -19,12 +19,16 @@ Un placement incorrect est signalé immédiatement et ne reste pas sur la grille
 
 Dans le premier monde (niveaux 1 à 40), une erreur affiche la règle dans un panneau en bas, à confirmer avec « J’ai compris ». Le plateau reste net et visible, avec la tentative et la ligne, colonne ou zone concernée. Les indices s’affichent aussi sous le plateau. Ensuite, les erreurs restent visibles sept secondes. Rester appuyé ne pose aucun animal : ce geste sert seulement à tracer des croix en glissant.
 
+## Histoire
+
+Au premier départ (aventure ou entraînement), une courte intro : les barrières se sont ouvertes et les animaux des cinq mondes se sont échappés ; le petit berger va les ramener. Quand les 200 enclos sont rangés, la fin : tous les animaux sont rentrés. Chaque scène montre une petite vidéo (`assets/cine/`, lue au réseau, jamais mise en cache), puis une image fixe avec le texte et un bouton ; « Passer » arrête la vidéo. Hors ligne ou avec le mouvement réduit, l’image et le texte s’affichent directement. L’accueil montre alors la marque « Fini » (un sceau coché, qui rejoue la fin) et les étoiles gagnées sur 600. Le kit Ludiworld reçoit `fini()` et `complet(étoiles / 600)`. Toucher le berger de l’accueil rejoue l’intro.
+
 ## Développement
 
 `python build.py` construit `docs/`, publié par GitHub Pages. Servir ce dossier avec un serveur HTTP pour tester le service worker. Le jeu fonctionne seul et dans Ludiworld. Aucun service extérieur, aucune dépendance JavaScript.
 
 `node --test tests/*.test.cjs` vérifie la logique, les identités et les placements. `python tests/navigateur.py` vérifie les gestes et le mode hors ligne sur un serveur local. `python tests/retours.py` vérifie les retours d’erreur, les étoiles, l’appui long souris/tactile et les dispositions portrait/paysage. Ces scripts visent par défaut le port 7374 ; `ENCLOS_URL` permet de viser une autre adresse.
 
-`python tests/entrainement.py` parcourt les quinze exercices avec les vrais gestes, les démonstrations automatiques, les cibles contrôlées, les croix d’élimination, la reprise et la sauvegarde séparée de l’aventure. `python tests/regles-visibles.py` vérifie que règle et plateau sont visibles ensemble sur cinq formats d’écran.
+`python tests/entrainement.py` parcourt les quinze exercices avec les vrais gestes, les démonstrations automatiques, les cibles contrôlées, les croix d’élimination, la reprise et la sauvegarde séparée de l’aventure. `python tests/regles-visibles.py` vérifie que règle et plateau sont visibles ensemble sur cinq formats d’écran. `python tests/histoire.py` vérifie l’intro, la fin au 200e enclos, la marque « Fini » et le mode sans vidéo.
 
-Illustrations créées avec l’outil intégré de génération d’images, dans la direction artistique de Ludiworld.
+Illustrations créées avec l’outil intégré de génération d’images, dans la direction artistique de Ludiworld. Images et vidéos de l’histoire faites avec Higgsfield (Nano Banana Pro, Seedance 2.5), sans son.
