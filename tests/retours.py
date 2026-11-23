@@ -12,7 +12,7 @@ async def hold(page,cell,ms=960):
  b=await page.locator(f'[data-cell="{cell}"]').bounding_box();await page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2);await page.mouse.down();await page.wait_for_timeout(ms)
 async def main():
  async with async_playwright() as p:
-  browser=await p.chromium.launch();ctx=await browser.new_context(viewport={'width':390,'height':844},locale='fr-FR',has_touch=True)
+  browser=await p.chromium.launch(args=['--mute-audio']);ctx=await browser.new_context(viewport={'width':390,'height':844},locale='fr-FR',has_touch=True)
   page=await ctx.new_page();page.set_default_timeout(8000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto(URL+'?level=1');await page.locator('#board').wait_for()
   assert await page.locator('#stars .earned').count()==3

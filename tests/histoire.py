@@ -15,7 +15,7 @@ async def solve(page,level):
         await page.locator(f'[data-cell="{r*n+c}"]').dblclick(delay=60);await page.wait_for_timeout(380)
 async def main():
     async with async_playwright() as p:
-        browser=await p.chromium.launch()
+        browser=await p.chromium.launch(args=['--mute-audio'])
         for name,view in [('telephone',{'width':390,'height':844}),('tablette',{'width':1024,'height':768})]:
             ctx=await browser.new_context(viewport=view,locale='fr-FR',has_touch=True)
             await ctx.add_init_script(SEED)

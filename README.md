@@ -23,12 +23,18 @@ Dans le premier monde (niveaux 1 à 40), une erreur affiche la règle dans un pa
 
 Au premier départ (aventure ou entraînement), une courte intro : les barrières se sont ouvertes et les animaux des cinq mondes se sont échappés ; le petit berger va les ramener. Quand les 200 enclos sont rangés, la fin : tous les animaux sont rentrés. Chaque scène montre une petite vidéo (`assets/cine/`, lue au réseau, jamais mise en cache), puis une image fixe avec le texte et un bouton ; « Passer » arrête la vidéo. Hors ligne ou avec le mouvement réduit, l’image et le texte s’affichent directement. L’accueil montre alors la marque « Fini » (un sceau coché, qui rejoue la fin) et les étoiles gagnées sur 600. Le kit Ludiworld reçoit `fini()` et `complet(étoiles / 600)`. Toucher le berger de l’accueil rejoue l’intro.
 
+## Son
+
+Le son se règle dans Ludiworld, pour toute la maison (kit 0.5, `Ludi.onSon`) : la musique et les bruitages sont allumés au départ. Les deux boutons en haut (une note, un haut-parleur) coupent ou remettent chacun sa part, pour tout Ludiworld ; coupé, l’icône est barrée. Ouvert seul, le réglage reste sur l’appareil. Le jeu n’a pas de voix : le réglage « voix » n’a rien à piloter ici.
+
+Trois musiques douces en boucle (`assets/musique/`, faites avec ElevenLabs Music, sans voix) : `maison` pour l’accueil et l’histoire, `bois` pour les mondes 1 et 2 et l’entraînement, `prairie` pour les mondes 3 à 5. `src/musique.js` les lit par Web Audio : la boucle fond ses quatre premières secondes dans sa fin. La musique démarre au premier geste, s’arrête quand le jeu est caché ou mis en pause par Ludiworld, et reprend quand il revient. Elle est dans le cache hors ligne. Les bruitages (animal posé, erreur, croix, grille finie) sont fabriqués par le navigateur.
+
 ## Développement
 
 `python build.py` construit `docs/`, publié par GitHub Pages. Servir ce dossier avec un serveur HTTP pour tester le service worker. Le jeu fonctionne seul et dans Ludiworld. Aucun service extérieur, aucune dépendance JavaScript.
 
 `node --test tests/*.test.cjs` vérifie la logique, les identités et les placements. `python tests/navigateur.py` vérifie les gestes et le mode hors ligne sur un serveur local. `python tests/retours.py` vérifie les retours d’erreur, les étoiles, l’appui long souris/tactile et les dispositions portrait/paysage. Ces scripts visent par défaut le port 7374 ; `ENCLOS_URL` permet de viser une autre adresse.
 
-`python tests/entrainement.py` parcourt les quinze exercices avec les vrais gestes, les démonstrations automatiques, les cibles contrôlées, les croix d’élimination, la reprise et la sauvegarde séparée de l’aventure. `python tests/regles-visibles.py` vérifie que règle et plateau sont visibles ensemble sur cinq formats d’écran. `python tests/histoire.py` vérifie l’intro, la fin au 200e enclos, la marque « Fini » et le mode sans vidéo.
+`python tests/entrainement.py` parcourt les quinze exercices avec les vrais gestes, les démonstrations automatiques, les cibles contrôlées, les croix d’élimination, la reprise et la sauvegarde séparée de l’aventure. `python tests/regles-visibles.py` vérifie que règle et plateau sont visibles ensemble sur cinq formats d’écran. `python tests/histoire.py` vérifie l’intro, la fin au 200e enclos, la marque « Fini » et le mode sans vidéo. `python tests/son.py` vérifie le son : allumé au premier lancement, une musique sur chaque écran, chaque bouton ne coupe que sa part, le réglage venu de Ludiworld, une vieille sauvegarde muette qui ne coupe plus rien, la pause, et la musique hors ligne (il lance son propre serveur sur le port 7360, et un faux launcher sur 7361). Tous les navigateurs de test sont muets (`--mute-audio`).
 
 Illustrations créées avec l’outil intégré de génération d’images, dans la direction artistique de Ludiworld. Images et vidéos de l’histoire faites avec Higgsfield (Nano Banana Pro, Seedance 2.5), sans son.

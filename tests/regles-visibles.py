@@ -5,7 +5,7 @@ URL=os.environ.get('ENCLOS_URL','http://localhost:7374/')
 OUT=Path(__file__).resolve().parent/'captures';OUT.mkdir(exist_ok=True)
 async def main():
  async with async_playwright() as p:
-  browser=await p.chromium.launch();results=[];errors=[]
+  browser=await p.chromium.launch(args=['--mute-audio']);results=[];errors=[]
   for width,height in [(320,568),(360,640),(390,844),(768,1024),(844,390)]:
    ctx=await browser.new_context(viewport={'width':width,'height':height},locale='fr-FR');page=await ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
    await page.goto(URL+'?level=1');await page.locator('[data-cell="0"]').dblclick(delay=65);await page.wait_for_timeout(180)

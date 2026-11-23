@@ -11,6 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
   <script defer src="ludi.js"></script>
+  <script defer src="musique.js"></script>
   <script defer src="levels.js"></script>
   <script defer src="logic.js"></script>
   <script defer src="state.js"></script>
@@ -19,7 +20,7 @@
 </head>
 <body>
   <main id="app">
-    <nav class="topbar"><span class="brand">ludiworld <i aria-hidden="true">✳</i></span><div><button id="language" class="small">EN</button><button id="sound" class="small" aria-label="Son">♪</button><button id="help" class="small" aria-label="Règles">?</button></div></nav>
+    <nav class="topbar"><span class="brand">ludiworld <i aria-hidden="true">✳</i></span><div><button id="language" class="small">EN</button><button id="music" class="small sound-toggle" aria-label="Couper la musique" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.5l10-2.5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.9" ry="2.3" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="2.9" ry="2.3" fill="currentColor"/></svg></button><button id="sfx" class="small sound-toggle" aria-label="Couper les bruitages" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.3 7.3 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="help" class="small" aria-label="Règles">?</button></div></nav>
     <section id="home" class="screen">
       <header class="title"><p data-t="eyebrow">Une aventure de logique</p><h1 data-t="title">Les Petits<br>Enclos</h1></header>
       <div id="fini" class="fini" hidden><button id="finiBadge" class="fini-badge"><span class="fini-seal" aria-hidden="true">✓</span><strong data-t="finiMark">Fini</strong></button><span id="complet" class="complet"></span></div>

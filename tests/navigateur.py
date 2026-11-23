@@ -8,7 +8,7 @@ URL=os.environ.get('ENCLOS_URL','http://localhost:7374/')
 KEY='les-petits-enclos.v1'
 async def main():
     async with async_playwright() as p:
-        browser=await p.chromium.launch()
+        browser=await p.chromium.launch(args=['--mute-audio'])
         ctx=await browser.new_context(viewport={'width':390,'height':844},locale='fr-FR',has_touch=True)
         # L'intro de l'histoire est vérifiée dans histoire.py : ici, elle est déjà vue.
         await ctx.add_init_script("const seed=sessionStorage.getItem('testseed');if(seed){localStorage.setItem('les-petits-enclos.v1',JSON.stringify(Object.assign({introSeen:true},JSON.parse(seed))));sessionStorage.removeItem('testseed');}else if(!localStorage.getItem('les-petits-enclos.v1'))localStorage.setItem('les-petits-enclos.v1','{\"introSeen\":true}')")

@@ -9,8 +9,8 @@
     {id:'chats',bg:'jardin',fr:'Le Jardin des Chats',en:'Cat Garden'}
   ];
   const texts = {
-    fr:{title:'Les Petits<br>Enclos',eyebrow:'Une aventure de logique',story:'Viens avec moi ! On traverse cinq mondes pour aider chaque animal à trouver sa place.',quiet:'200 énigmes, à ton rythme.',level:'Niveau',row:'1 par ligne',column:'1 par colonne',region:'1 par enclos',apart:'Sans se toucher, même par un coin.',gesture:'Appui : × · Double appui : animal · Glisse : ×',undo:'Annuler',reset:'Reprendre',hint:'Indice',keeper:'À chacun sa petite place.',ok:'D’accord',next:'Continuer',worlds:'Les cinq mondes',pause:'Petite pause',paused:'Ta grille est gardée.',start:'C’est parti !',resume:'Reprendre le niveau',solved:'enclos rangés',locked:'Termine le monde précédent',levels:'Niveaux',help:'Comment jouer',rules:['Un animal dans chaque ligne.','Un animal dans chaque colonne.','Un animal dans chaque enclos de couleur.','Deux animaux ne se touchent pas, même par un coin.'],controls:'Un appui marque une croix. Garde le doigt posé et glisse pour en tracer plusieurs. Un double appui pose automatiquement un animal disponible. Un autre double appui le retire. Appuie sur une croix pour l’effacer.',keyboard:'Au clavier : flèches pour se déplacer, Espace pour une croix, Entrée pour un animal.',hintNote:'L’indice donne une règle. À toi de trouver où elle s’applique. Tes croix sont des hypothèses : tu peux revenir dessus.',ruleTitle:'Une règle pour réfléchir',won:'Chacun a sa place !',winText:'Tous les animaux sont bien installés.',chapter:'Un nouveau monde t’attend !',finished:'Les cinq mondes sont rangés !',finishedText:'Tu as trouvé une place pour chacun. Tu peux revenir jouer dans tes mondes préférés.',allUsed:'Tous les animaux sont placés. Un double appui en retire un.',resetTitle:'Reprendre cette grille ?',resetText:'Les marques de cette grille seront effacées. Les enclos déjà terminés restent dans ton voyage.',confirm:'Oui, reprendre',saveError:'La sauvegarde est indisponible sur cet appareil.',soundOn:'Couper le son',soundOff:'Activer le son',map:'Choisir un monde',close:'Fermer',cell:'Ligne {r}, colonne {c}, enclos {z}',empty:'vide',cross:'croix',animal:'animal',lessons:{row:'Chaque ligne accueille un seul animal.',column:'Chaque colonne accueille un seul animal.',region:'Chaque enclos de couleur accueille un seul animal.',touch:'Deux animaux ne peuvent pas se toucher, même par un coin.',single:'Quand il ne reste qu’une place possible dans une ligne, une colonne ou un enclos, l’animal doit y aller.',blocked:'Une case peut être écartée si y poser un animal bloquerait toutes les places d’une ligne, d’une colonne ou d’un enclos.',hypothesis:'Si une hypothèse conduit, après plusieurs déductions, à bloquer toutes les places d’une ligne, d’une colonne ou d’un enclos, cette hypothèse peut être écartée.',possible:'Chaque ligne, chaque colonne et chaque enclos doivent garder au moins une place possible. Une croix peut parfois devoir être effacée.',won:'Chaque ligne, colonne et enclos accueille un animal, et aucun ne touche son voisin.',stuck:'Compare les places encore possibles dans les lignes, les colonnes et les enclos. Quand un groupe ne peut être rempli que dans une même ligne ou colonne, cela limite les autres groupes.'}},
-    en:{title:'Little<br>Enclosures',eyebrow:'A logic adventure',story:'Come with me! Let’s travel through five worlds and help every animal find a place.',quiet:'200 puzzles, at your own pace.',level:'Level',row:'1 per row',column:'1 per column',region:'1 per enclosure',apart:'No touching, even at a corner.',gesture:'Tap: × · Double tap: animal · Drag: ×',undo:'Undo',reset:'Restart',hint:'Hint',keeper:'A little place for everyone.',ok:'Got it',next:'Continue',worlds:'The five worlds',pause:'A little break',paused:'Your puzzle is saved.',start:'Let’s go!',resume:'Resume level',solved:'puzzles completed',locked:'Finish the previous world',levels:'Levels',help:'How to play',rules:['One animal in every row.','One animal in every column.','One animal in every colored enclosure.','Animals cannot touch, even at a corner.'],controls:'Tap to mark a cross. Hold and drag to mark several. Double tap to automatically place an available animal. Double tap again to remove it. Tap a cross to erase it.',keyboard:'Keyboard: arrows to move, Space for a cross, Enter for an animal.',hintNote:'The hint gives a rule. Find where it applies. Your crosses are assumptions: you can change them.',ruleTitle:'A rule to think about',won:'Everyone has a place!',winText:'All the animals are settled in.',chapter:'A new world is waiting!',finished:'All five worlds are settled!',finishedText:'You found a place for everyone. You can play again in your favorite worlds.',allUsed:'All animals are placed. Double tap one to remove it.',resetTitle:'Restart this puzzle?',resetText:'This puzzle’s marks will be cleared. Completed puzzles stay in your journey.',confirm:'Yes, restart',saveError:'Saving is unavailable on this device.',soundOn:'Mute sound',soundOff:'Enable sound',map:'Choose a world',close:'Close',cell:'Row {r}, column {c}, enclosure {z}',empty:'empty',cross:'cross',animal:'animal',lessons:{row:'Every row has exactly one animal.',column:'Every column has exactly one animal.',region:'Every colored enclosure has exactly one animal.',touch:'Animals cannot touch, even at a corner.',single:'When only one possible place remains in a row, column or enclosure, its animal must go there.',blocked:'A square can be ruled out if placing an animal there would block every possible place in a row, column or enclosure.',hypothesis:'If an assumption leads, after several deductions, to blocking every place in a row, column or enclosure, that assumption can be ruled out.',possible:'Every row, column and enclosure must keep at least one possible place. Sometimes a cross needs to be erased.',won:'Every row, column and enclosure has one animal, and no animals touch.',stuck:'Compare the remaining places in rows, columns and enclosures. When a group can only be filled in one row or column, that limits the other groups.'}}
+    fr:{title:'Les Petits<br>Enclos',eyebrow:'Une aventure de logique',story:'Viens avec moi ! On traverse cinq mondes pour aider chaque animal à trouver sa place.',quiet:'200 énigmes, à ton rythme.',level:'Niveau',row:'1 par ligne',column:'1 par colonne',region:'1 par enclos',apart:'Sans se toucher, même par un coin.',gesture:'Appui : × · Double appui : animal · Glisse : ×',undo:'Annuler',reset:'Reprendre',hint:'Indice',keeper:'À chacun sa petite place.',ok:'D’accord',next:'Continuer',worlds:'Les cinq mondes',pause:'Petite pause',paused:'Ta grille est gardée.',start:'C’est parti !',resume:'Reprendre le niveau',solved:'enclos rangés',locked:'Termine le monde précédent',levels:'Niveaux',help:'Comment jouer',rules:['Un animal dans chaque ligne.','Un animal dans chaque colonne.','Un animal dans chaque enclos de couleur.','Deux animaux ne se touchent pas, même par un coin.'],controls:'Un appui marque une croix. Garde le doigt posé et glisse pour en tracer plusieurs. Un double appui pose automatiquement un animal disponible. Un autre double appui le retire. Appuie sur une croix pour l’effacer.',keyboard:'Au clavier : flèches pour se déplacer, Espace pour une croix, Entrée pour un animal.',hintNote:'L’indice donne une règle. À toi de trouver où elle s’applique. Tes croix sont des hypothèses : tu peux revenir dessus.',ruleTitle:'Une règle pour réfléchir',won:'Chacun a sa place !',winText:'Tous les animaux sont bien installés.',chapter:'Un nouveau monde t’attend !',finished:'Les cinq mondes sont rangés !',finishedText:'Tu as trouvé une place pour chacun. Tu peux revenir jouer dans tes mondes préférés.',allUsed:'Tous les animaux sont placés. Un double appui en retire un.',resetTitle:'Reprendre cette grille ?',resetText:'Les marques de cette grille seront effacées. Les enclos déjà terminés restent dans ton voyage.',confirm:'Oui, reprendre',saveError:'La sauvegarde est indisponible sur cet appareil.',musicOn:'Couper la musique',musicOff:'Remettre la musique',sfxOn:'Couper les bruitages',sfxOff:'Remettre les bruitages',map:'Choisir un monde',close:'Fermer',cell:'Ligne {r}, colonne {c}, enclos {z}',empty:'vide',cross:'croix',animal:'animal',lessons:{row:'Chaque ligne accueille un seul animal.',column:'Chaque colonne accueille un seul animal.',region:'Chaque enclos de couleur accueille un seul animal.',touch:'Deux animaux ne peuvent pas se toucher, même par un coin.',single:'Quand il ne reste qu’une place possible dans une ligne, une colonne ou un enclos, l’animal doit y aller.',blocked:'Une case peut être écartée si y poser un animal bloquerait toutes les places d’une ligne, d’une colonne ou d’un enclos.',hypothesis:'Si une hypothèse conduit, après plusieurs déductions, à bloquer toutes les places d’une ligne, d’une colonne ou d’un enclos, cette hypothèse peut être écartée.',possible:'Chaque ligne, chaque colonne et chaque enclos doivent garder au moins une place possible. Une croix peut parfois devoir être effacée.',won:'Chaque ligne, colonne et enclos accueille un animal, et aucun ne touche son voisin.',stuck:'Compare les places encore possibles dans les lignes, les colonnes et les enclos. Quand un groupe ne peut être rempli que dans une même ligne ou colonne, cela limite les autres groupes.'}},
+    en:{title:'Little<br>Enclosures',eyebrow:'A logic adventure',story:'Come with me! Let’s travel through five worlds and help every animal find a place.',quiet:'200 puzzles, at your own pace.',level:'Level',row:'1 per row',column:'1 per column',region:'1 per enclosure',apart:'No touching, even at a corner.',gesture:'Tap: × · Double tap: animal · Drag: ×',undo:'Undo',reset:'Restart',hint:'Hint',keeper:'A little place for everyone.',ok:'Got it',next:'Continue',worlds:'The five worlds',pause:'A little break',paused:'Your puzzle is saved.',start:'Let’s go!',resume:'Resume level',solved:'puzzles completed',locked:'Finish the previous world',levels:'Levels',help:'How to play',rules:['One animal in every row.','One animal in every column.','One animal in every colored enclosure.','Animals cannot touch, even at a corner.'],controls:'Tap to mark a cross. Hold and drag to mark several. Double tap to automatically place an available animal. Double tap again to remove it. Tap a cross to erase it.',keyboard:'Keyboard: arrows to move, Space for a cross, Enter for an animal.',hintNote:'The hint gives a rule. Find where it applies. Your crosses are assumptions: you can change them.',ruleTitle:'A rule to think about',won:'Everyone has a place!',winText:'All the animals are settled in.',chapter:'A new world is waiting!',finished:'All five worlds are settled!',finishedText:'You found a place for everyone. You can play again in your favorite worlds.',allUsed:'All animals are placed. Double tap one to remove it.',resetTitle:'Restart this puzzle?',resetText:'This puzzle’s marks will be cleared. Completed puzzles stay in your journey.',confirm:'Yes, restart',saveError:'Saving is unavailable on this device.',musicOn:'Mute music',musicOff:'Turn music on',sfxOn:'Mute sound effects',sfxOff:'Turn sound effects on',map:'Choose a world',close:'Close',cell:'Row {r}, column {c}, enclosure {z}',empty:'empty',cross:'cross',animal:'animal',lessons:{row:'Every row has exactly one animal.',column:'Every column has exactly one animal.',region:'Every colored enclosure has exactly one animal.',touch:'Animals cannot touch, even at a corner.',single:'When only one possible place remains in a row, column or enclosure, its animal must go there.',blocked:'A square can be ruled out if placing an animal there would block every possible place in a row, column or enclosure.',hypothesis:'If an assumption leads, after several deductions, to blocking every place in a row, column or enclosure, that assumption can be ruled out.',possible:'Every row, column and enclosure must keep at least one possible place. Sometimes a cross needs to be erased.',won:'Every row, column and enclosure has one animal, and no animals touch.',stuck:'Compare the remaining places in rows, columns and enclosures. When a group can only be filled in one row or column, that limits the other groups.'}}
   };
   Object.assign(texts.fr, {
     gesture:'Double appui : animal · Un appui : × · Glisse : ×',
@@ -66,7 +66,8 @@
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
   let lang = ['fr','en'].includes(saved.lang) ? saved.lang : navigator.language.startsWith('fr') ? 'fr' : 'en';
-  let sound = saved.sound === true, current = 1, state, level, world, history = [], gesture = null, pendingTap = null;
+  // Le son se règle dans Ludiworld (kit 0.5) : musique et bruitages allumés au départ. L'ancien « sound » de la sauvegarde ne compte plus.
+  let son = {musique:true,bruitages:true,voix:true}, current = 1, state, level, world, history = [], gesture = null, pendingTap = null;
   let adventureCurrent=Number.isInteger(saved.current)&&saved.current>=1&&saved.current<=200?saved.current:1;
   let records = saved.records && typeof saved.records === 'object' && !Array.isArray(saved.records) ? saved.records : {};
   const completed = new Set((Array.isArray(saved.completed) ? saved.completed : []).filter(n => Number.isInteger(n) && n >= 1 && n <= 200));
@@ -87,7 +88,7 @@
   if (kit?.inLauncher()) document.body.classList.add('embedded');
   const headFile = (w, head, id=training?1:current) => `assets/${w.id}-${(head + (id-1)%8)%8}.webp`;
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({version:1,lang,sound,current:adventureCurrent,completed:[...completed],bestStars,records,training:trainingProgress,introSeen})); }
+    try { localStorage.setItem(KEY, JSON.stringify({version:1,lang,current:adventureCurrent,completed:[...completed],bestStars,records,training:trainingProgress,introSeen})); }
     catch { $('feedback').textContent = t('saveError'); }
   }
   function remember() {
@@ -114,12 +115,12 @@
     h2.textContent=c.title?t(c.title):''; h2.hidden=!c.title;
     box.querySelector('.l1').textContent=t(c.l1); box.querySelector('.l2').textContent=t(c.l2);
     box.querySelector('.go').textContent=t(c.go); box.querySelector('.passer').textContent=t('skip');
-    img.src=c.image; box.classList.remove('texte'); box.dataset.scene=name; box.hidden=false;
+    img.src=c.image; box.classList.remove('texte'); box.dataset.scene=name; box.hidden=false; music();
     const showText=()=>{video.pause();box.classList.add('texte');box.querySelector('.go').focus({preventScroll:true});};
     video.onended=showText; video.onerror=showText;
     if(c.video&&!reducedMotion&&navigator.onLine!==false){video.hidden=false;video.src=c.video;const p=video.play();if(p&&p.catch)p.catch(showText);}
     else {video.hidden=true;video.removeAttribute('src');showText();}
-    box.querySelector('.go').onclick=()=>{video.onerror=null;video.onended=null;video.pause();video.removeAttribute('src');video.load();box.hidden=true;if(then)then();};
+    box.querySelector('.go').onclick=()=>{video.onerror=null;video.onended=null;video.pause();video.removeAttribute('src');video.load();box.hidden=true;music();if(then)then();};
     box.querySelector('.passer').onclick=showText;
   }
   function withIntro(action) {
@@ -127,9 +128,10 @@
     introSeen=true;save();cinematic('intro',action);
   }
   function tone(kind='place') {
-    if (!sound) return;
+    if (!son.bruitages) return;
+    window.__sonsJoues?.push(kind); // pour les tests : les bruitages joués
     try {
-      audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+      audio = window.EnclosMusique?.contexte(); if (!audio) return;
       const now = audio.currentTime;
       (kind==='win' ? [523,659,784] : kind==='error' ? [220,174] : kind==='mark' ? [540] : [587,784]).forEach((freq, i) => {
         const oscillator = audio.createOscillator(), gain = audio.createGain();
@@ -187,15 +189,25 @@
   function translate() {
     document.documentElement.lang=lang; document.title=lang==='fr'?'Les Petits Enclos · Ludiworld':'Little Enclosures · Ludiworld';
     document.querySelectorAll('[data-t]').forEach(node => { node.innerHTML=t(node.dataset.t); });
-    $('language').textContent=lang==='fr'?'EN':'FR'; $('sound').textContent=sound?'♪':'♫';
-    $('sound').setAttribute('aria-label',t(sound?'soundOn':'soundOff')); $('help').setAttribute('aria-label',t('help')); $('map').setAttribute('aria-label',t('map'));
+    $('language').textContent=lang==='fr'?'EN':'FR'; showSound(); $('help').setAttribute('aria-label',t('help')); $('map').setAttribute('aria-label',t('map'));
     document.querySelectorAll('[data-close]').forEach(button=>button.setAttribute('aria-label',t('close')));
     document.querySelectorAll('[data-rule]').forEach(button=>{button.querySelector('.mini-rule').innerHTML=ruleIcon(button.dataset.rule);button.setAttribute('aria-label',`${t(button.dataset.rule)}. ${t('help')}`);});
+  }
+  // Les deux boutons du son : l'icône est barrée quand c'est coupé (une forme, pas seulement une couleur).
+  function showSound() {
+    [['music',son.musique,'musicOn','musicOff'],['sfx',son.bruitages,'sfxOn','sfxOff']].forEach(([id,on,a,b])=>{
+      const button=$(id);button.classList.toggle('off',!on);button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',t(on?a:b));button.title=t(on?a:b);
+    });
+  }
+  // Une musique par écran : la maison pour l'accueil et l'histoire, le bois pour les mondes 1 et 2, la prairie pour les mondes 3 à 5.
+  function music() {
+    const tune=!$('cine').hidden||mode!=='play'?'maison':worlds.indexOf(world)<2?'bois':'prairie';
+    window.EnclosMusique?.jouer(tune);
   }
   function backdrop(w) { document.body.style.backgroundImage=`url('assets/${w.bg}.webp')`; }
   function showHome() {
     cancelGesture();clearDemo();if(training)remember();training=null;document.body.classList.remove('training-mode','training-basics');$('trainingCard').hidden=true;clearTap(); clearEffects(); mode='home'; closeDialogs(); $('play').hidden=true; $('home').hidden=false;
-    backdrop(worlds[0]); translate();
+    backdrop(worlds[0]); translate(); music();
     const resume = Number.isInteger(saved.current) && saved.current>=1 && saved.current<=unlocked() && !completed.has(saved.current) ? saved.current : unlocked();
     $('continue').textContent=completed.size===200?t('worlds'):completed.size || records[resume] ? `${t('resume')} ${resume}`:t('start');
     $('continue').onclick=()=>completed.size===200?openWorld(4):withIntro(()=>loadLevel(resume));
@@ -227,7 +239,7 @@
     if(!practice){current=Math.max(1,Math.min(200,id));adventureCurrent=current;saved.current=current;}
     if(practice){level=training.level;world=worlds.find(w=>w.id===Training.steps[training.index].species)||worlds[0];state=training.state;}else{level=PUZZLES.levels[current-1]; world=worlds[Math.floor((current-1)/40)]; state=S.restore(level,records[current]);}
     history=practice?(training.history||[]):[];lastCount=-1;lastStars=-1; won=!training&&Logic.inspect(level,state.marks).won; mode='play'; $('home').hidden=true; $('play').hidden=false;
-    backdrop(world); translate(); $('worldName').textContent=world[lang]; $('number').textContent=current;
+    backdrop(world); translate(); music(); $('worldName').textContent=world[lang]; $('number').textContent=current;
     $('board').style.setProperty('--n',cols());$('board').style.setProperty('--rows',rows());$('board').closest('.board-frame').style.setProperty('--ratio',cols()/rows()); $('board').setAttribute('aria-rowcount',rows()); $('board').setAttribute('aria-colcount',cols()); $('board').replaceChildren();
     level.regions.forEach((region,cell)=>{
       const b=document.createElement('button'); b.className='cell'; b.dataset.cell=cell; b.setAttribute('role','gridcell'); b.tabIndex=cell===0?0:-1;
@@ -492,7 +504,10 @@
   document.querySelectorAll('[data-rule]').forEach(button=>button.onclick=help);
   $('starHelp').onclick=()=>info(t('starTitle'),`<div class="stars star-example">${starMarkup(3)}</div><p>${t('starRules')}</p>`,t('starNote'));
   $('language').onclick=()=>{clearTap();lang=lang==='fr'?'en':'fr';save();if(mode==='home')showHome();else{translate();$('worldName').textContent=world[lang];render();if(won){closeDialogs();celebrate(false);}}};
-  $('sound').onclick=()=>{sound=!sound;save();translate();renderTraining();tone();};
+  // Le bouton du jeu change le réglage de tout Ludiworld (ou de cet appareil, ouvert seul).
+  const setSound=change=>{if(kit)kit.reglerSon(change);else{Object.assign(son,change);applySound(son);}};
+  $('music').onclick=()=>setSound({musique:!son.musique});
+  $('sfx').onclick=()=>{setSound({bruitages:!son.bruitages});tone('mark');};
   $('finiBadge').onclick=()=>cinematic('fin');
   const storyButton=document.querySelector('#home .story');
   storyButton.setAttribute('role','button');storyButton.tabIndex=0;
@@ -508,7 +523,7 @@
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();clearTap();if(state&&mode==='play')remember();}});
   window.addEventListener('blur',()=>{cancelGesture();clearTap();});
-  kit?.onPause(()=>{paused=true;clearDemo();cancelGesture();clearTap();if(state&&mode==='play')remember();closeDialogs();$('pause').showModal();audio?.suspend();});
+  kit?.onPause(()=>{paused=true;clearDemo();cancelGesture();clearTap();if(state&&mode==='play')remember();closeDialogs();$('pause').showModal();window.EnclosMusique?.pause();});
   kit?.onWrapUp(()=>{wrapping=true;if(training?.done){$('trainingNext').hidden=true;kit.checkpoint('fin-mission');}else if(won){$('next').hidden=true;kit.checkpoint('fin-enclos');}});
   $('pause').addEventListener('cancel',event=>event.preventDefault());
   $('mistake').addEventListener('cancel',event=>event.preventDefault());
@@ -519,6 +534,9 @@
     mistakeCell=null;
   };
   window.addEventListener('resize',()=>{if(training)requestAnimationFrame(positionGuide);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);});
+  // Pas de voix dans ce jeu : le réglage « voix » n'a rien à faire ici.
+  function applySound(s) {son={...s};window.EnclosMusique?.activer(son.musique);showSound();}
+  if(kit)kit.onSon(applySound);
   showHome();
   reportState();
   const requested=Number(new URLSearchParams(location.search).get('level'));
