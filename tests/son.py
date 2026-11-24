@@ -56,7 +56,7 @@ def geste(page, selecteur='h1'):
 
 
 def sauvegarde(fini):
-    return {'version': 1, 'lang': 'fr', 'introSeen': True, 'completed': list(range(1, fini + 1)), 'current': min(fini + 1, 200)}
+    return {'version': 2, 'lang': 'fr', 'introSeen': True, 'completed': list(range(1, fini + 1)), 'current': min(fini + 1, 100)}
 
 
 serveur = None
@@ -106,9 +106,9 @@ try:
         ctx.close()
 
         print('Chaque monde, et la fin')
-        ctx, page = nouvelle(sauvegarde(199))
-        for niveau, nom, monde in [(1, 'bois', 'Bois des Lucioles'), (41, 'bois', 'Vallée des Pandas'), (81, 'prairie', 'Îles des Hiboux'),
-                                   (121, 'prairie', 'Prairie des Moutons'), (161, 'prairie', 'Jardin des Chats')]:
+        ctx, page = nouvelle(sauvegarde(99))
+        for niveau, nom, monde in [(1, 'bois', 'Bois des Lucioles'), (21, 'bois', 'Vallée des Pandas'), (41, 'prairie', 'Îles des Hiboux'),
+                                   (61, 'prairie', 'Prairie des Moutons'), (81, 'prairie', 'Jardin des Chats')]:
             page.goto(URL + f'?level={niveau}')
             page.wait_for_selector('#play:not([hidden])')
             geste(page, '.apart')
@@ -117,13 +117,13 @@ try:
         verifier(joue(page, 'maison'), 'retour à l\'accueil : la musique de la maison')
         page.click('#continue')
         page.wait_for_selector('#play:not([hidden])')
-        verifier(joue(page, 'prairie'), 'niveau 200 depuis l\'accueil : la musique de la prairie')
+        verifier(joue(page, 'prairie'), 'niveau 100 depuis l\'accueil : la musique de la prairie')
         page.click('#help')
         page.wait_for_selector('#info[open]')
         verifier(joue(page, 'prairie', 1500), 'une fenêtre ouverte (les règles) ne coupe pas la musique')
         page.keyboard.press('Escape')
         ctx.close()
-        ctx, page = nouvelle(sauvegarde(200))
+        ctx, page = nouvelle(sauvegarde(100))
         page.goto(URL)
         geste(page, '#home h1')
         page.click('#finiBadge')

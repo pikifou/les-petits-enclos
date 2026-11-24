@@ -1,4 +1,4 @@
-"""L'histoire : intro au premier départ (vidéo puis image et texte), fin quand les 200 enclos sont rangés, marque « Fini »."""
+"""L'histoire : intro au premier départ (vidéo puis image et texte), fin quand les 100 enclos sont rangés, marque « Fini »."""
 import asyncio,json,os
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -40,11 +40,11 @@ async def main():
             # 2. Pas d'intro la deuxième fois.
             await page.locator('#map').click();await page.locator('#continue').click()
             await page.locator('#play').wait_for(state='visible');assert await cine.is_hidden()
-            # 3. La fin : 199 enclos déjà rangés, on range le 200e.
-            seed={'version':1,'lang':'fr','current':200,'completed':list(range(1,200)),'bestStars':{str(i):(3 if i%2 else 2) for i in range(1,200)},'introSeen':True}
+            # 3. La fin : 99 enclos déjà rangés, on range le 100e.
+            seed={'version':2,'lang':'fr','current':100,'completed':list(range(1,100)),'introSeen':True}
             await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
-            await page.goto(URL+'?level=200');await page.locator('#play').wait_for(state='visible')
-            await solve(page,200)
+            await page.goto(URL+'?level=100');await page.locator('#play').wait_for(state='visible')
+            await solve(page,100)
             await cine.wait_for(state='visible')
             await page.wait_for_timeout(2500)
             await page.screenshot(path=str(OUT/f'{name}-fin-video.png'))
@@ -56,13 +56,13 @@ async def main():
             await page.locator('#victory').wait_for(state='visible')
             assert 'cinq mondes' in await page.locator('#winTitle').inner_text()
             await page.locator('#winMap').click()
-            # 4. La marque « Fini » et les étoiles sur l'accueil, et le kit le sait.
+            # 4. La marque « Fini » sur l'accueil (plus d'étoiles), et le kit le sait.
             await page.locator('#fini').wait_for(state='visible')
             assert 'Fini' in await page.locator('#finiBadge').inner_text()
-            assert '/ 600' in await page.locator('#complet').inner_text()
+            assert await page.locator('#complet').count()==0
             await page.screenshot(path=str(OUT/f'{name}-accueil-fini.png'))
             etat=await page.evaluate("JSON.parse(localStorage.getItem('ludi.v1.les-petits-enclos')||'{}').etat")
-            assert etat and etat['fini'] is True and 0<etat['complet']<=1,etat
+            assert etat and etat['fini'] is True,etat
             # 5. Revoir la fin depuis la marque.
             await page.locator('#finiBadge').click();await cine.wait_for(state='visible')
             await page.evaluate("document.querySelector('#cine .passer').click()")

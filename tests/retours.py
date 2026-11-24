@@ -7,7 +7,7 @@ KEY='les-petits-enclos.v1'
 OUT=Path(__file__).resolve().parent/'captures';OUT.mkdir(exist_ok=True)
 async def record(page):return json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))
 async def acknowledge(page):
- if await page.locator('#mistake').is_visible():await page.locator('#ackError').click()
+ if await page.locator('#aide').is_visible():await page.locator('#aideOk').click()
 async def hold(page,cell,ms=960):
  b=await page.locator(f'[data-cell="{cell}"]').bounding_box();await page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2);await page.mouse.down();await page.wait_for_timeout(ms)
 async def main():
@@ -15,7 +15,7 @@ async def main():
   browser=await p.chromium.launch(args=['--mute-audio']);ctx=await browser.new_context(viewport={'width':390,'height':844},locale='fr-FR',has_touch=True)
   page=await ctx.new_page();page.set_default_timeout(8000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto(URL+'?level=1');await page.locator('#board').wait_for()
-  assert await page.locator('#stars .earned').count()==3
+  assert await page.locator('#stars,#winStars,.star').count()==0
   # A long hold never places an animal or shows a clock.
   await hold(page,2,1200);assert await page.locator('.hold-indicator').count()==0
   assert await page.locator('#board img').count()==0
@@ -25,69 +25,71 @@ async def main():
   borders=await page.locator('#board .cell').evaluate_all("cells=>cells.map(c=>[getComputedStyle(c).boxShadow,getComputedStyle(c,'::before').content])")
   assert len(set(style[0] for style in borders))==1
   assert all(style[1]=='none' for style in borders)
-  # Legal under the visible rules, but outside the unique solution: immediate rejection.
+  # Legal under the visible rules, but outside the unique solution: the animal stays, no mistake is counted.
   await page.locator('[data-cell="0"]').dblclick(delay=65)
-  assert await page.locator('[data-cell="0"] img').count()==0
-  assert await page.locator('#board .rule-preview').count()==1
-  assert await page.locator('#feedback').get_attribute('data-tone')=='error'
-  assert await page.locator('#stars .earned').count()==2
-  assert (await record(page))['records']['1']['errors']==1
-  assert await page.locator('#mistake').is_visible()
-  assert float(await page.locator('#errorRule').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=20
-  await page.locator('#mistake').press('Escape');assert await page.locator('#mistake').is_visible()
-  await page.wait_for_timeout(3200);assert await page.locator('#mistake').is_visible()
-  await page.screenshot(path=str(OUT/'retour-erreur.png'))
-  await acknowledge(page)
+  assert await page.locator('[data-cell="0"] img').count()==1
+  assert (await record(page))['records']['1']['errors']==0
+  # The help says plainly to remove it, and shows it on the board.
+  if await page.locator('#aide').is_hidden():await page.locator('#hint').click()
+  assert await page.locator('#aide').is_visible()
+  assert (await page.locator('#aidePhrase').inner_text()).startswith('Retire')
+  assert await page.locator('[data-cell="0"].aide-cible').count()==1
+  assert float(await page.locator('#aidePhrase').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=16
+  await page.locator('#aide').press('Escape');assert await page.locator('#aide').is_visible()
+  await page.screenshot(path=str(OUT/'retour-animal-mal-place.png'))
+  await page.locator('[data-cell="0"]').dblclick(delay=65);await page.wait_for_timeout(450)
+  assert await page.locator('[data-cell="0"] img').count()==0 and await page.locator('#aide').is_hidden()
   # Only a double tap places the animal.
   await page.locator('[data-cell="2"]').dblclick(delay=65)
   assert await page.locator('[data-cell="2"] img').count()==1
   assert await page.locator('[data-cell="2"] .cross').count()==0
-  assert await page.locator('#effects .success').count()==1
+  assert await page.locator('#effects .success').count()==0 and 'Bien' not in await page.locator('#feedback').inner_text()
   await page.locator('#undo').click();assert await page.locator('[data-cell="2"] img').count()==0
-  assert (await record(page))['records']['1']['errors']==1
+  assert (await record(page))['records']['1']['errors']==0
   # Two real touchscreen taps, without mouse emulation.
   cdp=await ctx.new_cdp_session(page);box=await page.locator('[data-cell="2"]').bounding_box();point={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}
   for _ in range(2):
    await cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[point]});await page.wait_for_timeout(40)
    await cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await page.wait_for_timeout(60)
   assert await page.locator('[data-cell="2"] img').count()==1
-  assert (await record(page))['records']['1']['errors']==1
-  # An incorrect double tap counts once.
-  await page.locator('[data-cell="3"]').dblclick(delay=65);assert (await record(page))['records']['1']['errors']==2
-  assert await page.locator('#mistake').is_visible()
-  assert 'ligne' in await page.locator('#errorRule').inner_text()
+  assert (await record(page))['records']['1']['errors']==0
+  # A double tap against a visible rule is refused once, without a panel: the animal in the way lights up, one line says why.
+  await page.locator('[data-cell="3"]').dblclick(delay=65);assert (await record(page))['records']['1']['errors']==1
+  assert await page.locator('[data-cell="3"] img').count()==0
+  assert await page.locator('#aide').is_hidden()
+  assert (await page.locator('#feedback').inner_text()).startswith('Pas ici')
+  assert await page.locator('[data-cell="2"].gene').count()==1
   await page.screenshot(path=str(OUT/'erreur-regle-ligne.png'))
   await acknowledge(page)
-  await page.locator('[data-cell="0"]').press('Enter');assert await page.locator('#stars .earned').count()==1
+  await page.locator('[data-cell="0"]').press('Enter');assert await page.locator('[data-cell="0"] img').count()==0
   await acknowledge(page)
-  await page.reload();assert (await record(page))['records']['1']['errors']==3
-  # Error count survives undo, but a deliberate new attempt resets it.
+  await page.reload();assert (await record(page))['records']['1']['errors']==2
+  # The count survives undo; a deliberate new attempt resets the board.
   await page.locator('[data-cell="4"]').press('Enter');await page.locator('#undo').click()
-  assert (await record(page))['records']['1']['errors']==3
-  await page.locator('#reset').click();await page.locator('#info .primary').click();assert await page.locator('#stars .earned').count()==3
+  assert (await record(page))['records']['1']['errors']==2
+  await page.locator('#reset').click();await page.locator('#info .primary').click();assert await page.locator('#board img').count()==0
   # A moving stroke cancels the long press, including a pause after moving.
   await hold(page,12,50);box=await page.locator('[data-cell="15"]').bounding_box();await page.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2,steps=8);await page.wait_for_timeout(1000);assert await page.locator('.hold-indicator').count()==0;await page.mouse.up()
   assert await page.locator('#board .cross').count()==4
   assert await page.locator('#board img').count()==0
   assert (await record(page))['records']['1']['errors']==0
+  # The whole row is crossed: the stuck warning opened by itself.
+  await acknowledge(page)
   await page.locator('#undo').click();assert await page.locator('#board .cross').count()==0
   # Cancellation before the timer cannot place or penalize later.
   await hold(page,0,80);await page.locator('#board').dispatch_event('pointercancel',{'pointerId':1});await page.mouse.up();await page.wait_for_timeout(500)
   assert (await record(page))['records']['1']['errors']==0
   assert await page.locator('#board .cross').count()==0
-  # Three-star finish, best result saved, and protected from a later one-star replay.
+  # Finishing shows the victory, without stars; it is kept after a reload, and can be replayed.
   for cell in [2,4,11,13]:await page.locator(f'[data-cell="{cell}"]').press('Enter')
-  assert await page.locator('#winStars .earned').count()==3
-  assert (await record(page))['bestStars']['1']==3
+  assert await page.locator('#victory').is_visible() and await page.locator('#victory .star').count()==0
+  assert 1 in (await record(page))['completed']
   await page.wait_for_timeout(650)
   await page.screenshot(path=str(OUT/'retour-victoire.png'))
-  await page.reload();assert await page.locator('#winStars .earned').count()==3
+  await page.reload();assert await page.locator('#victory').is_visible()
   await page.locator('#replay').click()
-  for _ in range(3):
-   await page.locator('[data-cell="0"]').press('Enter');await acknowledge(page)
   for cell in [2,4,11,13]:await page.locator(f'[data-cell="{cell}"]').press('Enter')
-  assert await page.locator('#winStars .earned').count()==1
-  assert (await record(page))['bestStars']['1']==3
+  assert await page.locator('#victory').is_visible()
   await page.locator('#replay').click();await page.locator('#help').click()
   assert await page.locator('.rule-drawing').count()==4
   await page.screenshot(path=str(OUT/'regles-dessinees.png'))
@@ -107,23 +109,21 @@ async def main():
   assert await page.locator('.rule-drawing').count()==4
   await page.locator('#info .primary').click()
   # Reduced motion keeps all feedback and the score, without the bounce animations.
-  await page.emulate_media(reduced_motion='reduce');await page.locator('[data-cell="0"]').press('Enter');assert await page.locator('#feedback').get_attribute('data-tone')=='error'
-  assert await page.locator('#errorTitle').inner_text()=='Look at the rule'
+  await page.emulate_media(reduced_motion='reduce');await page.locator('#hint').click()
+  assert await page.locator('#aide').is_visible() and await page.locator('#aideOk').get_attribute('aria-label')=='Got it'
   await acknowledge(page)
-  # World 1 keeps the modal up to level 40; world 2 uses a readable seven-second banner.
+  # Every world explains each mistake on the board.
   other=await browser.new_context(viewport={'width':390,'height':844},locale='fr-FR')
-  await other.add_init_script("localStorage.setItem('les-petits-enclos.v1',JSON.stringify({lang:'fr',completed:Array.from({length:40},(_,i)=>i+1),records:{}}))")
+  await other.add_init_script("localStorage.setItem('les-petits-enclos.v1',JSON.stringify({version:2,lang:'fr',completed:Array.from({length:40},(_,i)=>i+1),records:{}}))")
   later=await other.new_page();await later.goto(URL+'?level=41');await later.locator('#board').wait_for()
-  wrong=await later.evaluate('(PUZZLES.levels[40].solution[0]+1)%PUZZLES.levels[40].size')
-  await later.locator(f'[data-cell="{wrong}"]').press('Enter');assert await later.locator('#mistake').is_hidden()
-  assert float(await later.locator('#feedback').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=16
-  await later.wait_for_timeout(3500);assert await later.locator('#feedback').get_attribute('data-tone')=='error'
+  a=await later.evaluate('PUZZLES.levels[40].solution[0]');n=await later.evaluate('PUZZLES.levels[40].size')
+  await later.locator(f'[data-cell="{a}"]').press('Enter');await later.locator(f'[data-cell="{a+1 if a+1<n else a-1}"]').press('Enter');assert (await later.locator('#feedback').inner_text()).startswith('Pas ici')
   await later.screenshot(path=str(OUT/'erreur-monde-2.png'))
   await later.goto(URL+'?level=40');await later.locator('#board').wait_for()
-  wrong=await later.evaluate('(PUZZLES.levels[39].solution[0]+1)%PUZZLES.levels[39].size')
-  await later.locator(f'[data-cell="{wrong}"]').press('Enter');assert await later.locator('#mistake').is_visible()
+  a=await later.evaluate('PUZZLES.levels[39].solution[0]');n=await later.evaluate('PUZZLES.levels[39].size')
+  await later.locator(f'[data-cell="{a}"]').press('Enter');await later.locator(f'[data-cell="{a+1 if a+1<n else a-1}"]').press('Enter');assert (await later.locator('#feedback').inner_text()).startswith('Pas ici')
   await acknowledge(later);await other.close()
   assert not errors,errors
-  print(json.dumps({'resultat':'appui long souris/tactile, erreurs immédiates, étoiles, sauvegarde, meilleur résultat, annulation, glissement, règles FR/EN et tailles d’écran OK','layouts':layouts},ensure_ascii=True))
+  print(json.dumps({'resultat':'appui long souris/tactile, animal mal placé gardé, règle visible refusée avec aide, sauvegarde, victoire sans étoiles, annulation, glissement, règles FR/EN et tailles d’écran OK','layouts':layouts},ensure_ascii=True))
   await browser.close()
 asyncio.run(main())

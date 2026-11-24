@@ -32,15 +32,18 @@ async def main():
         a,b=boxes
         await page.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2);await page.mouse.down()
         await page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2,steps=12);await page.mouse.up()
-        assert await page.locator('.cross').count()==4
-        await page.locator('#undo').click();assert await page.locator('.cross').count()==0
+        assert await page.evaluate("[12,13,14,15].every(i=>document.querySelector(`[data-cell='${i}'] .cross`))")
+        # Toute une ligne barrée : l'enfant est bloqué, l'avertissement s'ouvre tout seul.
+        assert await page.locator('#aide').is_visible() and await page.locator('#aide.alerte').count()==1
+        await page.locator('#aideOk').click()
+        await page.locator('#undo').click();assert await page.locator('.cross:not(.auto)').count()==0
         before=await page.evaluate(f'localStorage.getItem("{KEY}")')
-        board=await page.locator('#board').inner_html()
-        await page.locator('#hint').click();assert await page.locator('#info').is_visible()
-        assert await page.locator('#board').inner_html()==board
+        marks=await page.locator('#board').evaluate("b=>[...b.children].map(c=>c.innerHTML).join('|')")
+        await page.locator('#hint').click();assert await page.locator('#aide').is_visible()
+        assert await page.locator('#board').evaluate("b=>[...b.children].map(c=>c.innerHTML).join('|')")==marks
         assert await page.evaluate(f'localStorage.getItem("{KEY}")')==before
-        assert await page.locator('#info').inner_text() and await page.locator('.hinted').count()==0
-        await page.locator('#info .primary').click()
+        assert await page.locator('#aidePhrase').inner_text() and await page.locator('.aide-zone').count()>0
+        await page.locator('#aideOk').click();assert await page.locator('.aide-zone').count()==0
         # Real touch double tap, not synthetic dblclick.
         await page.locator('[data-cell="4"]').tap();await page.wait_for_timeout(70);await page.locator('[data-cell="4"]').tap()
         assert await page.locator('[data-cell="4"] img').count()==1
@@ -59,8 +62,8 @@ async def main():
         # Five chapters, automatic heads, wide and compact layouts.
         for width,height in [(390,844),(360,740),(768,1024)]:
             await page.set_viewport_size({'width':width,'height':height})
-            for level in [1,41,81,121,200]:
-                await page.evaluate(f"sessionStorage.setItem('testseed',JSON.stringify({{version:1,lang:'fr',completed:Array.from({{length:199}},(_,i)=>i+1),records:{{}},current:{level}}}))")
+            for level in [1,21,41,61,100]:
+                await page.evaluate(f"sessionStorage.setItem('testseed',JSON.stringify({{version:2,lang:'fr',completed:Array.from({{length:99}},(_,i)=>i+1),records:{{}},current:{level}}}))")
                 await page.goto(URL+f'?level={level}')
                 await page.locator('#board').wait_for();await page.wait_for_timeout(100)
                 data=await page.evaluate('''()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,board:document.getElementById('board').getBoundingClientRect().toJSON(),actions:document.querySelector('.actions').getBoundingClientRect().toJSON(),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length})''')

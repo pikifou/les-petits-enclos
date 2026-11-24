@@ -9,8 +9,8 @@
     {id:'chats',bg:'jardin',fr:'Le Jardin des Chats',en:'Cat Garden'}
   ];
   const texts = {
-    fr:{title:'Les Petits<br>Enclos',eyebrow:'Une aventure de logique',story:'Viens avec moi ! On traverse cinq mondes pour aider chaque animal à trouver sa place.',quiet:'200 énigmes, à ton rythme.',level:'Niveau',row:'1 par ligne',column:'1 par colonne',region:'1 par enclos',apart:'Sans se toucher, même par un coin.',gesture:'Appui : × · Double appui : animal · Glisse : ×',undo:'Annuler',reset:'Reprendre',hint:'Indice',keeper:'À chacun sa petite place.',ok:'D’accord',next:'Continuer',worlds:'Les cinq mondes',pause:'Petite pause',paused:'Ta grille est gardée.',start:'C’est parti !',resume:'Reprendre le niveau',solved:'enclos rangés',locked:'Termine le monde précédent',levels:'Niveaux',help:'Comment jouer',rules:['Un animal dans chaque ligne.','Un animal dans chaque colonne.','Un animal dans chaque enclos de couleur.','Deux animaux ne se touchent pas, même par un coin.'],controls:'Un appui marque une croix. Garde le doigt posé et glisse pour en tracer plusieurs. Un double appui pose automatiquement un animal disponible. Un autre double appui le retire. Appuie sur une croix pour l’effacer.',keyboard:'Au clavier : flèches pour se déplacer, Espace pour une croix, Entrée pour un animal.',hintNote:'L’indice donne une règle. À toi de trouver où elle s’applique. Tes croix sont des hypothèses : tu peux revenir dessus.',ruleTitle:'Une règle pour réfléchir',won:'Chacun a sa place !',winText:'Tous les animaux sont bien installés.',chapter:'Un nouveau monde t’attend !',finished:'Les cinq mondes sont rangés !',finishedText:'Tu as trouvé une place pour chacun. Tu peux revenir jouer dans tes mondes préférés.',allUsed:'Tous les animaux sont placés. Un double appui en retire un.',resetTitle:'Reprendre cette grille ?',resetText:'Les marques de cette grille seront effacées. Les enclos déjà terminés restent dans ton voyage.',confirm:'Oui, reprendre',saveError:'La sauvegarde est indisponible sur cet appareil.',musicOn:'Couper la musique',musicOff:'Remettre la musique',sfxOn:'Couper les bruitages',sfxOff:'Remettre les bruitages',map:'Choisir un monde',close:'Fermer',cell:'Ligne {r}, colonne {c}, enclos {z}',empty:'vide',cross:'croix',animal:'animal',lessons:{row:'Chaque ligne accueille un seul animal.',column:'Chaque colonne accueille un seul animal.',region:'Chaque enclos de couleur accueille un seul animal.',touch:'Deux animaux ne peuvent pas se toucher, même par un coin.',single:'Quand il ne reste qu’une place possible dans une ligne, une colonne ou un enclos, l’animal doit y aller.',blocked:'Une case peut être écartée si y poser un animal bloquerait toutes les places d’une ligne, d’une colonne ou d’un enclos.',hypothesis:'Si une hypothèse conduit, après plusieurs déductions, à bloquer toutes les places d’une ligne, d’une colonne ou d’un enclos, cette hypothèse peut être écartée.',possible:'Chaque ligne, chaque colonne et chaque enclos doivent garder au moins une place possible. Une croix peut parfois devoir être effacée.',won:'Chaque ligne, colonne et enclos accueille un animal, et aucun ne touche son voisin.',stuck:'Compare les places encore possibles dans les lignes, les colonnes et les enclos. Quand un groupe ne peut être rempli que dans une même ligne ou colonne, cela limite les autres groupes.'}},
-    en:{title:'Little<br>Enclosures',eyebrow:'A logic adventure',story:'Come with me! Let’s travel through five worlds and help every animal find a place.',quiet:'200 puzzles, at your own pace.',level:'Level',row:'1 per row',column:'1 per column',region:'1 per enclosure',apart:'No touching, even at a corner.',gesture:'Tap: × · Double tap: animal · Drag: ×',undo:'Undo',reset:'Restart',hint:'Hint',keeper:'A little place for everyone.',ok:'Got it',next:'Continue',worlds:'The five worlds',pause:'A little break',paused:'Your puzzle is saved.',start:'Let’s go!',resume:'Resume level',solved:'puzzles completed',locked:'Finish the previous world',levels:'Levels',help:'How to play',rules:['One animal in every row.','One animal in every column.','One animal in every colored enclosure.','Animals cannot touch, even at a corner.'],controls:'Tap to mark a cross. Hold and drag to mark several. Double tap to automatically place an available animal. Double tap again to remove it. Tap a cross to erase it.',keyboard:'Keyboard: arrows to move, Space for a cross, Enter for an animal.',hintNote:'The hint gives a rule. Find where it applies. Your crosses are assumptions: you can change them.',ruleTitle:'A rule to think about',won:'Everyone has a place!',winText:'All the animals are settled in.',chapter:'A new world is waiting!',finished:'All five worlds are settled!',finishedText:'You found a place for everyone. You can play again in your favorite worlds.',allUsed:'All animals are placed. Double tap one to remove it.',resetTitle:'Restart this puzzle?',resetText:'This puzzle’s marks will be cleared. Completed puzzles stay in your journey.',confirm:'Yes, restart',saveError:'Saving is unavailable on this device.',musicOn:'Mute music',musicOff:'Turn music on',sfxOn:'Mute sound effects',sfxOff:'Turn sound effects on',map:'Choose a world',close:'Close',cell:'Row {r}, column {c}, enclosure {z}',empty:'empty',cross:'cross',animal:'animal',lessons:{row:'Every row has exactly one animal.',column:'Every column has exactly one animal.',region:'Every colored enclosure has exactly one animal.',touch:'Animals cannot touch, even at a corner.',single:'When only one possible place remains in a row, column or enclosure, its animal must go there.',blocked:'A square can be ruled out if placing an animal there would block every possible place in a row, column or enclosure.',hypothesis:'If an assumption leads, after several deductions, to blocking every place in a row, column or enclosure, that assumption can be ruled out.',possible:'Every row, column and enclosure must keep at least one possible place. Sometimes a cross needs to be erased.',won:'Every row, column and enclosure has one animal, and no animals touch.',stuck:'Compare the remaining places in rows, columns and enclosures. When a group can only be filled in one row or column, that limits the other groups.'}}
+    fr:{title:'Les Petits<br>Enclos',eyebrow:'Une aventure de logique',story:'Viens avec moi ! On traverse cinq mondes pour aider chaque animal à trouver sa place.',quiet:'100 énigmes, à ton rythme.',level:'Niveau',row:'1 par ligne',column:'1 par colonne',region:'1 par enclos',apart:'Sans se toucher, même par un coin.',gesture:'Appui : × · Double appui : animal · Glisse : ×',undo:'Annuler',reset:'Reprendre',hint:'Indice',keeper:'À chacun sa petite place.',ok:'D’accord',next:'Continuer',worlds:'Les cinq mondes',pause:'Petite pause',paused:'Ta grille est gardée.',start:'C’est parti !',resume:'Reprendre le niveau',solved:'enclos rangés',locked:'Termine le monde précédent',levels:'Niveaux',help:'Comment jouer',rules:['Un animal dans chaque ligne.','Un animal dans chaque colonne.','Un animal dans chaque enclos de couleur.','Deux animaux ne se touchent pas, même par un coin.'],controls:'Un appui marque une croix. Garde le doigt posé et glisse pour en tracer plusieurs. Un double appui pose automatiquement un animal disponible. Un autre double appui le retire. Appuie sur une croix pour l’effacer.',keyboard:'Au clavier : flèches pour se déplacer, Espace pour une croix, Entrée pour un animal.',hintNote:'L’indice donne une règle. À toi de trouver où elle s’applique. Tes croix sont des hypothèses : tu peux revenir dessus.',ruleTitle:'Une règle pour réfléchir',won:'Chacun a sa place !',winText:'Tous les animaux sont bien installés.',chapter:'Un nouveau monde t’attend !',finished:'Les cinq mondes sont rangés !',finishedText:'Tu as trouvé une place pour chacun. Tu peux revenir jouer dans tes mondes préférés.',allUsed:'Tous les animaux sont placés. Un double appui en retire un.',resetTitle:'Reprendre cette grille ?',resetText:'Les marques de cette grille seront effacées. Les enclos déjà terminés restent dans ton voyage.',confirm:'Oui, reprendre',saveError:'La sauvegarde est indisponible sur cet appareil.',musicOn:'Couper la musique',musicOff:'Remettre la musique',sfxOn:'Couper les bruitages',sfxOff:'Remettre les bruitages',map:'Choisir un monde',close:'Fermer',cell:'Ligne {r}, colonne {c}, enclos {z}',empty:'vide',cross:'croix',animal:'animal',lessons:{row:'Chaque ligne accueille un seul animal.',column:'Chaque colonne accueille un seul animal.',region:'Chaque enclos de couleur accueille un seul animal.',touch:'Deux animaux ne peuvent pas se toucher, même par un coin.',single:'Quand il ne reste qu’une place possible dans une ligne, une colonne ou un enclos, l’animal doit y aller.',blocked:'Une case peut être écartée si y poser un animal bloquerait toutes les places d’une ligne, d’une colonne ou d’un enclos.',hypothesis:'Si une hypothèse conduit, après plusieurs déductions, à bloquer toutes les places d’une ligne, d’une colonne ou d’un enclos, cette hypothèse peut être écartée.',possible:'Chaque ligne, chaque colonne et chaque enclos doivent garder au moins une place possible. Une croix peut parfois devoir être effacée.',won:'Chaque ligne, colonne et enclos accueille un animal, et aucun ne touche son voisin.',stuck:'Compare les places encore possibles dans les lignes, les colonnes et les enclos. Quand un groupe ne peut être rempli que dans une même ligne ou colonne, cela limite les autres groupes.'}},
+    en:{title:'Little<br>Enclosures',eyebrow:'A logic adventure',story:'Come with me! Let’s travel through five worlds and help every animal find a place.',quiet:'100 puzzles, at your own pace.',level:'Level',row:'1 per row',column:'1 per column',region:'1 per enclosure',apart:'No touching, even at a corner.',gesture:'Tap: × · Double tap: animal · Drag: ×',undo:'Undo',reset:'Restart',hint:'Hint',keeper:'A little place for everyone.',ok:'Got it',next:'Continue',worlds:'The five worlds',pause:'A little break',paused:'Your puzzle is saved.',start:'Let’s go!',resume:'Resume level',solved:'puzzles completed',locked:'Finish the previous world',levels:'Levels',help:'How to play',rules:['One animal in every row.','One animal in every column.','One animal in every colored enclosure.','Animals cannot touch, even at a corner.'],controls:'Tap to mark a cross. Hold and drag to mark several. Double tap to automatically place an available animal. Double tap again to remove it. Tap a cross to erase it.',keyboard:'Keyboard: arrows to move, Space for a cross, Enter for an animal.',hintNote:'The hint gives a rule. Find where it applies. Your crosses are assumptions: you can change them.',ruleTitle:'A rule to think about',won:'Everyone has a place!',winText:'All the animals are settled in.',chapter:'A new world is waiting!',finished:'All five worlds are settled!',finishedText:'You found a place for everyone. You can play again in your favorite worlds.',allUsed:'All animals are placed. Double tap one to remove it.',resetTitle:'Restart this puzzle?',resetText:'This puzzle’s marks will be cleared. Completed puzzles stay in your journey.',confirm:'Yes, restart',saveError:'Saving is unavailable on this device.',musicOn:'Mute music',musicOff:'Turn music on',sfxOn:'Mute sound effects',sfxOff:'Turn sound effects on',map:'Choose a world',close:'Close',cell:'Row {r}, column {c}, enclosure {z}',empty:'empty',cross:'cross',animal:'animal',lessons:{row:'Every row has exactly one animal.',column:'Every column has exactly one animal.',region:'Every colored enclosure has exactly one animal.',touch:'Animals cannot touch, even at a corner.',single:'When only one possible place remains in a row, column or enclosure, its animal must go there.',blocked:'A square can be ruled out if placing an animal there would block every possible place in a row, column or enclosure.',hypothesis:'If an assumption leads, after several deductions, to blocking every place in a row, column or enclosure, that assumption can be ruled out.',possible:'Every row, column and enclosure must keep at least one possible place. Sometimes a cross needs to be erased.',won:'Every row, column and enclosure has one animal, and no animals touch.',stuck:'Compare the remaining places in rows, columns and enclosures. When a group can only be filled in one row or column, that limits the other groups.'}}
   };
   Object.assign(texts.fr, {
     gesture:'Double appui : animal · Un appui : × · Glisse : ×',
@@ -61,6 +61,57 @@
     end1:'All the animals are home!',end2:'In all five worlds, everyone has found their place again. Thank you for your help!',endTitle:'The End',endGo:'Continue',skip:'Skip',
     finiMark:'Finished',finiReplay:'Watch the ending again',complet:'{n} / 600 stars',storyReplay:'Watch the start of the story again'
   });
+  // L'aide : ce qu'il faut faire, dit très simplement, puis pourquoi, en citant la règle.
+  const ANIMAUX = {
+    fr:{lucioles:['une luciole','cette luciole','la luciole'],pandas:['un panda','ce panda','le panda'],hiboux:['un hibou','ce hibou','le hibou'],moutons:['un mouton','ce mouton','le mouton'],chats:['un chat','ce chat','le chat']},
+    en:{lucioles:['a firefly','this firefly','the firefly'],pandas:['a panda','this panda','the panda'],hiboux:['an owl','this owl','the owl'],moutons:['a sheep','this sheep','the sheep'],chats:['a cat','this cat','the cat']}
+  };
+  // Le nom d'un enclos dit sa couleur, en plus de la zone qui s'éclaire sur la grille.
+  const COULEURS = {fr:['jaune','vert','violet','orange','bleu','beige','rose','turquoise'],en:['yellow','green','purple','orange','blue','beige','pink','teal']};
+  Object.assign(texts.fr, {aide:{
+    faire:{
+      seule:'Pose {un} ici.',
+      bloque:{memeLigne:'Mets des croix sur le reste de cette ligne.',memeColonne:'Mets des croix sur le reste de cette colonne.',memeEnclos:'Mets des croix sur les autres cases de {enclos}.',touche:'Mets des croix sur ces cases.',mixte:'Mets des croix sur ces cases.'},
+      hypothese:'Mets une croix ici.',
+      impasse:{croix1:'Efface cette croix.',croix:'Efface ces {n} croix.',croixAmont1:'Efface cette croix.',croixAmont:'Efface ces {n} croix.',animal1:'Retire {ce}.',animal:'Retire ces {n} animaux.'},
+      doute:{croix1:'Efface cette croix.'},
+      aucune:'Cherche une ligne, une colonne ou un enclos où il reste peu de places.'
+    },
+    pourquoi:{
+      seule:'C’est la seule case libre {du}, et il faut {un} par {par}.',
+      bloque:{memeLigne:'Les cases libres {du} sont toutes sur cette ligne : {le} {du} sera sur cette ligne. Et il n’y a qu’{un} par ligne : le reste de la ligne reste vide.',memeColonne:'Les cases libres {du} sont toutes dans cette colonne : {le} {du} sera dans cette colonne. Et il n’y a qu’{un} par colonne : le reste de la colonne reste vide.',memeEnclos:'Les cases libres {du} sont toutes dans {enclos} : {le} {du} sera dans {enclos}. Et il n’y a qu’{un} par enclos : les autres cases de {enclos} restent vides.',touche:'Les cases libres {du} touchent toutes ces cases : {le} {du} les touchera forcément. Et deux animaux ne se touchent jamais : elles restent vides.',mixte:'Où que soit {le} {du}, il empêchera ces cases : un seul animal par ligne, par colonne et par enclos, et jamais deux qui se touchent.'},
+      hypothese:'Si {un} était ici, il n’y aurait plus aucune case libre {dans}. Or il faut {un} par {par}.',
+      impasse:{croix1:'Tout est barré {dans}, alors qu’il faut {un} par {par}. Aucun animal posé n’interdit cette case : tu ne pouvais pas être sûr qu’elle était vide.',croix:'Tout est barré {dans}, alors qu’il faut {un} par {par}. Aucun animal posé n’interdit ces {n} cases : tu ne pouvais pas être sûr qu’elles étaient vides.',croixAmont1:'Tout est barré {dans}, alors qu’il faut {un} par {par}. Ça vient de cette croix : aucun animal posé n’interdit sa case, tu ne pouvais pas être sûr qu’elle était vide.',croixAmont:'Tout est barré {dans}, alors qu’il faut {un} par {par}. Ça vient de ces {n} croix : aucun animal posé n’interdit leurs cases, tu ne pouvais pas être sûr qu’elles étaient vides.',animal1:'Tout est barré {dans}, alors qu’il faut {un} par {par}. Rien ne permettait d’être sûr de la place de cet animal.',animal:'Tout est barré {dans}, alors qu’il faut {un} par {par}. Rien ne permettait d’être sûr de la place de ces {n} animaux.'},
+      doute:{croix1:'C’est la seule case libre {du} quand on ne garde que ce qui est sûr, et il faut {un} par {par}. Aucun animal posé n’interdit cette case : tu ne pouvais pas être sûr qu’elle était vide.'}
+    },
+    groupe:{row:['cette ligne','de cette ligne','dans cette ligne'],column:['cette colonne','de cette colonne','dans cette colonne'],region:['l’enclos {c}','de l’enclos {c}','dans l’enclos {c}']},
+    par:{row:'ligne',column:'colonne',region:'enclos'},
+    refus:{touch:'Pas ici : cette case touche {un}.',row:'Pas ici : il y a déjà {un} sur cette ligne.',column:'Pas ici : il y a déjà {un} dans cette colonne.',region:'Pas ici : il y a déjà {un} dans cet enclos.'},
+    avant:{impasse:'Attention, tu es bloqué !'},nombres:['','','deux','trois','quatre','cinq','six','sept','huit'],
+    ok:'D’accord'
+  }});
+  Object.assign(texts.en, {aide:{
+    faire:{
+      seule:'Put {un} here.',
+      bloque:{memeLigne:'Put crosses on the rest of this row.',memeColonne:'Put crosses on the rest of this column.',memeEnclos:'Put crosses on the other squares of {enclos}.',touche:'Put crosses on these squares.',mixte:'Put crosses on these squares.'},
+      hypothese:'Put a cross here.',
+      impasse:{croix1:'Erase this cross.',croix:'Erase these {n} crosses.',croixAmont1:'Erase this cross.',croixAmont:'Erase these {n} crosses.',animal1:'Remove {ce}.',animal:'Remove these {n} animals.'},
+      doute:{croix1:'Erase this cross.'},
+      aucune:'Look for a row, a column or an enclosure with few places left.'
+    },
+    pourquoi:{
+      seule:'It is the only free square {du}, and each {par} needs {un}.',
+      bloque:{memeLigne:'The free squares {du} are all in this row: {le} {du} will be in this row. And there is only one animal per row: the rest of the row stays empty.',memeColonne:'The free squares {du} are all in this column: {le} {du} will be in this column. And there is only one animal per column: the rest of the column stays empty.',memeEnclos:'The free squares {du} are all in {enclos}: {le} {du} will be in {enclos}. And there is only one animal per enclosure: the other squares of {enclos} stay empty.',touche:'The free squares {du} all touch these squares: {le} {du} will touch them. And two animals never touch: they stay empty.',mixte:'Wherever {le} {du} goes, it will block these squares: one animal per row, per column and per enclosure, and never two touching.'},
+      hypothese:'If {un} were here, there would be no free square left {dans}. But each {par} needs {un}.',
+      impasse:{croix1:'Everything is crossed out {dans}, but each {par} needs {un}. No animal on the grid forbids this square: you could not be sure it was empty.',croix:'Everything is crossed out {dans}, but each {par} needs {un}. No animal on the grid forbids these {n} squares: you could not be sure they were empty.',croixAmont1:'Everything is crossed out {dans}, but each {par} needs {un}. It comes from this cross: no animal on the grid forbids its square, you could not be sure it was empty.',croixAmont:'Everything is crossed out {dans}, but each {par} needs {un}. It comes from these {n} crosses: no animal on the grid forbids their squares, you could not be sure they were empty.',animal1:'Everything is crossed out {dans}, but each {par} needs {un}. Nothing told you for sure where this animal goes.',animal:'Everything is crossed out {dans}, but each {par} needs {un}. Nothing told you for sure where these {n} animals go.'},
+      doute:{croix1:'It is the only free square {du} when you keep only what is sure, and each {par} needs {un}. No animal on the grid forbids this square: you could not be sure it was empty.'}
+    },
+    groupe:{row:['this row','of this row','in this row'],column:['this column','of this column','in this column'],region:['the {c} enclosure','of the {c} enclosure','in the {c} enclosure']},
+    par:{row:'row',column:'column',region:'enclosure'},
+    refus:{touch:'Not here: this square touches {un}.',row:'Not here: there is already {un} in this row.',column:'Not here: there is already {un} in this column.',region:'Not here: there is already {un} in this enclosure.'},
+    avant:{impasse:'Careful, you are stuck!'},nombres:['','','two','three','four','five','six','seven','eight'],
+    ok:'Got it'
+  }});
   const KEY = 'les-petits-enclos.v1';
   let saved;
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
@@ -68,11 +119,20 @@
   let lang = ['fr','en'].includes(saved.lang) ? saved.lang : navigator.language.startsWith('fr') ? 'fr' : 'en';
   // Le son se règle dans Ludiworld (kit 0.5) : musique et bruitages allumés au départ. L'ancien « sound » de la sauvegarde ne compte plus.
   let son = {musique:true,bruitages:true,voix:true}, current = 1, state, level, world, history = [], gesture = null, pendingTap = null;
-  let adventureCurrent=Number.isInteger(saved.current)&&saved.current>=1&&saved.current<=200?saved.current:1;
+  // 100 grilles (5 mondes de 20). Une partie de l'ancien jeu (200 grilles, sauvegarde version 1) garde les grilles
+  // finies qui sont restées : chaque grille reprise porte son ancien numéro (« ancien »).
+  const TOTAL = PUZZLES.levels.length, PAR_MONDE = TOTAL / 5;
+  if (saved.version !== 2 && (Array.isArray(saved.completed) || saved.records || saved.current)) {
+    const nouveau = new Map(PUZZLES.levels.filter(l => l.ancien).map(l => [l.ancien, l.id]));
+    saved.completed = (Array.isArray(saved.completed) ? saved.completed : []).map(n => nouveau.get(n)).filter(Boolean);
+    const anciens = saved.records && typeof saved.records === 'object' ? saved.records : {};
+    saved.records = Object.fromEntries(Object.entries(anciens).filter(([k]) => nouveau.has(Number(k))).map(([k, v]) => [String(nouveau.get(Number(k))), v]));
+    saved.current = nouveau.get(saved.current) || null;
+    delete saved.bestStars;
+  }
+  let adventureCurrent=Number.isInteger(saved.current)&&saved.current>=1&&saved.current<=TOTAL?saved.current:1;
   let records = saved.records && typeof saved.records === 'object' && !Array.isArray(saved.records) ? saved.records : {};
-  const completed = new Set((Array.isArray(saved.completed) ? saved.completed : []).filter(n => Number.isInteger(n) && n >= 1 && n <= 200));
-  const bestStars = {};
-  if (saved.bestStars && typeof saved.bestStars === 'object') for (let id=1;id<=200;id++) if ([1,2,3].includes(saved.bestStars[id])) bestStars[id]=saved.bestStars[id];
+  const completed = new Set((Array.isArray(saved.completed) ? saved.completed : []).filter(n => Number.isInteger(n) && n >= 1 && n <= TOTAL));
   let paused = false, wrapping = false, won = false, mode = 'home', shownWorld = 0, audio;
   let training = null, introSeen = saved.introSeen === true;
   const storedTraining=Training.migrate(saved.training);
@@ -83,12 +143,12 @@
   const rows=()=>level.rows||level.size,cols=()=>level.cols||level.size,tokens=()=>level.animals||level.size;
   const inspect=()=>training?Training.inspect(level,state):Logic.inspect(level,state.marks);
   const t = key => texts[lang][key];
-  const unlocked = () => { let id = 1; while (id < 200 && completed.has(id)) id++; return id; };
+  const unlocked = () => { let id = 1; while (id < TOTAL && completed.has(id)) id++; return id; };
   const kit = window.Ludi?.init({game:'les-petits-enclos'});
   if (kit?.inLauncher()) document.body.classList.add('embedded');
   const headFile = (w, head, id=training?1:current) => `assets/${w.id}-${(head + (id-1)%8)%8}.webp`;
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({version:1,lang,current:adventureCurrent,completed:[...completed],bestStars,records,training:trainingProgress,introSeen})); }
+    try { localStorage.setItem(KEY, JSON.stringify({version:2,lang,current:adventureCurrent,completed:[...completed],records,training:trainingProgress,introSeen})); }
     catch { $('feedback').textContent = t('saveError'); }
   }
   function remember() {
@@ -97,11 +157,9 @@
     save();
   }
   function clearTap() { pendingTap = null; }
-  // Fini quand les 200 enclos (les cinq mondes) sont rangés ; complet = étoiles gagnées sur les 600 possibles.
-  const starTotal = () => Object.values(bestStars).reduce((sum,n)=>sum+n,0);
+  // Fini quand tous les enclos (les cinq mondes) sont rangés. Rien d'autre à compléter après la fin.
   function reportState() {
-    if (completed.size===200) kit?.fini();
-    if (starTotal()>0) kit?.complet(starTotal()/600);
+    if (completed.size===TOTAL) kit?.fini();
   }
   // L'histoire : une petite vidéo si elle est là, puis l'image fixe avec le texte et un bouton.
   // Sans vidéo (hors ligne, mouvement réduit, fichier manquant) : directement l'image et le texte.
@@ -140,18 +198,12 @@
       });
     } catch { /* Audio remains optional. */ }
   }
-  const starMarkup = count => Array.from({length:3},(_,i)=>`<span class="star ${i<count?'earned':'empty'}">★</span>`).join('');
-  const errorText = count => `${count} ${t(count===1?'error':'errors')}`;
   function feedback(type,text) {
     clearTimeout(noticeTimer); notice={type,text}; renderStatus();
     noticeTimer=setTimeout(()=>{notice=null;renderStatus();},type==='error'?7000:type==='guide'?6000:1400);
   }
   function renderStatus() {
     if(!state)return;
-    const count=S.stars(state.errors), stars=$('stars');
-    if(lastStars!==count) {stars.innerHTML=starMarkup(count);if(lastStars>=0&&!reducedMotion)stars.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:300});lastStars=count;}
-    $('errors').textContent=errorText(state.errors);
-    $('starHelp').setAttribute('aria-label',`${count} ${t('stars')}, ${errorText(state.errors)}. ${t('starTitle')}`);
     const result=inspect(), text=notice?.text || (result.rule?t('lessons')[result.rule]:'');
     $('feedback').textContent=text; $('feedback').dataset.tone=notice?.type || (result.rule?'error':'neutral');
     $('counter').dataset.complete=String(result.count===tokens());
@@ -175,13 +227,13 @@
     if(training&&(result.kind==='error'||result.kind==='blocked'||result.kind==='full')){trainingFeedback(result.rule);return;}
     finishAction(before,length);
     if(result.kind==='error') {
-      const key=result.rule?`error${result.rule[0].toUpperCase()+result.rule.slice(1)}`:'wrong';
-      feedback('error',t(key));effect(cell,'error',head);tone('error');
+      effect(cell,'error',head);tone('error');
       try { navigator.vibrate?.(35); } catch { /* Haptics are optional. */ }
-      if(training||current<=40) showMistake(cell,result.rule,t(key));
-    } else if(result.kind==='placed') {feedback('success',t('placed'));effect(cell,'success',result.head);if(!won&&!training?.done)tone();}
-    else if(result.kind==='removed') {feedback('neutral',t('removed'));tone('mark');}
+      refuser(cell,result.rule);
+    } else if(result.kind==='placed') {if(!won&&!training?.done)tone();}
+    else if(result.kind==='removed') {tone('mark');}
     else if(result.kind==='full')feedback('neutral',t('allUsed'));
+    if(result.kind!=='error')apresGeste();
   }
   function ruleIcon(kind) {
     return `<svg viewBox="0 0 30 30" fill="none">${Array.from({length:9},(_,i)=>{const active=kind==='row'?Math.floor(i/3)===1:kind==='column'?i%3===1:[0,1,3,4].includes(i);return `<rect x="${i%3*9+2}" y="${Math.floor(i/3)*9+2}" width="8" height="8" rx="2" fill="${active?'#dca948':'#edf3eb'}" stroke="#fff" stroke-width="1.2"/>`;}).join('')}<circle cx="15" cy="15" r="2.5" fill="#365c47"/></svg>`;
@@ -209,35 +261,35 @@
     cancelGesture();clearDemo();if(training)remember();training=null;document.body.classList.remove('training-mode','training-basics');$('trainingCard').hidden=true;clearTap(); clearEffects(); mode='home'; closeDialogs(); $('play').hidden=true; $('home').hidden=false;
     backdrop(worlds[0]); translate(); music();
     const resume = Number.isInteger(saved.current) && saved.current>=1 && saved.current<=unlocked() && !completed.has(saved.current) ? saved.current : unlocked();
-    $('continue').textContent=completed.size===200?t('worlds'):completed.size || records[resume] ? `${t('resume')} ${resume}`:t('start');
-    $('continue').onclick=()=>completed.size===200?openWorld(4):withIntro(()=>loadLevel(resume));
-    $('total').textContent=`${completed.size} / 200 ${t('solved')}`;
-    $('fini').hidden=completed.size!==200;
-    $('complet').innerHTML=`<span aria-hidden="true">★</span> ${t('complet').replace('{n}',starTotal())}`;
+    $('continue').textContent=completed.size===TOTAL?t('worlds'):completed.size || records[resume] ? `${t('resume')} ${resume}`:t('start');
+    $('continue').onclick=()=>completed.size===TOTAL?openWorld(4):withIntro(()=>loadLevel(resume));
+    $('total').textContent=`${completed.size} / ${TOTAL} ${t('solved')}`;
+    $('fini').hidden=completed.size!==TOTAL;
     $('finiBadge').setAttribute('aria-label',`${t('finiMark')}. ${t('finiReplay')}`);$('finiBadge').title=t('finiReplay');
     $('trainingSummary').textContent=t(trainingProgress.completed.length===Training.steps.length?'trainingReplay':trainingProgress.session?'trainingResume':'trainingIntro');
     $('trainingCount').textContent=`${trainingProgress.completed.length} / ${Training.steps.length}`;
     $('worlds').replaceChildren();
     worlds.forEach((w,i)=>{
-      const count=[...completed].filter(id=>Math.floor((id-1)/40)===i).length, button=document.createElement('button'); button.className='world-card'; button.style.backgroundImage=`url('assets/${w.bg}.webp')`; button.disabled=unlocked()<i*40+1;
-      button.innerHTML=`<img src="${headFile(w,0,i*40+1)}" alt=""><span><strong>${w[lang]}</strong><small>${button.disabled?t('locked'):`${t('levels')} ${i*40+1}–${i*40+40}`}</small></span><span class="world-progress">${count} / 40</span>`;
+      const count=[...completed].filter(id=>Math.floor((id-1)/PAR_MONDE)===i).length, button=document.createElement('button'); button.className='world-card'; button.style.backgroundImage=`url('assets/${w.bg}.webp')`; button.disabled=unlocked()<i*PAR_MONDE+1;
+      button.innerHTML=`<img src="${headFile(w,0,i*PAR_MONDE+1)}" alt=""><span><strong>${w[lang]}</strong><small>${button.disabled?t('locked'):`${t('levels')} ${i*PAR_MONDE+1}–${i*PAR_MONDE+PAR_MONDE}`}</small></span><span class="world-progress">${count} / ${PAR_MONDE}</span>`;
       button.onclick=()=>openWorld(i); $('worlds').append(button);
     });
   }
   function openWorld(i) {
     clearTap(); shownWorld=i; $('levelTitle').textContent=worlds[i][lang]; $('levelList').replaceChildren();
-    for(let id=i*40+1;id<=i*40+40;id++) {
-      const b=document.createElement('button'); b.innerHTML=`<strong>${id}</strong>${bestStars[id]?`<small class="level-stars">${'★'.repeat(bestStars[id])}</small>`:completed.has(id)?'<small>✓</small>':''}`; b.disabled=id>unlocked(); b.className=(completed.has(id)?'done ':'')+(id===unlocked()?'current':''); b.setAttribute('aria-label',`${t('level')} ${id}${bestStars[id]?`, ${bestStars[id]} ${t('stars')}`:completed.has(id)?' ✓':''}`); b.onclick=()=>loadLevel(id); $('levelList').append(b);
+    for(let id=i*PAR_MONDE+1;id<=i*PAR_MONDE+PAR_MONDE;id++) {
+      const b=document.createElement('button'); b.innerHTML=`<strong>${id}</strong>${completed.has(id)?'<small>✓</small>':''}`; b.disabled=id>unlocked(); b.className=(completed.has(id)?'done ':'')+(id===unlocked()?'current':''); b.setAttribute('aria-label',`${t('level')} ${id}${completed.has(id)?' ✓':''}`); b.onclick=()=>loadLevel(id); $('levelList').append(b);
     }
     $('levels').showModal();
   }
   function closeDialogs() { document.querySelectorAll('dialog[open]').forEach(d=>d.close()); }
   function loadLevel(id, practice=false) {
+    probleme=null;
     cancelGesture();clearDemo();
-    if(!practice){training=null;document.body.classList.remove('training-mode','training-basics');$('trainingCard').hidden=true;$('play').querySelector('.hud h1 small').textContent='/ 200';}
+    if(!practice){training=null;document.body.classList.remove('training-mode','training-basics');$('trainingCard').hidden=true;$('play').querySelector('.hud h1 small').textContent=`/ ${TOTAL}`;}
     cancelGesture(); clearTap(); clearEffects(); clearTimeout(noticeTimer); notice=null; closeDialogs();
-    if(!practice){current=Math.max(1,Math.min(200,id));adventureCurrent=current;saved.current=current;}
-    if(practice){level=training.level;world=worlds.find(w=>w.id===Training.steps[training.index].species)||worlds[0];state=training.state;}else{level=PUZZLES.levels[current-1]; world=worlds[Math.floor((current-1)/40)]; state=S.restore(level,records[current]);}
+    if(!practice){current=Math.max(1,Math.min(TOTAL,id));adventureCurrent=current;saved.current=current;}
+    if(practice){level=training.level;world=worlds.find(w=>w.id===Training.steps[training.index].species)||worlds[0];state=training.state;}else{level=PUZZLES.levels[current-1]; world=worlds[Math.floor((current-1)/PAR_MONDE)]; state=S.restore(level,records[current]);}
     history=practice?(training.history||[]):[];lastCount=-1;lastStars=-1; won=!training&&Logic.inspect(level,state.marks).won; mode='play'; $('home').hidden=true; $('play').hidden=false;
     backdrop(world); translate(); music(); $('worldName').textContent=world[lang]; $('number').textContent=current;
     $('board').style.setProperty('--n',cols());$('board').style.setProperty('--rows',rows());$('board').closest('.board-frame').style.setProperty('--ratio',cols()/rows()); $('board').setAttribute('aria-rowcount',rows()); $('board').setAttribute('aria-colcount',cols()); $('board').replaceChildren();
@@ -248,6 +300,7 @@
     });
     render(); remember();
     if(won) celebrate(false);
+    else apresGeste(); // une grille reprise déjà bloquée : l'avertissement s'ouvre tout de suite
     const url=new URL(location.href); url.searchParams.set('level',current);if(!practice)url.searchParams.delete('practice'); window.history.replaceState(null,'',url);
   }
   function startTraining(index=0,resume=true) {
@@ -345,13 +398,16 @@
     }
     later(1300,()=>{clearDemo();clearTap();clearTimeout(noticeTimer);notice=null;training.stage='try';training.demoCell=undefined;render();remember();});
   }
+  // Les croix automatiques : les cases qu'un animal posé interdit. Elles se libèrent quand on le retire.
+  const croixAuto=()=>training||!level?[]:EnclosAide.interdites(level,state.marks);
   function render() {
     if(!state) return;
     const result=inspect();
+    const auto=croixAuto();
     [...$('board').children].forEach((b,cell)=>{
-      const html=state.marks[cell]===1?`<img src="${headFile(world,state.heads[cell])}" alt="">`:state.marks[cell]===2?'<span class="cross" aria-hidden="true"></span>':'';
+      const html=state.marks[cell]===1?`<img src="${headFile(world,state.heads[cell])}" alt="">`:state.marks[cell]===2?'<span class="cross" aria-hidden="true"></span>':auto[cell]?'<span class="cross auto" aria-hidden="true"></span>':'';
       if(b.innerHTML!==html) b.innerHTML=html;
-      b.setAttribute('aria-label',t('cell').replace('{r}',Math.floor(cell/cols())+1).replace('{c}',cell%cols()+1).replace('{z}',level.regions[cell]+1)+`, ${t(state.marks[cell]===1?'animal':state.marks[cell]===2?'cross':'empty')}`);
+      b.setAttribute('aria-label',t('cell').replace('{r}',Math.floor(cell/cols())+1).replace('{c}',cell%cols()+1).replace('{z}',level.regions[cell]+1)+`, ${t(state.marks[cell]===1?'animal':state.marks[cell]===2||auto[cell]?'cross':'empty')}`);
     });
     if(lastCount!==result.count) {
       $('counter').textContent=`${result.count} / ${tokens()}`;
@@ -371,22 +427,21 @@
   }
   function celebrate(report) {
     if(report) {
-      const first=!completed.has(current); completed.add(current); bestStars[current]=Math.max(bestStars[current]||0,S.stars(state.errors)); remember();
+      const first=!completed.has(current); completed.add(current); remember();
       if(first) { kit?.progress('enclos_termines',completed.size);kit?.progress('dernier_niveau_termine',current);kit?.score('enclos_termines',completed.size,{better:'higher'}); }
       reportState(); kit?.checkpoint('fin-enclos'); tone('win');
       // Les cinq mondes viennent d'être rangés : la fin de l'histoire, puis l'écran de victoire de la grille.
-      if(first&&completed.size===200&&!paused){cinematic('fin',()=>{if(mode==='play'&&won)showVictory();});return;}
+      if(first&&completed.size===TOTAL&&!paused){cinematic('fin',()=>{if(mode==='play'&&won)showVictory();});return;}
     }
     if(paused) return;
     showVictory();
   }
   function showVictory() {
-    const all=completed.size===200, chapter=current%40===0&&current<200;
+    const all=completed.size===TOTAL, chapter=current%PAR_MONDE===0&&current<TOTAL;
     $('winTitle').textContent=t(all?'finished':'won'); $('winText').textContent=t(all?'finishedText':chapter?'chapter':'winText');
-    $('winStars').innerHTML=starMarkup(S.stars(state.errors));$('winStars').setAttribute('aria-label',`${S.stars(state.errors)} ${t('stars')}`);$('winScore').textContent=errorText(state.errors);
     $('winHeads').replaceChildren();
     state.heads.filter(id=>id>=0).sort((a,b)=>a-b).forEach(head=>{const img=document.createElement('img');img.src=headFile(world,head);img.alt='';$('winHeads').append(img);});
-    $('next').hidden=wrapping||all||current===200; $('next').textContent=t('next'); $('victory').showModal(); render();
+    $('next').hidden=wrapping||all||current===TOTAL; $('next').textContent=t('next'); $('victory').showModal(); render();
   }
   function info(title,content,note='') {
     cancelGesture();clearTap();$('infoContent').innerHTML=`<h2>${title}</h2>${content}${note?`<p class="info-note">${note}</p>`:''}`;
@@ -402,27 +457,90 @@
     document.body.classList.add('rule-visible');requestAnimationFrame(fitRuleSheet);
   }
   function clearRuleSheet() {
-    if(!$('mistake').open){
-      $('board').querySelectorAll('.rule-related,.rule-attempt').forEach(cell=>cell.classList.remove('rule-related','rule-attempt'));
-      $('board').querySelectorAll('.rule-preview').forEach(node=>node.remove());
-    }
     if(document.querySelector('dialog.rule-sheet[open]'))return;
     document.body.classList.remove('rule-visible');document.body.style.removeProperty('--rule-height');
   }
-  let mistakeCell = null;
-  function showMistake(cell,rule,message) {
-    cancelGesture();clearTap();clearEffects();mistakeCell=cell;
-    $('errorMessage').textContent=rule?message:t('errorNoFinish');
-    $('errorRule').textContent=rule?t('lessons')[rule]:t('errorAllRules');
-    $('errorDrawing').replaceChildren();
-    const row=Math.floor(cell/cols()),col=cell%cols();
-    [...$('board').children].forEach((button,index)=>{
-      const r=Math.floor(index/cols()),c=index%cols();
-      const related=rule==='row'?r===row:rule==='column'?c===col:rule==='region'?level.regions[index]===level.regions[cell]:rule==='touch'?Math.abs(r-row)<=1&&Math.abs(c-col)<=1:false;
-      button.classList.toggle('rule-related',related);button.classList.toggle('rule-attempt',index===cell);
+  // Le panneau d'aide : ce qu'il faut faire (en gros), pourquoi (dessous, en citant la règle), et sur la grille la zone,
+  // les cases concernées et, en transparence, les croix ou l'animal à poser.
+  // L'avertissement « bloqué » s'ouvre une seule fois par problème ; ensuite, ce qu'il montre reste marqué sur la
+  // grille (la croix ou l'animal qui ne peut pas rester), sans que le panneau revienne à chaque geste.
+  let aide=null, probleme=null;
+  function phrasesAide(e) {
+    const A=t('aide'),[un,ce,le]=ANIMAUX[lang][world.id],cap=x=>x[0].toUpperCase()+x.slice(1);
+    const nom=(g,forme)=>g?A.groupe[g.kind][forme].replace('{c}',COULEURS[lang][g.index%8]):'';
+    const enclos=e.enclos!==undefined?A.groupe.region[0].replace('{c}',COULEURS[lang][e.enclos%8]):'';
+    const remplir=x=>(x||'').replace(/\{n\}/g,A.nombres[e.cibles.length]||e.cibles.length).replace(/\{Ce\}/g,cap(ce)).replace(/\{ce\}/g,ce).replace(/\{un\}/g,un).replace(/\{le\}/g,le).replace(/\{groupe\}/g,nom(e.groupe,0)).replace(/\{du\}/g,nom(e.groupe,1)).replace(/\{dans\}/g,nom(e.groupe,2)).replace(/\{enclos\}/g,enclos).replace(/\{par\}/g,e.groupe?A.par[e.groupe.kind]:'');
+    const pick=(table)=>e.type==='bloque'?table.bloque[e.raison]:e.type==='impasse'||e.type==='doute'?table[e.type][e.cause+(e.cibles.length>1?'':'1')]:table[e.type];
+    return {faire:cap(remplir(pick(A.faire))),pourquoi:e.type==='aucune'?'':cap(remplir(pick(A.pourquoi)))};
+  }
+  function marquesAide() {
+    $('board').classList.remove('aide-active');
+    $('board').querySelectorAll('.cell').forEach(b=>{b.classList.remove('aide-zone','aide-source','aide-cible','aide-croix','aide-animal','aide-effacer','probleme');b.style.removeProperty('--aide-tete');});
+    const cells=$('board').children;
+    // Ce que l'avertissement a montré reste marqué tant que ce n'est pas corrigé.
+    if(probleme)probleme.cibles.forEach(i=>{if(cells[i]&&(probleme.action==='effacer'?state.marks[i]===2:state.marks[i]===1))cells[i].classList.add('probleme');});
+    if(!aide||aide.etape.type==='aucune')return;
+    const e=aide.etape,tete=`url('${headFile(world,Math.max(0,state.selected))}')`;
+    $('board').classList.add('aide-active');
+    e.zone.forEach(i=>cells[i].classList.add('aide-zone'));
+    if(e.source!==undefined)cells[e.source].classList.add('aide-source');
+    e.cibles.forEach(i=>{
+      cells[i].classList.add('aide-cible');
+      if(EnclosAide.faite(level,state.marks,{...e,cibles:[i]}))return;
+      cells[i].classList.add(e.action==='animal'?'aide-animal':e.action==='croix'?'aide-croix':'aide-effacer');
+      if(e.action==='animal')cells[i].style.setProperty('--aide-tete',tete);
     });
-    const preview=document.createElement('span');preview.className='rule-preview';preview.setAttribute('aria-hidden','true');preview.style.backgroundImage=`url('${headFile(world,Math.max(0,state.selected))}')`;$('board').children[cell].append(preview);
-    $('mistake').showModal();activateRuleSheet();
+  }
+  function ouvrirAide(etape,avant=null) {
+    if(!etape||training||mode!=='play')return;
+    cancelGesture();clearTap();
+    aide={etape,avant};
+    if(etape.type==='impasse')probleme=etape;
+    const A=t('aide'),p=phrasesAide(etape);
+    $('aideAvant').textContent=avant?A.avant[avant]:'';$('aideAvant').hidden=!avant;
+    $('aide').classList.toggle('alerte',avant==='impasse');
+    $('aidePhrase').textContent=p.faire;$('aidePourquoi').textContent=p.pourquoi;$('aidePourquoi').hidden=!p.pourquoi;
+    $('aideOk').setAttribute('aria-label',A.ok);$('aideOk').title=A.ok;
+    marquesAide();
+    if(!$('aide').open)$('aide').show();
+    placerAide();
+  }
+  // Le panneau se pose par-dessus le bas de l'écran sans rien déplacer : la grille reste où elle est.
+  // Il ne dépasse pas la place libre sous la grille (il défile si le texte est long) ; en paysage, il se met à côté.
+  function placerAide() {
+    const panneau=$('aide');if(!panneau.open)return;
+    panneau.style.maxHeight='';
+    if(getComputedStyle(panneau).left!=='0px'&&parseFloat(getComputedStyle(panneau).left)>8)return;
+    const place=innerHeight-$('board').closest('.board-frame').getBoundingClientRect().bottom-6;
+    panneau.style.maxHeight=`${Math.max(112,Math.floor(place))}px`;
+  }
+  function fermerAide() { aide=null; marquesAide(); if($('aide').open)$('aide').close(); }
+  // Après chaque geste : ce que l'aide demandait est-il fait ? L'enfant est-il bloqué ?
+  // Rien n'est jamais validé ni félicité : une pose permise peut être fausse, et le jeu ne le dit pas.
+  function apresGeste() {
+    if(training||won||mode!=='play')return;
+    if(aide&&aide.etape.type!=='aucune'&&aide.etape.type!=='impasse'&&EnclosAide.faite(level,state.marks,aide.etape))fermerAide();
+    const bloque=EnclosAide.impasse(level,state.marks,state.ordre);
+    if(!bloque){probleme=null;if(aide&&aide.etape.type==='impasse')fermerAide();else marquesAide();return;}
+    // Le même problème, ou une partie de lui (une croix effacée sur deux) : on ne rouvre pas, on garde les marques.
+    const deja=probleme&&bloque.cibles.every(i=>probleme.cibles.includes(i));
+    probleme=bloque;
+    if(deja){if(aide&&aide.etape.type==='impasse')ouvrirAide(bloque,'impasse');else marquesAide();}
+    else ouvrirAide(bloque,'impasse');
+  }
+  // Un animal refusé (il enfreint une règle visible) : il apparaît, tremble et s'en va ; l'animal qui gêne s'éclaire ;
+  // une ligne dit pourquoi. Pas de fenêtre.
+  function refuser(cell,rule) {
+    const A=t('aide'),un=ANIMAUX[lang][world.id][0];
+    if(rule)feedback('error',A.refus[rule].replace('{un}',un));
+    const cells=$('board').children;
+    const n=cols(),meme=(a,b)=>rule==='row'?Math.floor(a/n)===Math.floor(b/n):rule==='column'?a%n===b%n:rule==='region'?level.regions[a]===level.regions[b]:EnclosAide.lien(level,a,b)==='touch';
+    state.marks.forEach((m,a)=>{if(m===1&&a!==cell&&meme(a,cell)){cells[a].classList.add('gene');effectTimers.push(setTimeout(()=>cells[a].classList.remove('gene'),1200));}});
+  }
+  // Lire une phrase quand l'enfant appuie dessus (jamais d'elle-même), si la voix est permise.
+  function dire(texte) {
+    if(son.voix===false||!window.speechSynthesis||!texte)return;
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(texte);u.lang=lang==='fr'?'fr-FR':'en-GB';u.rate=.95;speechSynthesis.speak(u);}catch{/* La voix reste facultative. */}
   }
   function ruleDrawing(kind) {
     const face=headFile(world||worlds[0],0), chosen=kind==='touch'?[5,10]:[5];
@@ -450,7 +568,11 @@
     if(!g.committed){const errors=state.errors;state=S.clone(g.before);state.errors=errors;}
     gesture=null;clearTap();render();
   }
+  // Un appui pose une croix, qu'un deuxième appui rapide change en animal : on attend la fin du double appui
+  // avant de dire que l'enfant est bloqué, sinon la croix de passage déclencherait l'avertissement.
+  let gesteTimer=null;
   $('board').addEventListener('pointerdown',event=>{
+    clearTimeout(gesteTimer);
     if(paused||won||training?.done||mode!=='play'||event.button!==0)return;
     if(gesture||!event.isPrimary){cancelGesture();return;}
     const cell=cellAt(event);if(cell<0)return;
@@ -463,7 +585,7 @@
     const value=state.marks[cell]===2?0:2;
     gesture={pointer:event.pointerId,before,length,cell,last:cell,value,double,committed:false,moved:false,started:event.timeStamp,startX:event.clientX,startY:event.clientY,visited:new Set([cell])};
     if(double){gesture.committed=true;performAnimal(cell,before,length);}
-    else {if(!training||Training.steps[training.index].kind!=='animal'||Training.steps[training.index].id==='finish')S.cross(state,cell,value);render();}
+    else {if((!training||Training.steps[training.index].kind!=='animal'||Training.steps[training.index].id==='finish')&&!croixAuto()[cell])S.cross(state,cell,value);render();}
   });
   $('board').addEventListener('pointermove',event=>{
     if(!gesture||gesture.pointer!==event.pointerId||gesture.committed)return;
@@ -472,7 +594,7 @@
     if(cell<0||g.visited.has(cell))return;
     // Interpolate a fast drag, so a skipped pointer sample cannot leave holes.
     const n=cols(),ar=Math.floor(g.last/n),ac=g.last%n,br=Math.floor(cell/n),bc=cell%n,steps=Math.max(Math.abs(br-ar),Math.abs(bc-ac));
-    for(let step=1;step<=steps;step++) {const index=Math.round(ar+(br-ar)*step/steps)*n+Math.round(ac+(bc-ac)*step/steps);if(!g.visited.has(index)){g.visited.add(index);if(!training||Training.allows(training.index,'drag',index))S.cross(state,index,g.value);}}
+    for(let step=1;step<=steps;step++) {const index=Math.round(ar+(br-ar)*step/steps)*n+Math.round(ac+(bc-ac)*step/steps);if(!g.visited.has(index)){g.visited.add(index);if((!training||Training.allows(training.index,'drag',index))&&!croixAuto()[index])S.cross(state,index,g.value);}}
     g.last=cell;g.moved=true;render();
   });
   $('board').addEventListener('pointerup',event=>{
@@ -481,7 +603,7 @@
     if($('board').hasPointerCapture(event.pointerId))$('board').releasePointerCapture(event.pointerId);
     if(!g.committed){
       if(training&&Training.steps[training.index].kind==='drag'&&!g.moved){state=S.clone(g.before);render();trainingFeedback();}
-      else {finishAction(g.before,g.length,g.moved?'drag':'cross');if(g.before.marks.some((mark,i)=>mark!==state.marks[i]))tone('mark');}
+      else {finishAction(g.before,g.length,g.moved?'drag':'cross');if(g.moved)apresGeste();else gesteTimer=setTimeout(apresGeste,360);if(g.before.marks.some((mark,i)=>mark!==state.marks[i]))tone('mark');}
       if(training&&!training.done&&Training.steps[training.index].kind==='animal'&&Training.steps[training.index].id!=='finish')trainingFeedback();
     }
     pendingTap=!g.committed&&!g.moved&&event.timeStamp-g.started<350?{cell:g.cell,time:event.timeStamp,type:event.pointerType,before:g.before,length:g.length}:null;
@@ -495,14 +617,13 @@
     const cell=Number(event.target.dataset.cell);if(!Number.isInteger(cell)||paused||won||training?.done)return;
     const directions={ArrowUp:-cols(),ArrowDown:cols(),ArrowLeft:-1,ArrowRight:1};
     if(event.key in directions){event.preventDefault();const next=Math.max(0,Math.min(state.marks.length-1,cell+directions[event.key]));event.target.tabIndex=-1;$('board').children[next].tabIndex=0;$('board').children[next].focus();return;}
-    if(event.key===' '||event.key==='Enter') {event.preventDefault();if(event.repeat)return;clearTap();const before=S.clone(state);if(event.key==='Enter')performAnimal(cell,before,history.length);else{if(!trainingGate('cross',cell))return;S.cross(state,cell,state.marks[cell]===2?0:2);finishAction(before,history.length,'cross');tone('mark');}}
+    if(event.key===' '||event.key==='Enter') {event.preventDefault();if(event.repeat)return;clearTap();const before=S.clone(state);if(event.key==='Enter')performAnimal(cell,before,history.length);else{if(!trainingGate('cross',cell))return;if(!croixAuto()[cell])S.cross(state,cell,state.marks[cell]===2?0:2);finishAction(before,history.length,'cross');apresGeste();tone('mark');}}
   });
-  $('hint').onclick=()=>{clearTap();if(training){help();return;}const key=S.lesson(level,state,Logic);info(t('ruleTitle'),`<p>${t('lessons')[key]}</p>`,t('hintNote'));};
-  $('undo').onclick=()=>{if(!trainingGate('undo'))return;cancelGesture();clearTap();if(history.length){const before=S.clone(state),errors=state.errors;state=history.pop();state.errors=errors;notice=null;remember();render();if(training)checkTraining(before,'undo');tone('mark');}};
+  $('hint').onclick=()=>{clearTap();if(training){help();return;}if(won)return;const pas=EnclosAide.etape(level,state.marks,state.ordre);ouvrirAide(pas,pas&&pas.type==='impasse'?'impasse':null);};
+  $('undo').onclick=()=>{if(!trainingGate('undo'))return;cancelGesture();clearTap();if(history.length){const before=S.clone(state),errors=state.errors;state=history.pop();state.errors=errors;notice=null;remember();render();apresGeste();if(training)checkTraining(before,'undo');tone('mark');}};
   $('reset').onclick=()=>{if(training){startTraining(training.index,false);return;}info(t('resetTitle'),`<p>${t('resetText')}</p>`);const button=$('info').querySelector('.primary');button.textContent=t('confirm');button.onclick=()=>{history=[];state=S.fresh(level);notice=null;clearTimeout(noticeTimer);clearEffects();remember();render();};};
   $('map').onclick=showHome;$('help').onclick=help;
   document.querySelectorAll('[data-rule]').forEach(button=>button.onclick=help);
-  $('starHelp').onclick=()=>info(t('starTitle'),`<div class="stars star-example">${starMarkup(3)}</div><p>${t('starRules')}</p>`,t('starNote'));
   $('language').onclick=()=>{clearTap();lang=lang==='fr'?'en':'fr';save();if(mode==='home')showHome();else{translate();$('worldName').textContent=world[lang];render();if(won){closeDialogs();celebrate(false);}}};
   // Le bouton du jeu change le réglage de tout Ludiworld (ou de cet appareil, ouvert seul).
   const setSound=change=>{if(kit)kit.reglerSon(change);else{Object.assign(son,change);applySound(son);}};
@@ -526,15 +647,11 @@
   kit?.onPause(()=>{paused=true;clearDemo();cancelGesture();clearTap();if(state&&mode==='play')remember();closeDialogs();$('pause').showModal();window.EnclosMusique?.pause();});
   kit?.onWrapUp(()=>{wrapping=true;if(training?.done){$('trainingNext').hidden=true;kit.checkpoint('fin-mission');}else if(won){$('next').hidden=true;kit.checkpoint('fin-enclos');}});
   $('pause').addEventListener('cancel',event=>event.preventDefault());
-  $('mistake').addEventListener('cancel',event=>event.preventDefault());
-  $('mistake').addEventListener('close',clearRuleSheet);$('info').addEventListener('close',clearRuleSheet);
-  $('ackError').onclick=()=>{
-    $('mistake').close();clearTimeout(noticeTimer);notice=null;renderStatus();
-    if(mistakeCell!==null)$('board').children[mistakeCell]?.focus({preventScroll:true});
-    mistakeCell=null;
-  };
-  window.addEventListener('resize',()=>{if(training)requestAnimationFrame(positionGuide);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);});
-  // Pas de voix dans ce jeu : le réglage « voix » n'a rien à faire ici.
+  $('aide').addEventListener('close',()=>{aide=null;marquesAide();clearRuleSheet();});$('info').addEventListener('close',clearRuleSheet);
+  $('aideOk').onclick=fermerAide;
+  $('aideTexte').onclick=()=>dire([$('aideAvant').hidden?'':$('aideAvant').textContent,$('aidePhrase').textContent,$('aidePourquoi').hidden?'':$('aidePourquoi').textContent].join(' ').trim());
+  window.addEventListener('resize',()=>{if(training)requestAnimationFrame(positionGuide);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);requestAnimationFrame(placerAide);});
+  // La voix (réglage « voix » de Ludiworld) ne lit que les phrases de l'aide, quand l'enfant appuie dessus.
   function applySound(s) {son={...s};window.EnclosMusique?.activer(son.musique);showSound();}
   if(kit)kit.onSon(applySound);
   showHome();
@@ -542,7 +659,10 @@
   const requested=Number(new URLSearchParams(location.search).get('level'));
   let practice=Number(new URLSearchParams(location.search).get('practice'));
   if(saved.training?.version===3&&practice===saved.training.session?.index+1&&practice>2)practice--;
+  // ?aller=N ouvre directement la grille N, même verrouillée : un lien pour essayer un passage précis (rien n'est débloqué).
+  const aller=Number(new URLSearchParams(location.search).get('aller'));
   if(Number.isInteger(practice)&&practice>=1&&practice<=Training.steps.length)startTraining(practice-1,true);
+  else if(Number.isInteger(aller)&&aller>=1&&aller<=TOTAL)withIntro(()=>loadLevel(aller));
   else if(Number.isInteger(requested)&&requested>=1&&requested<=unlocked())loadLevel(requested);
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
