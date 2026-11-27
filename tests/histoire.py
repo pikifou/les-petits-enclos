@@ -1,4 +1,4 @@
-"""L'histoire : intro au premier départ (vidéo puis image et texte), fin quand les 100 enclos sont rangés, marque « Fini »."""
+"""L'histoire : intro en grandes images au premier départ, arrivée et merci des pandas, fin quand les 100 enclos sont rangés, marque « Fini »."""
 import asyncio,json,os
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -22,24 +22,45 @@ async def main():
             page=await ctx.new_page();errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-            # 1. Premier départ : la vidéo d'intro, « Passer », puis l'image et le texte.
+            # 1. Premier départ : l'histoire en grandes images (tour 75), deux pages, puis la grille 1.
             await page.goto(URL);await page.locator('#continue').click()
-            cine=page.locator('#cine');await cine.wait_for(state='visible')
+            recit=page.locator('#recit');await recit.wait_for(state='visible');cine=page.locator('#cine')
             assert await page.locator('#fini').is_hidden()
-            await page.wait_for_timeout(1500)
-            playing=await page.evaluate("(()=>{const v=document.querySelector('#cine video');return !v.hidden&&v.currentTime>0})()")
-            await page.screenshot(path=str(OUT/f'{name}-intro-video.png'))
-            if playing: await page.locator('#cine .passer').click()
-            await page.wait_for_function("document.querySelector('#cine').classList.contains('texte')")
-            await page.wait_for_timeout(1000)
-            assert 'échappés' in await page.locator('#cine .l1').inner_text()
-            await page.screenshot(path=str(OUT/f'{name}-intro-texte.png'))
-            await page.locator('#cine .go').click();await page.locator('#play').wait_for(state='visible')
-            assert await cine.is_hidden()
+            assert 'échappés' in await page.locator('.recit-texte').inner_text()
+            assert await page.locator('.recit-qui').inner_text()==''
+            await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-intro-1.png'))
+            await page.locator('.recit-suite').click(force=True)
+            assert 'berger' in await page.locator('.recit-qui').inner_text()
+            await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-intro-2.png'))
+            await page.locator('.recit-suite').click(force=True);await page.locator('#play').wait_for(state='visible')
+            assert await recit.is_hidden() and await cine.is_hidden()
             assert json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))['introSeen'] is True
-            # 2. Pas d'intro la deuxième fois.
-            await page.locator('#map').click();await page.locator('#continue').click()
-            await page.locator('#play').wait_for(state='visible');assert await cine.is_hidden()
+            # 2. Pas d'intro la deuxième fois ; « Revoir le début de l'histoire » la remontre, « Passer » la ferme.
+            await page.locator('#map').click();await page.locator('#home .story').click();await recit.wait_for(state='visible')
+            await page.locator('.recit-passer').click();assert await recit.is_hidden() and await page.locator('#home').is_visible()
+            await page.locator('#continue').click()
+            await page.locator('#play').wait_for(state='visible');assert await recit.is_hidden()
+            # 2 bis. L'arrivée chez les pandas (une fois), puis le merci quand les vingt parcs sont remplis.
+            seed={'version':2,'lang':'fr','current':21,'completed':list(range(1,21)),'introSeen':True}
+            await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
+            await page.goto(URL);await page.locator('.world-card').nth(1).click()
+            await recit.wait_for(state='visible');assert await page.locator('#recit').get_attribute('data-histoire')=='arrivee-pandas'
+            await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-arrivee-pandas.png'))
+            await page.locator('.recit-suite').click(force=True);await page.locator('.recit-suite').click(force=True)
+            assert await recit.is_hidden() and await page.locator('#carte').is_visible()
+            await page.locator('#carteRetour').click();await page.locator('.world-card').nth(1).click()
+            await page.wait_for_timeout(300);assert await recit.is_hidden()
+            seed={'version':2,'lang':'fr','current':40,'completed':list(range(1,40)),'introSeen':True,'recits':['arrivee-pandas']}
+            await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
+            await page.goto(URL+'?level=40');await page.locator('#play').wait_for(state='visible')
+            await solve(page,40)
+            await page.locator('#carte').wait_for(state='visible',timeout=5000)
+            await recit.wait_for(state='visible',timeout=5000);assert await page.locator('#recit').get_attribute('data-histoire')=='merci-pandas'
+            await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-merci-pandas.png'))
+            await page.locator('.recit-suite').click(force=True)
+            assert 'Panda' in await page.locator('.recit-qui').inner_text()
+            await page.locator('.recit-suite').click(force=True);assert await recit.is_hidden() and await page.locator('#carte').is_visible()
+            assert 'merci-pandas' in json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))['recits']
             # 3. La fin : 99 enclos déjà rangés, on range le 100e.
             seed={'version':2,'lang':'fr','current':100,'completed':list(range(1,100)),'introSeen':True}
             await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
@@ -70,13 +91,12 @@ async def main():
             await page.locator('#cine .go').click();assert await cine.is_hidden()
             assert not errors,errors
             await ctx.close()
-        # 6. Mouvement réduit : directement l'image et le texte, sans vidéo.
+        # 6. Mouvement réduit, en anglais : l'histoire s'ouvre aussi avant l'entraînement.
         ctx=await browser.new_context(viewport={'width':390,'height':844},locale='en-US',reduced_motion='reduce')
         page=await ctx.new_page();await page.goto(URL);await page.locator('#training').click()
-        await page.wait_for_function("document.querySelector('#cine').classList.contains('texte')")
-        assert await page.locator('#cine video').is_hidden()
-        assert 'ran away' in await page.locator('#cine .l1').inner_text()
-        await page.locator('#cine .go').click();await page.locator('#trainingCard').wait_for(state='visible')
+        await page.locator('#recit').wait_for(state='visible')
+        assert 'ran away' in await page.locator('.recit-texte').inner_text()
+        await page.locator('.recit-passer').click();await page.locator('#trainingCard').wait_for(state='visible')
         await ctx.close();await browser.close()
     print('histoire : intro, fin, Fini, mouvement réduit : ok')
 asyncio.run(main())

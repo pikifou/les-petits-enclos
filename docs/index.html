@@ -19,19 +19,26 @@
   <script defer src="training.js"></script>
   <script defer src="carte-donnees.js"></script>
   <script defer src="carte.js"></script>
+  <script defer src="recit.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <main id="app">
     <nav class="topbar"><span class="brand">ludiworld <i aria-hidden="true">✳</i></span><div><button id="language" class="small">EN</button><button id="music" class="small sound-toggle" aria-label="Couper la musique" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.5l10-2.5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.9" ry="2.3" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="2.9" ry="2.3" fill="currentColor"/></svg><img class="icone allume" data-icone="musique" alt=""><img class="icone coupe" data-icone="musique-coupee" alt=""></button><button id="sfx" class="small sound-toggle" aria-label="Couper les bruitages" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.3 7.3 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><img class="icone allume" data-icone="son" alt=""><img class="icone coupe" data-icone="son-coupe" alt=""></button><button id="help" class="small" aria-label="Règles">?</button></div></nav>
     <section id="home" class="screen">
-      <header class="title"><p data-t="eyebrow">Une aventure de logique</p><h1 data-t="title">Les Petits<br>Enclos</h1></header>
-      <div id="fini" class="fini" hidden><button id="finiBadge" class="fini-badge"><span class="fini-seal" aria-hidden="true">✓</span><strong data-t="finiMark">Fini</strong></button></div>
-      <div class="story"><img class="boy" src="assets/berger/berger-4.webp" alt=""><p data-t="story">Viens avec moi ! On traverse cinq mondes pour aider chaque animal à trouver sa place.</p></div>
-      <button id="training" class="training-entry"><span class="training-symbol" aria-hidden="true">✦</span><span><strong data-t="training">Entraînement</strong><small id="trainingSummary"></small></span><b id="trainingCount"></b></button>
-      <button id="continue" class="primary"></button><p id="total" class="total"></p>
-      <div id="worlds" class="worlds"></div>
-      <p class="quiet" data-t="quiet">100 énigmes, à ton rythme.</p>
+      <div class="titre-fond" aria-hidden="true"></div>
+      <div class="titre-bloc">
+        <header class="title"><h1 data-t="title">Les Petits<br>Enclos</h1><p class="titre-phrase" data-t="titrePhrase">Les animaux se sont échappés ! Aide le petit berger à les ramener.</p></header>
+        <div id="fini" class="fini" hidden><button id="finiBadge" class="fini-badge"><span class="fini-seal" aria-hidden="true">✓</span><strong data-t="finiMark">Fini</strong></button></div>
+        <button id="continue" class="primary"></button>
+      </div>
+      <div class="titre-suite">
+        <button id="training" class="training-entry"><span class="training-symbol" aria-hidden="true">✦</span><span><strong data-t="training">Entraînement</strong><small id="trainingSummary"></small></span><b id="trainingCount"></b></button>
+        <p id="total" class="total"></p>
+        <div id="worlds" class="worlds"></div>
+        <button class="story text-button" type="button" data-t="storyReplay">Revoir le début de l’histoire</button>
+        <p class="quiet" data-t="quiet">100 énigmes, à ton rythme.</p>
+      </div>
     </section>
     <section id="play" class="screen" hidden>
       <header class="hud"><button id="map" class="small" aria-label="Mondes"><b aria-hidden="true">‹</b><img class="icone" data-icone="carte" alt=""><span data-t="mondes">Mondes</span></button><div><p id="worldName"></p><h1><span data-t="level">Niveau</span> <b id="number"></b><small>/ 100</small></h1></div><span id="counter"></span></header>
@@ -56,6 +63,7 @@
   <dialog id="pause"><h2 data-t="pause">Petite pause</h2><p data-t="paused">Ta grille est gardée.</p></dialog>
   <dialog id="aide" class="rule-sheet aide-sheet" aria-labelledby="aidePhrase"><button id="aideOk" class="aide-fermer" type="button" aria-label="D’accord"><b aria-hidden="true">×</b><img class="icone" data-icone="fermer" alt=""></button><p id="aideAvant"></p><button id="aideTexte" class="aide-texte" type="button"><span class="haut-parleur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.3 7.3 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="aide-mots"><span id="aidePhrase"></span><span id="aidePourquoi"></span></span></button><button id="aideRegles" class="text-button aide-regles" type="button" data-t="help">Comment jouer</button></dialog>
   <div id="cine" hidden><div class="cadre"><video playsinline muted preload="none"></video><img src="assets/histoire-debut.webp" loading="lazy" alt=""><h2></h2><div class="txt"><p class="l1"></p><p class="l2"></p><button type="button" class="go primary"></button></div><button type="button" class="passer"></button></div></div>
+  <div id="recit" hidden><button class="recit-passer" type="button"></button><div class="recit-planche"><div class="recit-image"></div></div><div class="recit-legende"><div class="recit-qui"></div><p class="recit-texte"></p><button class="recit-suite" type="button">▶</button></div></div>
   <noscript>Active JavaScript pour jouer. / Enable JavaScript to play.</noscript>
 </body>
 </html>

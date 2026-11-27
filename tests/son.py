@@ -97,10 +97,9 @@ try:
         verifier(joue(page, 'maison'), 'au premier geste : la musique de la maison sur l\'accueil')
         # L'intro de l'histoire (premier départ), puis l'entraînement.
         page.click('#training')
-        page.wait_for_selector('#cine:not([hidden])')
+        page.wait_for_selector('#recit:not([hidden])')
         verifier(joue(page, 'maison'), 'histoire du début : la musique de la maison')
-        page.locator('#cine .passer').click()
-        page.locator('#cine .go').click()
+        page.locator('.recit-passer').click()
         page.wait_for_selector('#play:not([hidden])')
         verifier(joue(page, 'bois'), 'entraînement : la musique du bois')
         ctx.close()

@@ -57,13 +57,13 @@
     story:'Viens avec moi ! Les animaux se sont échappés. On traverse cinq mondes pour aider chacun à retrouver sa place.',
     intro1:'Oh non ! Les barrières se sont ouvertes : les animaux des cinq mondes se sont échappés !',intro2:'Aide le petit berger à ramener chaque animal dans son enclos.',introGo:'C’est parti !',
     end1:'Tous les animaux sont rentrés !',end2:'Dans les cinq mondes, chacun a retrouvé sa place. Merci de ton aide !',endTitle:'Fin',endGo:'Continuer',skip:'Passer',
-    finiMark:'Fini',finiReplay:'Revoir la fin',complet:'{n} / 600 étoiles',storyReplay:'Revoir le début de l’histoire'
+    titrePhrase:'Les animaux se sont échappés ! Aide le petit berger à les ramener.',finiMark:'Fini',finiReplay:'Revoir la fin',complet:'{n} / 600 étoiles',storyReplay:'Revoir le début de l’histoire'
   });
   Object.assign(texts.en, {
     story:'Come with me! The animals ran away. Let’s travel through five worlds and help each one find its place again.',
     intro1:'Oh no! The gates came open: the animals of the five worlds ran away!',intro2:'Help the little shepherd bring every animal back to its enclosure.',introGo:'Let’s go!',
     end1:'All the animals are home!',end2:'In all five worlds, everyone has found their place again. Thank you for your help!',endTitle:'The End',endGo:'Continue',skip:'Skip',
-    finiMark:'Finished',finiReplay:'Watch the ending again',complet:'{n} / 600 stars',storyReplay:'Watch the start of the story again'
+    titrePhrase:'The animals ran away! Help the little shepherd bring them back.',finiMark:'Finished',finiReplay:'Watch the ending again',complet:'{n} / 600 stars',storyReplay:'Watch the start of the story again'
   });
   // L'aide : ce qu'il faut faire, dit très simplement, puis pourquoi, en citant la règle.
   const ANIMAUX = {
@@ -156,7 +156,7 @@
   document.querySelectorAll('img[data-icone]').forEach(i=>i.src=`assets/icones/a-${i.dataset.icone}.webp`);
   const headFile = (w, head, id=training?1:current) => `assets/${w.id}-${(head + (id-1)%8)%8}.webp`;
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({version:2,lang,current:adventureCurrent,completed:[...completed],records,training:trainingProgress,introSeen})); }
+    try { localStorage.setItem(KEY, JSON.stringify({version:2,lang,current:adventureCurrent,completed:[...completed],records,training:trainingProgress,introSeen,recits:[...vus]})); }
     catch { $('feedback').textContent = t('saveError'); }
   }
   function remember() {
@@ -189,9 +189,18 @@
     box.querySelector('.go').onclick=()=>{video.onerror=null;video.onended=null;video.pause();video.removeAttribute('src');video.load();box.hidden=true;music();if(then)then();};
     box.querySelector('.passer').onclick=showText;
   }
+  // L'histoire en grandes images (recit.js) : l'intro, l'arrivée dans un monde, le merci de fin de monde.
+  let vus=new Set(Array.isArray(saved.recits)?saved.recits:[]);
+  function raconter(nom,puis){
+    cancelGesture();clearTap();closeDialogs();
+    if(!window.EnclosRecit?.montrer(nom,{lang,dire,son:()=>tone('mark'),puis:()=>{music();if(puis)puis();}})){if(puis)puis();return;}
+    music();
+  }
+  // Une histoire qu'on ne voit qu'une fois (l'arrivée, le merci), revue ensuite seulement sur demande.
+  function raconterUneFois(nom,puis){if(vus.has(nom)||!window.EnclosRecit?.a(nom)){if(puis)puis();return false;}vus.add(nom);save();raconter(nom,puis);return true;}
   function withIntro(action) {
     if(introSeen){action();return;}
-    introSeen=true;save();cinematic('intro',action);
+    introSeen=true;save();raconter('intro',action);
   }
   function tone(kind='place') {
     if (!son.bruitages) return;
@@ -262,7 +271,7 @@
   }
   // Une musique par écran : la maison pour l'accueil et l'histoire, le bois pour les mondes 1 et 2, la prairie pour les mondes 3 à 5.
   function music() {
-    const tune=!$('cine').hidden||mode!=='play'?'maison':worlds.indexOf(world)<2?'bois':'prairie';
+    const tune=!$('cine').hidden||window.EnclosRecit?.ouvert()||mode!=='play'?'maison':worlds.indexOf(world)<2?'bois':'prairie';
     window.EnclosMusique?.jouer(tune);
   }
   function backdrop(w) {
@@ -316,7 +325,7 @@
     backdrop(worlds[0]); translate(); music();
     const resume = Number.isInteger(saved.current) && saved.current>=1 && saved.current<=unlocked() && !completed.has(saved.current) ? saved.current : unlocked();
     $('continue').textContent=completed.size===TOTAL?t('worlds'):completed.size || records[resume] ? `${t('resume')} ${resume}`:t('start');
-    $('continue').onclick=()=>completed.size===TOTAL?openWorld(4):withIntro(()=>loadLevel(resume));
+    $('continue').onclick=()=>completed.size===TOTAL?openWorld(4):withIntro(()=>avantMonde(resume,()=>loadLevel(resume)));
     $('total').textContent=`${completed.size} / ${TOTAL} ${t('solved')}`;
     $('fini').hidden=completed.size!==TOTAL;
     $('finiBadge').setAttribute('aria-label',`${t('finiMark')}. ${t('finiReplay')}`);$('finiBadge').title=t('finiReplay');
@@ -337,7 +346,14 @@
     const premier=i*PAR_MONDE+1,faits=new Set();for(let k=0;k<PAR_MONDE;k++)if(completed.has(premier+k))faits.add(k);
     EnclosCarte.ouvrir({monde:worlds[i].id,titre:worlds[i][lang],mot:t('level'),premier,faits,courant:unlocked()-premier,nouveau,jouer:id=>withIntro(()=>loadLevel(id))});
     translate();backdrop(worlds[i]);music();
+    // En arrivant dans un monde, son image (une fois) ; quand ses vingt parcs sont remplis, le merci (une fois),
+    // après que les derniers animaux sont rentrés.
+    const id=worlds[i].id;
+    if(!faits.size)withIntro(()=>raconterUneFois('arrivee-'+id));
+    else if(nouveau>=0&&faits.size===PAR_MONDE&&!vus.has('merci-'+id))setTimeout(()=>{if(mode==='carte'&&shownWorld===i)raconterUneFois('merci-'+id);},reducedMotion?400:2600);
   }
+  // Avant la première grille d'un monde ouverte sans passer par sa carte (« Continuer ») : l'image d'arrivée.
+  function avantMonde(id,action){const w=worlds[Math.floor((id-1)/PAR_MONDE)];raconterUneFois('arrivee-'+w.id,action);}
   function openWorld(i) {
     if(window.EnclosCarte?.a(worlds[i].id)){ouvrirCarte(i);return;}
     clearTap(); shownWorld=i; $('levelTitle').textContent=worlds[i][lang]; $('levelList').replaceChildren();
@@ -757,8 +773,8 @@
   $('finiBadge').onclick=()=>cinematic('fin');
   const storyButton=document.querySelector('#home .story');
   storyButton.setAttribute('role','button');storyButton.tabIndex=0;
-  storyButton.onclick=()=>cinematic('intro');
-  storyButton.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();cinematic('intro');}};
+  storyButton.onclick=()=>raconter('intro');
+  
   $('training').onclick=()=>{
     const session=trainingProgress.session,index=Number.isInteger(session?.index)?session.index:0;
     withIntro(()=>startTraining(trainingProgress.completed.length===Training.steps.length?0:session?.done?Math.min(index+1,Training.steps.length-1):index,true));
@@ -782,6 +798,8 @@
   // La voix (réglage « voix » de Ludiworld) ne lit que les phrases de l'aide, quand l'enfant appuie dessus.
   function applySound(s) {son={...s};window.EnclosMusique?.activer(son.musique);showSound();}
   if(kit)kit.onSon(applySound);
+  // ?titre=a montre l'autre écran titre (tour 75, au choix de Julien).
+  if(new URLSearchParams(location.search).get('titre')==='a')document.body.classList.add('titre-a');
   showHome();
   reportState();
   const requested=Number(new URLSearchParams(location.search).get('level'));
@@ -794,5 +812,7 @@
   // ?carte=pandas ouvre directement la carte de ce monde (le grand enclos, tour 72).
   else if(worlds.some(w=>w.id===new URLSearchParams(location.search).get('carte')&&window.EnclosCarte?.a(w.id)))ouvrirCarte(worlds.findIndex(w=>w.id===new URLSearchParams(location.search).get('carte')));
   else if(Number.isInteger(requested)&&requested>=1&&requested<=unlocked())loadLevel(requested);
+  // ?histoire=intro (ou arrivee-pandas, merci-pandas) montre cette histoire en grandes images, pour l'essayer.
+  {const h=new URLSearchParams(location.search).get('histoire');if(h&&window.EnclosRecit?.a(h))raconter(h);}
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

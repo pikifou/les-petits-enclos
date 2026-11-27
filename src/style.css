@@ -417,3 +417,62 @@ body.sur-carte #app{background:none;box-shadow:none}
   #joie img{animation:berger-saut .4s ease-in-out .3s 4 alternate}
   @keyframes berger-saut{from{translate:0 0}to{translate:0 -10%}}
 }
+
+/* L'écran titre peint (tour 75) : l'image couvre l'écran, le titre dans la partie calme du haut, « C'est parti » dessous ;
+   l'entraînement et les mondes viennent en faisant défiler. En paysage, l'image à droite, le titre à gauche. */
+body:has(#home:not([hidden])){background:#e9d2a6}
+body:has(#home:not([hidden]))::before{display:none}
+body:has(#home:not([hidden])) #app{background:none;box-shadow:none}
+:root{--titre-image:url('assets/recit/titre-b.webp')}body.titre-a{--titre-image:url('assets/recit/titre-a.webp')}
+.titre-fond{position:fixed;inset:0;z-index:0;background:#e9d2a6 var(--titre-image) center 62%/cover no-repeat;pointer-events:none}
+#home>:not(.titre-fond){position:relative;z-index:1}
+body:has(#home:not([hidden])) .topbar{position:relative;z-index:2}
+.titre-bloc{min-height:calc(100dvh - 58px - env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;padding-top:2vh}
+#home .title h1{font-size:clamp(46px,13.5vw,72px);line-height:.9;color:#5a3418;text-shadow:0 3px 0 #fff3d6,0 0 24px #fff3d6cc}
+#home .title h1::after{content:'';display:block;width:2.4em;height:.13em;margin:.2em auto 0;background:#c98a2e;border-radius:40% 60% 50% 50%;transform:rotate(-2deg)}
+#home .titre-phrase{text-transform:none;letter-spacing:0;font-size:clamp(15px,4.2vw,18px);font-weight:bold;line-height:1.35;color:#4b3320;max-width:300px;margin:12px auto 4px;text-shadow:0 1px 0 #fff3d6,0 0 12px #fff3d6}
+#home #continue{font-size:19px;min-width:220px;margin-top:14px}
+.titre-suite{padding:18px 14px 8px;margin:0 -8px;border-radius:26px 30px 0 0;background:#f6ead0f2;box-shadow:0 -6px 24px #3a2a1426}
+.titre-suite .training-entry{margin-top:0}
+.titre-suite .story{margin:16px auto 0}
+@media(prefers-reduced-motion:no-preference){
+  .titre-fond{animation:titre-souffle 20s ease-in-out infinite alternate}
+  @keyframes titre-souffle{to{transform:scale(1.05) translateY(-1%)}}
+  #home .title{animation:titre-tombe .9s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes titre-tombe{from{opacity:0;transform:translateY(-36px) rotate(-3deg)}}
+  #home #continue{animation:titre-monte .7s .45s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes titre-monte{from{opacity:0;transform:translateY(30px) scale(.85)}}
+}
+@media(orientation:landscape) and (min-aspect-ratio:5/4){
+  body:has(#home:not([hidden])) #app{max-width:none;margin:0;width:46vw;padding-left:4vw}
+  .titre-fond{background:linear-gradient(90deg,#ecd7ad 44%,#ecd7ad00 52%),var(--titre-image) right 66%/56% auto no-repeat,#ecd7ad}
+  .titre-bloc{min-height:calc(100dvh - 58px);justify-content:center;padding-top:0}
+  .titre-suite{margin:0;border-radius:26px}
+}
+
+/* L'histoire en grandes images (recit.js), comme Le Chemin du Roi. */
+#recit{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#3b2a1c;touch-action:manipulation}
+.recit-planche{position:relative;width:min(100%,560px,calc((100dvh - 210px) * .806));aspect-ratio:1000/1241;border-radius:20px 26px 22px 28px;overflow:hidden;box-shadow:0 0 0 6px #f6ead0,0 20px 50px #0008;cursor:pointer;flex:none}
+.recit-image{position:absolute;inset:0;background:center/cover no-repeat}
+.recit-legende{position:relative;width:min(100%,560px);min-height:112px;padding:14px 66px 14px 18px;border-radius:18px 22px 18px 24px;background:#f6ead0;color:#3d2c1c;box-shadow:0 6px 18px #0005}
+.recit-texte{margin:0;font-size:clamp(17px,4vw,21px);line-height:1.35;cursor:pointer}
+.recit-legende.parle{background:#fffaf0}
+.recit-legende.parle .recit-texte{font-weight:bold}
+.recit-qui{display:flex;align-items:center;gap:8px;margin-bottom:5px}.recit-qui:empty{display:none}
+.recit-visage{width:38px;height:38px;border-radius:50%;background:#f6e9ce center/cover;box-shadow:0 0 0 2px #c98a2e}
+.recit-qui b{font-size:15px;color:#8a4b1f}
+.recit-suite{position:absolute;right:10px;bottom:10px;width:48px;height:48px;padding:0;border:2px solid #ffdfa0;border-radius:50%;background:linear-gradient(#e7ba58,#d7a342);color:#3e3624;font-size:19px;box-shadow:0 3px 0 #ad7e31}
+.recit-passer{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:2;padding:8px 12px;border:0;background:transparent;color:#f6ead0;font-weight:bold;font-size:16px;opacity:.85}
+@media(prefers-reduced-motion:no-preference){
+  .recit-image.entre{animation:recit-entre 6s ease-out forwards}
+  @keyframes recit-entre{from{transform:scale(1.1);opacity:.2}12%{opacity:1}to{transform:scale(1)}}
+  .recit-legende.arrive{animation:recit-bulle .35s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes recit-bulle{from{opacity:0;transform:translateY(14px) scale(.96)}}
+  .recit-suite{animation:recit-pouls 1.6s ease-in-out infinite}
+  @keyframes recit-pouls{50%{transform:scale(1.08)}}
+}
+@media(orientation:landscape) and (min-aspect-ratio:5/4){
+  #recit{flex-direction:row;gap:22px}
+  .recit-planche{width:auto;height:min(88dvh,640px)}
+  .recit-legende{width:min(40vw,440px)}
+}
