@@ -267,3 +267,139 @@ body.rule-visible #play .board-frame{width:min(100%,calc((100dvh - var(--rule-he
 #aide.aide-sheet #aideAvant{font-size:14px;margin:0 0 4px}
 #aide .aide-fermer{position:absolute;left:auto;margin:0;padding:0;min-height:0;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:#efe6cf;color:#354338;font-size:24px;line-height:1;font-weight:bold;cursor:pointer}
 .aide-fermer:focus-visible{outline:3px solid #2f4536}
+
+/* L'écran allégé (pendant une grille, hors entraînement) : la grille, l'aide, le retour et le son. Le nom du monde,
+   le numéro, le compteur, les règles, la ligne des gestes et la bulle du berger partent ; les règles restent dans
+   l'aide (« Comment jouer »). Les boutons du bas n'ont plus que leur dessin (leur nom reste pour les lecteurs d'écran). */
+body.en-jeu #play .hud>div,body.en-jeu #counter,body.en-jeu #play .rules-mini,body.en-jeu #play .apart,body.en-jeu #play .gesture,body.en-jeu #play .keeper,body.en-jeu #help{display:none}
+body.en-jeu #play .hud{min-height:0;margin-bottom:6px}
+body.en-jeu #play .actions button{flex:0 0 auto;width:64px;min-height:56px;padding:0;border-radius:50%}
+body.en-jeu #play .actions button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.en-jeu #play .actions button b{font-size:26px}
+body.en-jeu #play .actions{gap:18px}
+/* Dans Ludiworld, la langue vient de Ludiworld : le bouton FR / EN ne sert qu'ouvert seul. */
+body.embedded #language{display:none}
+/* Les clôtures entre les enclos. */
+.board-frame{position:relative}
+#clotures{position:absolute;pointer-events:none;z-index:2;overflow:visible}
+#clotures .cloture{fill:none;stroke:#7b5a37;stroke-width:3.5;stroke-linecap:round}
+#clotures .cloture-ombre{fill:none;stroke:#fff8;stroke-width:6.5;stroke-linecap:round}
+/* La victoire : la fête et « Continuer » ; les mondes en petit bouton. */
+#victory #winText{display:none}
+.win-petits{display:flex;justify-content:center;gap:14px;margin-top:4px}
+.win-map{display:grid;place-items:center;width:48px;height:48px;margin:0;font-size:22px;border:0;border-radius:50%;background:#efe6cf;color:#47634d}
+.win-map svg{width:22px;height:22px;fill:currentColor}
+.aide-regles{margin:6px 0 0;font-size:13px}
+/* Le plateau peint d'un monde (tour 68) : la grille est posée par le code sur le fond du plateau, l'image se cale
+   autour (voir caler() dans app.js). Plus de voile ni de carte crème : le plateau en bois porte la grille. */
+body.plateau{background-repeat:no-repeat}
+body.plateau::before{display:none}
+body.plateau #app{background:none;box-shadow:none}
+body.plateau #play .board-frame{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;z-index:5}
+body.plateau #board{background:transparent}
+body.plateau #play .actions{z-index:5;justify-content:center;align-items:center}
+body.plateau #feedback{z-index:6;min-height:0;max-width:none;margin:0}
+body.plateau dialog.rule-sheet{z-index:7}
+body.plateau #feedback:not(:empty){width:fit-content;max-width:min(92vw,420px);margin:0 auto;padding:7px 13px;border-radius:15px;background:#fff9ecf0;box-shadow:0 3px 10px #28423326}
+
+/* L'habillage des enclos et des boutons (tour 69) : les petites barrières, choisies par Julien (ADR-014).
+   Chaque enclos a sa couleur et son motif (une forme, pas seulement une couleur) ; --bh, --bb, --bg, --bd valent 1
+   quand la case touche un autre enclos (ou le bord) en haut, en bas, à gauche, à droite (posés par loadLevel). */
+.icone{display:none}
+body[data-habillage] #play .actions b,body[data-habillage] #map b,body[data-habillage] #carteRetour b{display:none}
+body[data-habillage] .icone{display:block;width:auto;height:30px;pointer-events:none}
+body[data-habillage] #map .icone,
+body[data-habillage] #carteRetour .icone{height:28px}
+body[data-habillage] #board{gap:0;border-radius:0;background:transparent}
+body[data-habillage] .cell{border-radius:0;--mt:25% 25%}
+.cell[data-enclos="0"]{--motif:radial-gradient(circle,var(--m) 0 21%,transparent 24%)}
+.cell[data-enclos="1"]{--motif:linear-gradient(45deg,var(--m) 25%,transparent 25% 50%,var(--m) 50% 75%,transparent 75%)}
+.cell[data-enclos="2"]{--motif:conic-gradient(var(--m) 25%,transparent 0 50%,var(--m) 0 75%,transparent 0);--mt:50% 50%}
+.cell[data-enclos="3"]{--motif:linear-gradient(var(--m) 0 34%,transparent 34%);--mt:100% 25%}
+.cell[data-enclos="4"]{--motif:linear-gradient(-45deg,var(--m) 25%,transparent 25% 50%,var(--m) 50% 75%,transparent 75%)}
+.cell[data-enclos="5"]{--motif:radial-gradient(circle,transparent 0 22%,var(--m) 24% 36%,transparent 38%);--mt:33.34% 33.34%}
+.cell[data-enclos="6"]{--motif:linear-gradient(90deg,var(--m) 0 34%,transparent 34%);--mt:25% 100%}
+.cell[data-enclos="7"]{--motif:conic-gradient(from 45deg,var(--m) 25%,transparent 0 50%,var(--m) 0 75%,transparent 0);--mt:33.34% 33.34%}
+body[data-habillage] .cell.error-attempt{background-image:linear-gradient(#ff8e7aa8,#ffb29b80)}
+body{--grain-bois:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 .75 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E");
+  --grain-herbe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .32 0 0 0 0 .12 1.4 0 0 0 -.68'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23f)'/%3E%3C/svg%3E")}
+
+/* B. Les petites barrières : les enclos sont des prés de couleur, séparés par de vraies barrières en bois (dessinées dans #clotures). */
+body[data-habillage=barrieres]{--m:#ffffff2e}
+body[data-habillage=barrieres] .cell{border:0;background-color:var(--color);
+  background-image:linear-gradient(90deg,#0000 calc(100% - 2px),#fffc 0),linear-gradient(#0000 calc(100% - 2px),#fffc 0),linear-gradient(90deg,#3b2a1a1c 1px,#0000 1px),linear-gradient(#3b2a1a1c 1px,#0000 1px),var(--grain-herbe),var(--motif);
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,80px 80px,var(--mt);
+  /* Les cases s'écartent des barrières (--e, posé par barrieres() dans app.js) : animal et croix restent au milieu de la place libre. */
+  padding:calc(var(--bh)*var(--e,6px)*.7) calc(var(--bd)*var(--e,6px)*.2) calc(var(--bb)*var(--e,6px)*.5) calc(var(--bg)*var(--e,6px)*.2)}
+body[data-habillage=barrieres] .cell .cross{width:36%;height:36%}
+body[data-habillage=barrieres] .cell .cross::before,body[data-habillage=barrieres] .cell .cross::after{width:17%;left:41.5%;background:#2b3a32ec;box-shadow:0 1px #fff9}
+body[data-habillage=barrieres] .cell .cross.auto::before,body[data-habillage=barrieres] .cell .cross.auto::after{background:#2b3a3290;box-shadow:none}
+body[data-habillage=barrieres] .cell img{width:84%;height:84%}
+#clotures .lisse{fill:none;stroke:#c98f52;stroke-linecap:round}
+#clotures .lisse-dessous{fill:none;stroke:#6f4a2a;stroke-linecap:round}
+#clotures .barriere-ombre{fill:none;stroke:#2b1d1030;stroke-linecap:round}
+#clotures .poteau{fill:#8f5f35}#clotures .poteau-dessus{fill:#e0b072}#clotures .poteau-ombre{fill:#2b1d1040}
+/* Les boutons : des planchettes clouées, le dessin au-dessus et le mot dessous (Julien : « faut mettre du texte dessus »). */
+body[data-habillage=barrieres] #play .actions button,body[data-habillage=barrieres] #map,body[data-habillage=barrieres] #carteRetour{min-width:0;min-height:0;border:0;display:flex;align-items:center;justify-content:center;
+  border-radius:13px 16px 12px 15px;color:#fff6df;background-color:#b37a45;
+  background-image:radial-gradient(circle at 9px 8px,#5b3a1e 0 2.2px,transparent 2.8px),radial-gradient(circle at calc(100% - 9px) calc(100% - 8px),#5b3a1e 0 2.2px,transparent 2.8px),var(--grain-bois),linear-gradient(#ffffff30,#0000 45%,#00000020);
+  background-size:100% 100%,100% 100%,160px 160px,100% 100%;box-shadow:var(--relief);font-weight:bold;text-shadow:0 1.5px 0 #4a2d14}
+body[data-habillage=barrieres] #play .actions button{flex-direction:column;gap:2px;width:min(118px,calc((100vw - 48px)/3));min-width:0;height:66px;padding:5px 4px 7px;border-radius:13px 16px 12px 15px}
+body[data-habillage=barrieres] #play .actions button span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:13px;line-height:1;white-space:nowrap}
+body[data-habillage=barrieres] #play .actions .icone{width:auto;height:34px}
+body[data-habillage=barrieres] #play .actions #hint{background-color:#d9a548;color:#4a2d14;text-shadow:0 1px 0 #fff3c4}
+/* Inactif (rien à annuler) : du bois gris, à plat, opaque ; pas de transparence. */
+body[data-habillage=barrieres] #play .actions button:disabled{opacity:1;filter:grayscale(.9) brightness(1.08) contrast(.85);box-shadow:0 1px 0 #6d4524;transform:translateY(3px)}
+body[data-habillage=barrieres] #map,
+body[data-habillage=barrieres] #carteRetour{flex-direction:row;gap:5px;width:auto;height:42px;padding:0 13px 0 8px;font-size:14px;background-image:var(--grain-bois),linear-gradient(#ffffff30,#0000 45%,#00000020);background-size:160px 160px,100% 100%}
+body[data-habillage=barrieres] #map span,
+body[data-habillage=barrieres] #carteRetour span{font-size:14px}
+body[data-habillage=barrieres] #play .actions{gap:12px}
+/* Pas de bouton de langue pendant une grille (Julien). */
+body.en-jeu #language{display:none}
+
+/* Les icônes dessinées (tour 70) : planche A par défaut, B avec ?icones=b. Son et musique : deux dessins, allumé et coupé. */
+body[data-habillage] .sound-toggle svg,body[data-habillage] .sound-toggle.off::after,body[data-habillage] #aideOk b{display:none}
+body[data-habillage] .sound-toggle .coupe,body[data-habillage] .sound-toggle.off .allume{display:none}
+body[data-habillage] .sound-toggle.off .coupe{display:block}
+body[data-habillage] .topbar .sound-toggle{width:50px;height:44px;min-width:0;padding:0;border:0;display:grid;place-items:center;border-radius:12px 14px 11px 13px;
+  background-color:#b37a45;background-image:var(--grain-bois),linear-gradient(#ffffff30,#0000 45%,#00000020);background-size:160px 160px,100% 100%;box-shadow:0 3px 0 #6d4524,0 6px 10px #2b1d1030}
+body[data-habillage] .topbar .sound-toggle .icone{height:30px}
+body[data-habillage] .topbar .sound-toggle.off{filter:grayscale(.6) brightness(1.05)}
+body[data-habillage] #aideOk .icone{height:24px;margin:auto}
+
+/* Les planchettes en relief (Julien, 26 novembre : « les planches [...] manquent de relief ») : un chanfrein clair en haut
+   et à gauche, sombre en bas et à droite, une tranche épaisse sous la planche, une ombre portée ; appuyer l'enfonce. */
+body[data-habillage]{--relief:inset 0 3px 0 #ffffff59,inset 3px 0 0 #ffffff26,inset 0 -4px 0 #00000038,inset -3px 0 0 #0000002a,0 3px 0 #8a5a30,0 7px 0 #5e3a1c,0 8px 0 #4a2d14,0 14px 16px #2b1d1050;
+  --relief-bas:inset 0 3px 0 #ffffff40,inset 0 -2px 0 #00000030,0 2px 0 #5e3a1c,0 4px 8px #2b1d1040}
+body[data-habillage=barrieres] #play .actions button,body[data-habillage=barrieres] #map,body[data-habillage] .topbar .sound-toggle,body[data-habillage=barrieres] #carteRetour{
+  background-image:radial-gradient(circle at 9px 8px,#5b3a1e 0 2.2px,transparent 2.8px),radial-gradient(circle at calc(100% - 9px) calc(100% - 8px),#5b3a1e 0 2.2px,transparent 2.8px),var(--grain-bois),linear-gradient(170deg,#ffffff38,#ffffff00 40%,#0000 60%,#00000026);
+  background-size:100% 100%,100% 100%,160px 160px,100% 100%;box-shadow:var(--relief);margin-bottom:8px}
+body[data-habillage=barrieres] #play .actions #hint{--relief:inset 0 3px 0 #ffffff70,inset 3px 0 0 #ffffff30,inset 0 -4px 0 #6b4a1038,inset -3px 0 0 #6b4a102a,0 3px 0 #b08530,0 7px 0 #8a6420,0 8px 0 #6b4a10,0 14px 16px #2b1d1050}
+body[data-habillage=barrieres] #play .actions button:active:not(:disabled),body[data-habillage=barrieres] #map:active,body[data-habillage] .topbar .sound-toggle:active,body[data-habillage=barrieres] #carteRetour:active{transform:translateY(5px);box-shadow:var(--relief-bas)}
+body[data-habillage=barrieres] #play .actions button:disabled{box-shadow:var(--relief-bas);transform:translateY(5px)}
+/* La carte d'un monde (tour 72, ADR-016) : le grand enclos peint, les pandas peints qui rentrent dans leur parc. */
+.carte{position:fixed;inset:0;z-index:1;background-color:#a87648;background-repeat:no-repeat;overflow:hidden;--encre:#5b3a1e}
+body.sur-carte .topbar{position:relative;z-index:3}
+body.sur-carte #app{background:none;box-shadow:none}
+.carte-haut{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 56px);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:2}
+.carte-haut h2{flex:1;margin:0;text-align:center;font-size:clamp(18px,5vw,26px);color:#fff8e6;text-shadow:0 2px 0 #4a2d14,0 0 10px #2b1d1090;padding-right:clamp(0px,8vw,110px)}
+@media(max-height:800px){.carte-haut{top:calc(env(safe-area-inset-top) + 48px)}}
+#carteParc{position:absolute}
+#carteAnimaux,#carteBoutons{position:absolute;inset:0}
+#carteAnimaux{z-index:0}
+#carteAnimaux img{position:absolute;width:calc(var(--t) * var(--k));height:auto;transform:translate(-50%,-82%) scaleX(var(--f));transform-origin:50% 82%;filter:drop-shadow(0 calc(var(--t) * .04) calc(var(--t) * .03) #2b3a1a70);pointer-events:none}
+#carteAnimaux img.arrive{animation:carte-arrive .5s cubic-bezier(.2,.7,.3,1.35) both}
+@keyframes carte-arrive{0%{transform:translate(-50%,-82%) translateY(-60%) scaleX(var(--f)) scale(.4);opacity:0}60%{opacity:1}100%{transform:translate(-50%,-82%) scaleX(var(--f))}}
+#carteBarrieres{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+#carteBarrieres .lisse{stroke:#d9a764;stroke-linecap:round;fill:none}#carteBarrieres .lisse-dessous{stroke:#7a5230;stroke-linecap:round;fill:none}
+#carteBarrieres .poteau{fill:#a06a3a}#carteBarrieres .poteau-dessus{fill:#ebc083}#carteBarrieres .ouvert{stroke:#fff9;stroke-dasharray:3 4;fill:none}
+#carteBoutons{z-index:2}
+.carte-parc{position:absolute;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.carte-parc:focus-visible{outline:3px solid #fff6df;outline-offset:-4px}
+.carte-parc .pastille{min-width:clamp(30px,9vw,46px);height:clamp(30px,9vw,46px);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff6df;border:2px solid #8f5f35;color:#5b3a1e;font-weight:bold;font-size:clamp(14px,4vw,20px);box-shadow:0 3px 0 #5e3a1c80}
+.carte-parc:disabled{cursor:default}
+.carte-parc:disabled .pastille{background:#e9dcc0;border-color:#b39a74;color:#9a8364;box-shadow:none;opacity:.85}
+.carte-parc.courant .pastille{background:#ffd76a;border-color:#7a4a1c;transform:scale(1.15);animation:carte-courant 1.6s ease-in-out infinite}
+@keyframes carte-courant{50%{transform:scale(1.28)}}
+@media(prefers-reduced-motion:reduce){.carte-parc.courant .pastille{animation:none}}

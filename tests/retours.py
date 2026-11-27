@@ -90,7 +90,7 @@ async def main():
   await page.locator('#replay').click()
   for cell in [2,4,11,13]:await page.locator(f'[data-cell="{cell}"]').press('Enter')
   assert await page.locator('#victory').is_visible()
-  await page.locator('#replay').click();await page.locator('#help').click()
+  await page.locator('#replay').click();await page.locator('#hint').click();await page.locator('#aideRegles').click()
   assert await page.locator('.rule-drawing').count()==4
   await page.screenshot(path=str(OUT/'regles-dessinees.png'))
   await page.locator('#info .primary').click()
@@ -98,13 +98,15 @@ async def main():
   layouts=[]
   for width,height in [(320,568),(360,640),(390,844),(768,1024),(844,390)]:
    await page.set_viewport_size({'width':width,'height':height})
+   # Le plateau peint se recale sur l'événement « resize » : on laisse passer une image.
+   await page.wait_for_timeout(120)
    data=await page.evaluate('''()=>({viewport:[innerWidth,innerHeight],scroll:document.documentElement.scrollWidth,actions:document.querySelector('.actions').getBoundingClientRect().toJSON(),board:document.getElementById('board').getBoundingClientRect().toJSON(),cell:getComputedStyle(document.querySelector('.cell')).boxShadow})''')
    assert data['scroll']<=width,data
    assert data['actions']['bottom']<=height,data
    assert data['board']['width']>=min(width-30,240),data
    assert data['cell']=='none';layouts.append(data)
    await page.screenshot(path=str(OUT/f'lecture-{width}-{height}.png'),full_page=True)
-  await page.set_viewport_size({'width':390,'height':844});await page.locator('#language').click();await page.locator('#help').click()
+  await page.set_viewport_size({'width':390,'height':844});await page.evaluate("document.getElementById('language').click()");await page.locator('#hint').click();await page.locator('#aideRegles').click()
   assert await page.locator('#info h2').inner_text()=='How to play'
   assert await page.locator('.rule-drawing').count()==4
   await page.locator('#info .primary').click()

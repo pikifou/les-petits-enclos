@@ -53,7 +53,7 @@ test('les croix automatiques : toutes les cases qu’un animal interdit, libér�
   m[5]=0;assert.ok(Aide.interdites(level,m).every(x=>!x));
 });
 
-test('la grille de Julien (niveau 2) : les deux croix jaunes en haut à droite, pas sûres',()=>{
+test('une grille du niveau 2 bloquée en haut : les deux croix jaunes en haut à droite, pas sûres',()=>{
   const level=levels[1],n=level.size,m=Array(n*n).fill(0);
   m[4]=1;m[13]=1;[0,1,2,3,5,6,7,8,9,12,14,15].forEach(i=>m[i]=2);
   const e=Aide.etape(level,m);

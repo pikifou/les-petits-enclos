@@ -59,7 +59,7 @@ async def main():
   assert e['ouvert'] and e['alerte'] and e['avant']=='Attention, tu es bloqué !' and e['faire'].startswith('Efface') and 2*n+sol[2] in e['cibles'] and all(c//n==2 for c in e['cibles']),e
   await croix(page,2*n+sol[2]);e=await page.evaluate(ETAT);assert not e['ouvert'],e
   assert not errors,errors;await ctx.close()
-  # 3 bis. La grille de Julien : deux animaux, la ligne du haut barrée. Seules les deux croix qu'aucun animal n'interdit sont montrées.
+  # 3 bis. Une grille du niveau 2 bloquée en haut : deux animaux, la ligne du haut barrée. Seules les deux croix qu'aucun animal n'interdit sont montrées.
   marks=[0]*16;heads=[-1]*16;marks[4]=1;heads[4]=0;marks[13]=1;heads[13]=1
   for i in [0,1,2,3,5,6,7,8,9,12,14,15]:marks[i]=2
   ctx,page,errors=await ouvrir(browser,2,records={'2':{'marks':marks,'heads':heads,'selected':2,'errors':0}})
@@ -94,7 +94,8 @@ async def main():
   assert not errors,errors;await ctx.close()
   # 6. En anglais, sur tablette.
   ctx,page,errors=await ouvrir(browser,55,(1180,820))
-  await page.locator('#language').click();await page.locator('#hint').click()
+  await page.evaluate("document.getElementById('language').click()");  # le bouton de langue est caché pendant une grille (Julien, 25 novembre)
+  await page.locator('#hint').click()
   e=await page.evaluate(ETAT);assert e['faire'].isascii() and e['pourquoi'] and await page.locator('#aideOk').get_attribute('aria-label')=='Got it',e
   box=await page.locator('#board').bounding_box();panel=await page.locator('#aide').bounding_box()
   assert box['x']+box['width']<=panel['x']+1 or box['y']+box['height']<=panel['y']+1,(box,panel)

@@ -65,9 +65,10 @@ async def main():
             for level in [1,21,41,61,100]:
                 await page.evaluate(f"sessionStorage.setItem('testseed',JSON.stringify({{version:2,lang:'fr',completed:Array.from({{length:99}},(_,i)=>i+1),records:{{}},current:{level}}}))")
                 await page.goto(URL+f'?level={level}')
-                await page.locator('#board').wait_for();await page.wait_for_timeout(100)
+                await page.locator('#board').wait_for();await page.wait_for_timeout(150)
                 data=await page.evaluate('''()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,board:document.getElementById('board').getBoundingClientRect().toJSON(),actions:document.querySelector('.actions').getBoundingClientRect().toJSON(),broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length})''')
-                assert data['scroll']<=width and data['board']['width']>300 and data['broken']==0,data
+                # Sur un plateau peint, la grille prend la taille du fond du plateau (plus de 80 % de la largeur).
+                assert data['scroll']<=width and data['board']['width']>min(300,0.8*width) and data['broken']==0,data
                 assert data['actions']['bottom']<=height,data
                 if width==390:
                     # Populate a few correct heads and sample crosses for a realistic capture.
