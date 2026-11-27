@@ -28,7 +28,6 @@ dialog{max-width:min(90vw,440px);width:440px;max-height:88dvh;overflow:auto;bord
 .cell:focus-visible{z-index:3}
 .cell .cross{z-index:1;width:32%;height:32%}
 .cross::before,.cross::after{background:#42574dda;box-shadow:0 1px #fff6}
-.board-frame{position:relative}
 #effects{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible}
 .cell-effect{position:absolute;display:grid;place-items:center;pointer-events:none}
 .ghost-head{width:78%;height:78%;object-fit:contain;opacity:.6;filter:sepia(.2)}
@@ -280,7 +279,6 @@ body.en-jeu #play .actions{gap:18px}
 /* Dans Ludiworld, la langue vient de Ludiworld : le bouton FR / EN ne sert qu'ouvert seul. */
 body.embedded #language{display:none}
 /* Les clôtures entre les enclos. */
-.board-frame{position:relative}
 #clotures{position:absolute;pointer-events:none;z-index:2;overflow:visible}
 #clotures .cloture{fill:none;stroke:#7b5a37;stroke-width:3.5;stroke-linecap:round}
 #clotures .cloture-ombre{fill:none;stroke:#fff8;stroke-width:6.5;stroke-linecap:round}
@@ -403,3 +401,19 @@ body.sur-carte #app{background:none;box-shadow:none}
 .carte-parc.courant .pastille{background:#ffd76a;border-color:#7a4a1c;transform:scale(1.15);animation:carte-courant 1.6s ease-in-out infinite}
 @keyframes carte-courant{50%{transform:scale(1.28)}}
 @media(prefers-reduced-motion:reduce){.carte-parc.courant .pastille{animation:none}}
+
+/* La victoire sur un monde qui a sa carte : les animaux sautent de joie, un bandeau, puis la carte. */
+#joie img{position:absolute;left:50%;bottom:78%;height:min(190px,32vh);transform:translateX(-50%) rotate(2deg);filter:drop-shadow(0 4px 3px #0004)}
+#joie{position:absolute;left:50%;top:58%;z-index:6;transform:translate(-50%,-50%) rotate(-2deg);padding:.45em 1.1em .5em;font-size:clamp(20px,6vw,34px);font-weight:800;color:#fff8e6;white-space:nowrap;
+  background:linear-gradient(#b9783f,#8f5527);border-radius:10px 14px 9px 13px;box-shadow:inset 0 2px 0 #e0a76a,inset 0 -3px 0 #6b3c18,0 6px 0 #4a2d14,0 10px 18px #0005;text-shadow:0 2px 0 #4a2d14;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  #joie:not([hidden]){animation:joie-bandeau .45s cubic-bezier(.2,.8,.3,1.3) both}
+  @keyframes joie-bandeau{from{transform:translate(-50%,-50%) rotate(-2deg) scale(.4);opacity:0}to{transform:translate(-50%,-50%) rotate(-2deg) scale(1);opacity:1}}
+  #board.en-joie .cell img{animation:joie-saut .42s ease-in-out var(--d,0ms) 4 alternate}
+  @keyframes joie-saut{from{transform:translateY(0) scale(1)}to{transform:translateY(-18%) scale(1.08)}}
+}
+#carteBerger{position:absolute;z-index:1;width:auto;filter:drop-shadow(0 5px 4px #0004);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  #joie img{animation:berger-saut .4s ease-in-out .3s 4 alternate}
+  @keyframes berger-saut{from{translate:0 0}to{translate:0 -10%}}
+}

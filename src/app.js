@@ -348,7 +348,7 @@
   }
   function closeDialogs() { document.querySelectorAll('dialog[open]').forEach(d=>d.close()); }
   function loadLevel(id, practice=false) {
-    probleme=null;
+    probleme=null;finJoie();
     cancelGesture();clearDemo();
     if(!practice){training=null;document.body.classList.remove('training-mode','training-basics');$('trainingCard').hidden=true;$('play').querySelector('.hud h1 small').textContent=`/ ${TOTAL}`;}
     cancelGesture(); clearTap(); clearEffects(); clearTimeout(noticeTimer); notice=null; closeDialogs();
@@ -548,8 +548,21 @@
     if(paused) return;
     showVictory();
   }
+  // Un monde qui a sa carte : pas de fenêtre. Les animaux sautent de joie sur la grille, puis la carte s'ouvre
+  // et leurs pandas rentrent dans leur parc (plan de la vertical slice, « l'animal rentre dans son enclos »).
+  let joieMinuteur=0,joieAller=null;
+  function finJoie(){clearTimeout(joieMinuteur);joieMinuteur=0;if(joieAller){removeEventListener('pointerdown',joieAller,true);removeEventListener('keydown',joieAller,true);}joieAller=null;$('board').classList.remove('en-joie');$('joie').hidden=true;}
+  function victoireCarte(i) {
+    const id=current;finJoie();
+    [...$('board').querySelectorAll('.cell img')].forEach((im,k)=>im.style.setProperty('--d',k*90+'ms'));
+    $('board').classList.add('en-joie');$('joie').querySelector('span').textContent=t('won');$('joie').hidden=false;render();
+    joieAller=e=>{if(e){e.preventDefault();e.stopPropagation();}finJoie();if(mode==='play'&&won&&current===id)ouvrirCarte(i,(id-1)%PAR_MONDE);};
+    joieMinuteur=setTimeout(joieAller,reducedMotion?1000:2300);
+    setTimeout(()=>{if(joieAller){addEventListener('pointerdown',joieAller,true);addEventListener('keydown',joieAller,true);}},350);
+  }
   function showVictory() {
     const all=completed.size===TOTAL, chapter=current%PAR_MONDE===0&&current<TOTAL;
+    {const i=carteDe(current);if(i>=0&&!training&&!all){victoireCarte(i);return;}}
     $('winTitle').textContent=t(all?'finished':'won'); $('winText').textContent=t(all?'finishedText':chapter?'chapter':'winText');
     $('winHeads').replaceChildren();
     state.heads.filter(id=>id>=0).sort((a,b)=>a-b).forEach(head=>{const img=document.createElement('img');img.src=headFile(world,head);img.alt='';$('winHeads').append(img);});

@@ -34,6 +34,10 @@
     const parc = $('carteParc');
     Object.assign(parc.style, { left: L + c.pre[0] * iw + 'px', top: T + c.pre[1] * ih + 'px', width: pw * k + 'px', height: ph * k + 'px' });
     parc.style.setProperty('--t', Math.max(8, pw * k * c.pas * 1.45) + 'px');
+    // Le petit berger fait signe à côté du pré, seulement s'il y a la place (tablette, paysage) : jamais sur les parcs.
+    const b = $('carteBerger'), bh = Math.min(FH * .3, 240), bw = bh * .53, libre = L + c.pre[0] * iw;
+    b.hidden = libre < bw + 16;
+    if (!b.hidden) Object.assign(b.style, { height: bh + 'px', left: Math.max(8, (libre - bw) / 2) + 'px', top: Math.min(FH - bh - 10, T + c.pre[3] * ih - bh) + 'px' });
     dessiner();
   }
 

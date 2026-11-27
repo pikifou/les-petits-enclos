@@ -36,9 +36,11 @@ async def main():
             assert await page.locator('#number').inner_text()=='26'
             lv=await page.evaluate('PUZZLES.levels[25]')
             for row,col in enumerate(lv['solution']):await page.locator(f'[data-cell="{row*lv["size"]+col}"]').press('Enter')
-            assert await page.locator('#victory').is_visible()
-            await page.locator('#next').click()
-            assert await page.locator('#carte').is_visible()
+            # Pas de fenêtre : les animaux sautent de joie, un bandeau, puis la carte s'ouvre seule.
+            assert await page.locator('#joie').is_visible() and not await page.locator('#victory').is_visible()
+            await page.wait_for_timeout(500);await page.screenshot(path=str(OUT/f'carte-{nom}-joie.png'))
+            await page.locator('#carte').wait_for(state='visible',timeout=4000)
+            assert not await page.locator('#joie').is_visible()
             assert await page.locator('.carte-parc.fait').count()==6
             assert await page.locator('.carte-parc.courant').inner_text()=='27'
             assert await page.locator('#carteAnimaux img.arrive').count()>=3
