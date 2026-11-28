@@ -423,7 +423,7 @@ body.sur-carte #app{background:none;box-shadow:none}
 body:has(#home:not([hidden])){background:#e9d2a6}
 body:has(#home:not([hidden]))::before{display:none}
 body:has(#home:not([hidden])) #app{background:none;box-shadow:none}
-:root{--titre-image:url('assets/recit/titre-b.webp')}body.titre-a{--titre-image:url('assets/recit/titre-a.webp')}
+:root{--titre-image:url('assets/recit/titre-a.webp')}
 .titre-fond{position:fixed;inset:0;z-index:0;background:#e9d2a6 var(--titre-image) center 62%/cover no-repeat;pointer-events:none}
 #home>:not(.titre-fond){position:relative;z-index:1}
 body:has(#home:not([hidden])) .topbar{position:relative;z-index:2}

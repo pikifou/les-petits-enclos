@@ -800,8 +800,6 @@
   // La voix (réglage « voix » de Ludiworld) ne lit que les phrases de l'aide, quand l'enfant appuie dessus.
   function applySound(s) {son={...s};window.EnclosMusique?.activer(son.musique);showSound();}
   if(kit)kit.onSon(applySound);
-  // ?titre=a montre l'autre écran titre (tour 75, au choix de Julien).
-  if(new URLSearchParams(location.search).get('titre')==='a')document.body.classList.add('titre-a');
   showHome();
   reportState();
   const requested=Number(new URLSearchParams(location.search).get('level'));
