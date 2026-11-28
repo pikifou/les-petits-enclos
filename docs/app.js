@@ -321,6 +321,24 @@
     const sous=paysage?H/2+(3*bh+36)/2+8:bord+ecart+bh+6;
     Object.assign(ligne.style,{position:'fixed',margin:'0',left:paysage?droite+ecart+'px':'8px',right:'8px',top:(sous+40<H?sous:Math.max(4,oy+d0*ih-40))+'px'});
   }
+  // Les récompenses qui restent (ADR-015, tour 77) : à la fin d'un monde, un objet pour la ferme-jouet, posé sur la table de
+  // l'écran titre. Coordonnées en pixels de l'image titre (1000 x 1792), à une place libre ; l calcule sa largeur.
+  // ?objets=tous les montre tous (pour regarder sans finir le monde).
+  const OBJETS=[{monde:'pandas',img:'assets/recit/mangeoire.webp',x:460,y:1230,l:170}];
+  const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
+  function poserObjets() {
+    const fond=document.querySelector('.titre-fond');if(!fond||$('home').hidden)return;
+    const W=fond.offsetWidth,H=fond.offsetHeight,paysage=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches;
+    // Le même calage que le fond dans style.css : cover centré à 62 % en portrait ; à droite, 56 % de la largeur, à 66 % en paysage.
+    const k=paysage?W*.56/1000:Math.max(W/1000,H/1792),ox=paysage?W-1000*k:(W-1000*k)/2,oy=(H-1792*k)*(paysage?.66:.62);
+    OBJETS.forEach(o=>{
+      const i=worlds.findIndex(w=>w.id===o.monde),gagne=tousLesObjets||Array.from({length:PAR_MONDE},(_,n)=>i*PAR_MONDE+n+1).every(id=>completed.has(id));
+      let im=fond.querySelector(`[data-objet="${o.monde}"]`);
+      if(!gagne){if(im)im.remove();return;}
+      if(!im){im=document.createElement('img');im.className='titre-objet';im.dataset.objet=o.monde;im.src=o.img;im.alt='';fond.append(im);}
+      Object.assign(im.style,{left:ox+(o.x-o.l/2)*k+'px',top:oy+o.y*k+'px',width:o.l*k+'px'});
+    });
+  }
   function showHome() {
     document.body.classList.remove('en-jeu');
     cancelGesture();clearDemo();if(training)remember();training=null;document.body.classList.remove('training-mode','training-basics');$('trainingCard').hidden=true;clearTap(); clearEffects(); mode='home'; closeDialogs(); window.EnclosCarte?.fermer(); $('play').hidden=true; $('home').hidden=false;
@@ -329,6 +347,7 @@
     $('continue').textContent=completed.size===TOTAL?t('worlds'):completed.size || records[resume] ? `${t('resume')} ${resume}`:t('start');
     $('continue').onclick=()=>completed.size===TOTAL?openWorld(4):withIntro(()=>avantMonde(resume,()=>loadLevel(resume)));
     $('total').textContent=`${completed.size} / ${TOTAL} ${t('solved')}`;
+    requestAnimationFrame(poserObjets);
     $('fini').hidden=completed.size!==TOTAL;
     $('finiBadge').setAttribute('aria-label',`${t('finiMark')}. ${t('finiReplay')}`);$('finiBadge').title=t('finiReplay');
     $('trainingSummary').textContent=t(trainingProgress.completed.length===Training.steps.length?'trainingReplay':trainingProgress.session?'trainingResume':'trainingIntro');
@@ -796,7 +815,7 @@
   $('aide').addEventListener('close',()=>{aide=null;marquesAide();clearRuleSheet();});$('info').addEventListener('close',clearRuleSheet);
   $('aideOk').onclick=fermerAide;$('aideRegles').onclick=()=>{fermerAide();help();};
   $('aideTexte').onclick=()=>dire([$('aideAvant').hidden?'':$('aideAvant').textContent,$('aidePhrase').textContent,$('aidePourquoi').hidden?'':$('aidePourquoi').textContent].join(' ').trim());
-  window.addEventListener('resize',()=>{caler();if(training)requestAnimationFrame(positionGuide);requestAnimationFrame(dessinerClotures);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);requestAnimationFrame(placerAide);});
+  window.addEventListener('resize',()=>{caler();if(training)requestAnimationFrame(positionGuide);requestAnimationFrame(dessinerClotures);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);requestAnimationFrame(placerAide);requestAnimationFrame(poserObjets);});
   // La voix (réglage « voix » de Ludiworld) ne lit que les phrases de l'aide, quand l'enfant appuie dessus.
   function applySound(s) {son={...s};window.EnclosMusique?.activer(son.musique);showSound();}
   if(kit)kit.onSon(applySound);

@@ -50,6 +50,8 @@ async def main():
             assert await recit.is_hidden() and await page.locator('#carte').is_visible()
             await page.locator('#carteRetour').click();await page.locator('.world-card').nth(1).click()
             await page.wait_for_timeout(300);assert await recit.is_hidden()
+            await page.locator('#carteRetour').click();await page.locator('#home').wait_for(state='visible')
+            assert await page.locator('.titre-objet').count()==0  # pas encore de mangeoire : les pandas ne sont pas rangés
             seed={'version':2,'lang':'fr','current':40,'completed':list(range(1,40)),'introSeen':True,'recits':['arrivee-pandas']}
             await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
             await page.goto(URL+'?level=40');await page.locator('#play').wait_for(state='visible')
@@ -61,6 +63,10 @@ async def main():
             assert 'Panda' in await page.locator('.recit-qui').inner_text()
             await page.locator('.recit-suite').click(force=True);assert await recit.is_hidden() and await page.locator('#carte').is_visible()
             assert 'merci-pandas' in json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))['recits']
+            # La récompense qui reste (tour 77) : la mangeoire sur la table de l'écran titre.
+            await page.locator('#carteRetour').click();await page.locator('#home').wait_for(state='visible')
+            await page.locator('.titre-objet[data-objet=pandas]').wait_for(state='visible')
+            await page.wait_for_timeout(500);await page.screenshot(path=str(OUT/f'{name}-mangeoire.png'))
             # 3. La fin : 99 enclos déjà rangés, on range le 100e.
             seed={'version':2,'lang':'fr','current':100,'completed':list(range(1,100)),'introSeen':True}
             await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
