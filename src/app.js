@@ -269,9 +269,11 @@
       const button=$(id);button.classList.toggle('off',!on);button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',t(on?a:b));button.title=t(on?a:b);
     });
   }
-  // Une musique par écran : la maison pour l'accueil et l'histoire, le bois pour les mondes 1 et 2, la prairie pour les mondes 3 à 5.
+  // Une musique par écran : la maison pour l'accueil, la carte et l'histoire ; un monde qui a sa musique (les pandas, tour 76) la joue ;
+  // sinon le bois pour les mondes 1 et 2 et l'entraînement, la prairie pour les mondes 3 à 5.
+  const MUSIQUE_MONDE={pandas:'pandas'};
   function music() {
-    const tune=!$('cine').hidden||window.EnclosRecit?.ouvert()||mode!=='play'?'maison':worlds.indexOf(world)<2?'bois':'prairie';
+    const tune=!$('cine').hidden||window.EnclosRecit?.ouvert()||mode!=='play'?'maison':(!training&&MUSIQUE_MONDE[world.id])||(worlds.indexOf(world)<2?'bois':'prairie');
     window.EnclosMusique?.jouer(tune);
   }
   function backdrop(w) {

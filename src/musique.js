@@ -1,5 +1,5 @@
 // La musique du jeu, et le contexte audio partagé avec les bruitages.
-// Une musique par écran (maison : l'accueil et l'histoire ; bois : les mondes 1 et 2 ; prairie : les mondes 3 à 5).
+// Une musique par écran (maison : l'accueil, la carte et l'histoire ; pandas : la Vallée des Pandas ; bois : le monde 1 et l'entraînement ; prairie : les mondes 3 à 5).
 // Elle tourne en boucle sans couture : les premières secondes du morceau se fondent dans sa fin.
 // Elle démarre au premier geste (règle des navigateurs), s'arrête quand le jeu est caché ou en pause, et reprend après.
 (function (root) {
@@ -81,7 +81,7 @@
   root.document?.addEventListener('visibilitychange', maj);
 
   root.EnclosMusique = {
-    // Le morceau de l'écran : 'maison', 'bois' ou 'prairie'.
+    // Le morceau de l'écran : 'maison', 'bois', 'pandas' ou 'prairie'.
     jouer(nom) { voulue = nom; maj(); },
     // Le réglage « musique » de Ludiworld.
     activer(oui) { active = !!oui; maj(); },

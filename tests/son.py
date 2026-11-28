@@ -106,7 +106,7 @@ try:
 
         print('Chaque monde, et la fin')
         ctx, page = nouvelle(sauvegarde(99))
-        for niveau, nom, monde in [(1, 'bois', 'Bois des Lucioles'), (21, 'bois', 'Vallée des Pandas'), (41, 'prairie', 'Îles des Hiboux'),
+        for niveau, nom, monde in [(1, 'bois', 'Bois des Lucioles'), (21, 'pandas', 'Vallée des Pandas'), (41, 'prairie', 'Îles des Hiboux'),
                                    (61, 'prairie', 'Prairie des Moutons'), (81, 'prairie', 'Jardin des Chats')]:
             page.goto(URL + f'?level={niveau}')
             page.wait_for_selector('#play:not([hidden])')
@@ -249,7 +249,7 @@ addEventListener('message', e => {
           for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) out.push(new URL(r.url).pathname);
           return out; })()""")
         musiques = sorted(p.rsplit('/', 1)[-1] for p in en_cache if '/musique/' in p)
-        verifier(musiques == ['bois.mp3', 'maison.mp3', 'prairie.mp3'], f'les trois musiques sont dans le cache hors ligne ({musiques})')
+        verifier(musiques == ['bois.mp3', 'maison.mp3', 'pandas.mp3', 'prairie.mp3'], f'les quatre musiques sont dans le cache hors ligne ({musiques})')
         verifier(any(p.endswith('/musique.js') for p in en_cache), 'musique.js est dans le cache')
         ctx.set_offline(True)
         page.reload()
