@@ -25,6 +25,12 @@ async def main():
             # 1. Premier départ : l'histoire en grandes images (tour 75), deux pages, puis la grille 1.
             await page.goto(URL);await page.locator('#continue').click()
             recit=page.locator('#recit');await recit.wait_for(state='visible');cine=page.locator('#cine')
+            # La petite vidéo d'abord (tour 78), sans légende ; à la fin elle passe d'elle-même à l'image 1.
+            await page.wait_for_function("document.querySelector('#recit video')?.currentTime>1.5")
+            assert await page.locator('.recit-texte').inner_text()==''
+            await page.screenshot(path=str(OUT/f'{name}-intro-video.png'))
+            await page.wait_for_function("!document.querySelector('#recit').dataset.film&&document.querySelector('#recit').dataset.page==='1'",timeout=15000)
+            assert await page.locator('#recit video').count()==0
             assert await page.locator('#fini').is_hidden()
             assert 'échappés' in await page.locator('.recit-texte').inner_text()
             assert await page.locator('.recit-qui').inner_text()==''

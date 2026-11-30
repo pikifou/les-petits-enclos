@@ -98,7 +98,14 @@ try:
         # L'intro de l'histoire (premier départ), puis l'entraînement.
         page.click('#training')
         page.wait_for_selector('#recit:not([hidden])')
-        verifier(joue(page, 'maison'), 'histoire du début : la musique de la maison')
+        # La petite vidéo d'abord (tour 78) : elle a son propre son, la musique se tait et la vidéo n'est pas muette.
+        page.wait_for_selector('#recit video')
+        e = page.evaluate('__musique()')
+        verifier(e['voulue'] is None and e['nom'] is None, "vidéo de l'intro : la musique se tait")
+        verifier(page.evaluate("!document.querySelector('#recit video').muted"), "vidéo de l'intro : avec son son")
+        page.locator('.recit-planche').click()
+        page.wait_for_function("document.querySelector('#recit').dataset.page==='1'")
+        verifier(joue(page, 'maison'), 'histoire du début, en images : la musique de la maison')
         page.locator('.recit-passer').click()
         page.wait_for_selector('#play:not([hidden])')
         verifier(joue(page, 'bois'), 'entraînement : la musique du bois')

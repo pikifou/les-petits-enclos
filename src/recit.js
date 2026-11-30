@@ -10,6 +10,8 @@
   };
   const HISTOIRES = {
     intro: [
+      // La petite vidéo (tour 78) : la ferme calme, les barrières qui s'ouvrent ; elle finit sur l'image qui suit.
+      { video: 'assets/cine/intro.mp4', image: 'assets/recit/histoire-1.webp' },
       { image: 'assets/recit/histoire-1.webp', fr: 'Oh non ! Les barrières de la petite ferme se sont ouvertes. Tous les animaux se sont échappés !', en: 'Oh no! The gates of the little farm came open. All the animals ran away!' },
       { image: 'assets/recit/histoire-2.webp', qui: 'berger', fr: 'Ils sont partis dans les cinq mondes. Tu m’aides à ramener chacun dans son enclos ?', en: 'They ran off into the five worlds. Will you help me bring each one back to its enclosure?' },
     ],
@@ -24,16 +26,23 @@
   };
   let fini = null;
 
+  function arreterFilm() {
+    const v = $('recit').querySelector('video'); if (v) { v.onended = v.onerror = null; v.pause(); v.remove(); }
+    delete $('recit').dataset.film;
+  }
+
   function fermer() {
-    const f = fini; fini = null;
+    const f = fini; fini = null; arreterFilm();
     $('recit').hidden = true; document.body.classList.remove('en-recit');
     try { speechSynthesis.cancel(); } catch { /* sans voix */ }
     if (f) f();
   }
 
-  // nom : une clé de HISTOIRES ; o : lang, dire(texte), son(), puis(). Renvoie false si l'histoire n'existe pas.
+  // nom : une clé de HISTOIRES ; o : lang, dire(texte), son(), puis(), film (on peut jouer une vidéo),
+  // sonFilm (la vidéo a le son), change() (la page a changé). Renvoie false si l'histoire n'existe pas.
+  // Une page vidéo est sautée sans film (mouvement réduit, hors ligne) ; si la vidéo ne se lit pas, on passe à la suite.
   function montrer(nom, o) {
-    const pages = HISTOIRES[nom]; if (!pages) return false;
+    const pages = (HISTOIRES[nom] || null)?.filter(pg => !pg.video || o.film); if (!pages) return false;
     const box = $('recit'), img = box.querySelector('.recit-image'), leg = box.querySelector('.recit-legende');
     const quiBox = box.querySelector('.recit-qui'), p = box.querySelector('.recit-texte');
     let i = 0; fini = o.puis || null;
@@ -42,6 +51,18 @@
     box.querySelector('.recit-suite').setAttribute('aria-label', o.lang === 'fr' ? 'Suite' : 'Next');
     const page = () => {
       const pg = pages[i];
+      arreterFilm();
+      if (pg.video) {
+        box.dataset.film = '1'; box.dataset.page = i;
+        const v = document.createElement('video');
+        v.className = 'recit-film'; v.playsInline = true; v.muted = !o.sonFilm; v.preload = 'auto'; v.src = pg.video;
+        const fin = () => { if (v.isConnected) suite(); };
+        v.onended = v.onerror = fin;
+        img.dataset.src = ''; img.style.backgroundImage = ''; img.classList.remove('entre'); img.append(v);
+        quiBox.innerHTML = ''; p.textContent = '';
+        const lancer = v.play(); if (lancer?.catch) lancer.catch(() => { v.muted = true; v.play().catch(fin); });
+        o.change?.(); return;
+      }
       if (img.dataset.src !== pg.image) {
         img.dataset.src = pg.image; img.style.backgroundImage = `url('${pg.image}')`;
         img.classList.remove('entre'); void img.offsetWidth; img.classList.add('entre');
@@ -50,7 +71,7 @@
       leg.classList.toggle('parle', !!pg.qui);
       quiBox.innerHTML = pg.qui ? `<i class="recit-visage" style="background-image:url('${QUI[pg.qui].visage}')"></i><b>${QUI[pg.qui][o.lang]}</b>` : '';
       p.textContent = pg[o.lang] || pg.fr;
-      box.dataset.page = i;
+      box.dataset.page = i; o.change?.();
     };
     const suite = () => { i++; if (i >= pages.length) fermer(); else { o.son?.(); page(); } };
     box.querySelector('.recit-suite').onclick = e => { e.stopPropagation(); suite(); };
@@ -62,5 +83,5 @@
     return true;
   }
 
-  window.EnclosRecit = { montrer, fermer, a: nom => !!HISTOIRES[nom], ouvert: () => !$('recit').hidden };
+  window.EnclosRecit = { montrer, fermer, a: nom => !!HISTOIRES[nom], ouvert: () => !$('recit').hidden, film: () => !$('recit').hidden && !!$('recit').dataset.film };
 })();

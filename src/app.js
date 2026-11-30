@@ -193,7 +193,7 @@
   let vus=new Set(Array.isArray(saved.recits)?saved.recits:[]);
   function raconter(nom,puis){
     cancelGesture();clearTap();closeDialogs();
-    if(!window.EnclosRecit?.montrer(nom,{lang,dire,son:()=>tone('mark'),puis:()=>{music();if(puis)puis();}})){if(puis)puis();return;}
+    if(!window.EnclosRecit?.montrer(nom,{lang,dire,son:()=>tone('mark'),film:!reducedMotion&&navigator.onLine!==false,sonFilm:filmSonore(),change:music,puis:()=>{music();if(puis)puis();}})){if(puis)puis();return;}
     music();
   }
   // Une histoire qu'on ne voit qu'une fois (l'arrivée, le merci), revue ensuite seulement sur demande.
@@ -272,7 +272,10 @@
   // Une musique par écran : la maison pour l'accueil, la carte et l'histoire ; un monde qui a sa musique (les pandas, tour 76) la joue ;
   // sinon le bois pour les mondes 1 et 2 et l'entraînement, la prairie pour les mondes 3 à 5.
   const MUSIQUE_MONDE={pandas:'pandas'};
+  // La vidéo de l'intro a son propre son (musique et bruitages) : elle sonne si l'un des deux est allumé, et la musique se tait pendant.
+  function filmSonore(){return !!(son.musique||son.bruitages);}
   function music() {
+    if(window.EnclosRecit?.film()&&filmSonore()){window.EnclosMusique?.jouer(null);return;}
     const tune=!$('cine').hidden||window.EnclosRecit?.ouvert()||mode!=='play'?'maison':(!training&&MUSIQUE_MONDE[world.id])||(worlds.indexOf(world)<2?'bois':'prairie');
     window.EnclosMusique?.jouer(tune);
   }

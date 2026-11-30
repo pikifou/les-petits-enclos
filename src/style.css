@@ -456,6 +456,8 @@ body:has(#home:not([hidden])) .topbar{position:relative;z-index:2}
 #recit{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#3b2a1c;touch-action:manipulation}
 .recit-planche{position:relative;width:min(100%,560px,calc((100dvh - 210px) * .806));aspect-ratio:1000/1241;border-radius:20px 26px 22px 28px;overflow:hidden;box-shadow:0 0 0 6px #f6ead0,0 20px 50px #0008;cursor:pointer;flex:none}
 .recit-image{position:absolute;inset:0;background:center/cover no-repeat}
+.recit-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#recit[data-film] .recit-legende{background:transparent;box-shadow:none}
 .recit-legende{position:relative;width:min(100%,560px);min-height:112px;padding:14px 66px 14px 18px;border-radius:18px 22px 18px 24px;background:#f6ead0;color:#3d2c1c;box-shadow:0 6px 18px #0005}
 .recit-texte{margin:0;font-size:clamp(17px,4vw,21px);line-height:1.35;cursor:pointer}
 .recit-legende.parle{background:#fffaf0}
