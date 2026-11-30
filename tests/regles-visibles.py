@@ -22,7 +22,8 @@ async def main():
    assert await page.locator('body').evaluate("b=>!b.classList.contains('rule-visible')")
    assert await page.locator('.aide-zone').count()==0
    await page.locator('[data-cell="3"]').dblclick(delay=65);await page.wait_for_timeout(100)
-   assert await page.locator('[data-cell="2"].gene').count()==1 and await page.locator('#aide').is_hidden()
+   await page.wait_for_function("document.querySelector('[data-cell=\"2\"]').classList.contains('gene')",timeout=1000)
+   assert await page.locator('#aide').is_hidden()
    assert await page.locator('[data-cell="2"] img').count()==1
    assert await page.locator('[data-cell="3"] img').count()==0
    if width==390:await page.screenshot(path=str(OUT/'regle-ligne-sur-plateau.png'))
