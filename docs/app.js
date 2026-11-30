@@ -31,7 +31,7 @@
   });
   Object.assign(texts.fr, {
     errorTitle:'Regarde la règle',errorOK:'J’ai compris',
-    training:'Entraînement',trainingIntro:'Regarde, puis essaie à ton tour',trainingResume:'Reprendre les petites missions',trainingReplay:'Refaire les petites missions',mission:'Mission',missionDone:'Mission réussie !',nextMission:'Mission suivante',startAdventure:'Commencer l’aventure',yourTurn:'À toi',trainingFinished:'Tu connais les bases !',trainingFinishedText:'Les cinq mondes t’attendent.',
+    training:'Entraînement',trainingIntro:'Regarde, puis essaie à ton tour',trainingResume:'Reprendre les petites missions',trainingReplay:'Refaire les petites missions',mission:'Mission',missionDone:'Mission réussie !',bravo:'Bravo !',nextMission:'Mission suivante',startAdventure:'Commencer l’aventure',yourTurn:'À toi',trainingFinished:'Tu connais les bases !',trainingFinishedText:'Les cinq mondes t’attendent.',
     watch:'Regarde',watchFirst:'Le geste se termine, puis tu pourras essayer.',playNow:'Essaie',notesHelp:'Marque les cases où un autre animal ne peut plus aller. Garde les autres libres.',reviewDemo:'Recommencer',followArrow:'Suis la flèche : cette fois, utilise la case montrée.',doubleTarget:'Fais deux appuis rapides sur la case de la flèche.',oneTarget:'Un seul appui sur la case de la flèche.',dragTarget:'Garde le doigt posé et glisse dans le sens de la flèche.',pressUndo:'La flèche montre le bouton Annuler. Appuie dessus.',tryRules:'Prends ton temps : utilise les règles que tu viens d’apprendre.',
     errorAllRules:'Un animal par ligne, par colonne et par enclos. Les animaux ne se touchent pas, même par un coin.',
     errorNoFinish:'Cette place empêcherait de ranger tous les animaux en respectant les règles.'
@@ -49,7 +49,7 @@
   });
   Object.assign(texts.en, {
     errorTitle:'Look at the rule',errorOK:'I understand',
-    training:'Practice',trainingIntro:'Watch, then try it yourself',trainingResume:'Resume the little missions',trainingReplay:'Replay the little missions',mission:'Mission',missionDone:'Mission complete!',nextMission:'Next mission',startAdventure:'Start the adventure',yourTurn:'Your turn',trainingFinished:'You know the basics!',trainingFinishedText:'The five worlds are waiting.',
+    training:'Practice',trainingIntro:'Watch, then try it yourself',trainingResume:'Resume the little missions',trainingReplay:'Replay the little missions',mission:'Mission',missionDone:'Mission complete!',bravo:'Well done!',nextMission:'Next mission',startAdventure:'Start the adventure',yourTurn:'Your turn',trainingFinished:'You know the basics!',trainingFinishedText:'The five worlds are waiting.',
     watch:'Watch',watchFirst:'The gesture will finish, then you can try.',playNow:'Try it',notesHelp:'Mark the squares where another animal cannot go. Leave the others free.',reviewDemo:'Restart',followArrow:'Follow the arrow: use the pointed square this time.',doubleTarget:'Tap the square under the arrow twice quickly.',oneTarget:'Tap the square under the arrow once.',dragTarget:'Keep your finger down and drag along the arrow.',pressUndo:'The arrow points to Undo. Press that button.',tryRules:'Take your time: use the rules you have just learned.',
     errorAllRules:'One animal per row, column and enclosure. Animals cannot touch, even at a corner.',
     errorNoFinish:'This place would stop you settling all the animals while following the rules.'
@@ -310,7 +310,10 @@
     const barre=document.querySelector('#app>.topbar,.topbar').getBoundingClientRect().bottom;
     if(paysage)Object.assign(hud.style,{position:'fixed',margin:'0',left:'12px',top:barre+4+'px'});
     else for(const k of CALE)hud.style[k]='';
-    const haut=paysage?barre+4:$('map').getBoundingClientRect().bottom+8,bas=8,ecart=12,bh=(boutons.querySelector("button")||boutons).offsetHeight||56;
+    // L'entraînement : sa carte de mission reste au-dessus du plateau (en portrait) ou à gauche (en paysage), jamais dessus.
+    const carte=training&&!$('trainingCard').hidden?$('trainingCard'):null;
+    if(carte){for(const k of CALE)carte.style[k]='';if(paysage)Object.assign(carte.style,{position:'fixed',margin:'0',left:'12px',top:barre+60+'px',width:Math.min(320,W/2-Math.min(W,H)*.45)+'px'});}
+    const haut=paysage?barre+4:Math.max($('map').getBoundingClientRect().bottom,carte?carte.getBoundingClientRect().bottom:0)+8,bas=8,ecart=12,bh=(boutons.querySelector("button")||boutons).offsetHeight||56;
     const cw=(c1-c0)*p.w,ch=(d1-d0)*p.h;
     let k=paysage?Math.min((H-haut-bas)/ch,(W-2*(64+2*ecart))/cw):Math.min((W-8)/((x1-x0)*p.w),(H-haut-bas-ecart-bh)/ch);
     k=Math.min(k,ZOOM_MAX);
@@ -327,7 +330,9 @@
     const oy=Math.min(0,Math.max(H-ih,haut0-d0*ih));
     body.backgroundSize=`${iw}px ${ih}px`; body.backgroundPosition=`${ox}px ${oy}px`; body.backgroundColor=p.fond;
     const L=ox+x0*iw,T=oy+y0*ih,R=ox+x1*iw,B=oy+y1*ih,m=Math.min(R-L,B-T)*.97;
-    Object.assign(cadre.style,{position:'fixed',margin:'0',width:m+'px',left:(L+R)/2-m/2+'px',top:(T+B)/2-m/2+'px'});
+    // Les grilles de l'aventure sont carrées ; celles de l'entraînement (1 x 4, 2 x 4…) se centrent sur le fond du plateau.
+    const ratio=cols()/rows(),gw=ratio>=1?m:m*ratio,gh=ratio>=1?m/ratio:m;
+    Object.assign(cadre.style,{position:'fixed',margin:'0',width:gw+'px',left:(L+R)/2-gw/2+'px',top:(T+B)/2-gh/2+'px'});
     const bord=oy+d1*ih,droite=ox+c1*iw;
     if(paysage)Object.assign(boutons.style,{position:'fixed',margin:'0',left:droite+ecart+'px',top:H/2-(3*bh+36)/2+'px',flexDirection:'column'});
     else Object.assign(boutons.style,{position:'fixed',margin:'0',left:'0',right:'0',top:bord+ecart+'px',flexDirection:''});
@@ -418,7 +423,7 @@ const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
     if(!practice){current=Math.max(1,Math.min(TOTAL,id));adventureCurrent=current;saved.current=current;}
     if(practice){level=training.level;world=worlds.find(w=>w.id===Training.steps[training.index].species)||worlds[0];state=training.state;}else{level=PUZZLES.levels[current-1]; world=worlds[Math.floor((current-1)/PAR_MONDE)]; state=S.restore(level,records[current]);}
     history=practice?(training.history||[]):[];lastCount=-1;lastStars=-1; won=!training&&Logic.inspect(level,state.marks).won; mode='play'; window.EnclosCarte?.fermer(); $('home').hidden=true; $('play').hidden=false;
-    document.body.classList.toggle('en-jeu',!practice);
+    document.body.classList.add('en-jeu');
     backdrop(world); translate(); music(); $('worldName').textContent=world[lang]; $('number').textContent=current;
     $('board').style.setProperty('--n',cols());$('board').style.setProperty('--rows',rows());$('board').closest('.board-frame').style.setProperty('--ratio',cols()/rows()); $('board').setAttribute('aria-rowcount',rows()); $('board').setAttribute('aria-colcount',cols()); $('board').replaceChildren();
     level.regions.forEach((region,cell)=>{
@@ -450,6 +455,7 @@ const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
     const url=new URL(location.href);url.searchParams.delete('level');url.searchParams.set('practice',index+1);window.history.replaceState(null,'',url);
     renderTraining();remember();if(training.stage==='watch'&&!training.done)runDemo();
   }
+  let hauteurCarte=0;
   function renderTraining() {
     if(!training)return;
     const copy=Training.text(training.index,training.stage,lang),step=Training.steps[training.index];
@@ -460,22 +466,38 @@ const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
     $('trainingProgress').textContent=`${t('mission')} ${training.index+1} / ${Training.steps.length}${training.stage==='watch'?' · '+t('watch'):''}`;
     $('trainingTitle').textContent=copy.title;$('trainingInstruction').textContent=copy.instruction;
     $('trainingInstruction').hidden=training.done;$('trainingValidated').hidden=!training.done;
-    $('trainingCard').classList.toggle('done',training.done);$('trainingNext').textContent=t(training.index===Training.steps.length-1?'startAdventure':'nextMission');$('trainingNext').hidden=wrapping;
+    $('trainingCard').classList.toggle('done',training.done);$('trainingNext').querySelector('span').textContent=t(training.index===Training.steps.length-1?'startAdventure':'nextMission');$('trainingNext').hidden=wrapping;
+    // Les petites pastilles des quinze missions : faites, celle en cours, à venir.
+    const points=$('trainingDots');if(points.children.length!==Training.steps.length)points.replaceChildren(...Training.steps.map(()=>document.createElement('li')));
+    [...points.children].forEach((li,i)=>li.className=trainingProgress.completed.includes(i)?'fait':i===training.index?'ici':'');
     const focus=step.guided===false?[]:training.stage==='watch'?[step.demo]:(step.targets||[]);
     [...$('board').children].forEach((button,cell)=>{button.classList.toggle('training-focus',!training.done&&step.kind!=='undo'&&focus.includes(cell));button.setAttribute('aria-disabled',String(training.done||training.stage==='watch'||step.targets!==null&&!step.targets.includes(cell)));});
     $('undo').disabled=training.done||training.stage==='watch'||!history.length||!['undo','finish'].includes(step.id);
     $('undo').classList.toggle('guide-undo',!training.done&&step.kind==='undo');
+    // La carte de mission change de hauteur (mission réussie) : le plateau se recale dessous.
+    const hc=$('trainingCard').offsetHeight;if(hc!==hauteurCarte){hauteurCarte=hc;caler();}
     positionGuide();
   }
   function checkTraining(before,action) {
     if(!training||training.done||training.stage!=='try')return;
     if(Training.check(training.index,before,state,action)){
       training.done=true;if(!trainingProgress.completed.includes(training.index))trainingProgress.completed.push(training.index);
-      kit?.progress('missions_entrainement',trainingProgress.completed.length);kit?.checkpoint('fin-mission');tone('win');
+      kit?.progress('missions_entrainement',trainingProgress.completed.length);kit?.checkpoint('fin-mission');tone('win');feteMission();
       clearTimeout(noticeTimer);notice=null;
       clearDemo();
     }
     remember();render();
+  }
+  // Mission réussie (Julien, 30 novembre : « ça manque gravement de juiciness ») : les animaux sautent, chaque case
+  // jette ses étincelles l'une après l'autre, le berger lève les bras sur un bandeau « Bravo ! », la bulle rebondit.
+  function feteMission(){
+    if(reducedMotion)return;finJoie();
+    const cases=[...$('board').children];
+    cases.forEach((b,i)=>{effectTimers.push(setTimeout(()=>{if(training?.done){effect(i,'success');b.classList.remove('enclos-joie');void b.offsetWidth;b.classList.add('enclos-joie');}},i*45));});
+    [...$('board').querySelectorAll('.cell img')].forEach((im,k)=>im.style.setProperty('--d',k*90+'ms'));
+    $('board').classList.add('en-joie');$('joie').querySelector('span').textContent=t('bravo');$('joie').hidden=false;
+    $('trainingCard').classList.remove('rebond');void $('trainingCard').offsetWidth;$('trainingCard').classList.add('rebond');
+    joieMinuteur=setTimeout(finJoie,1700);
   }
   function trainingFeedback(rule) {
     const step=Training.steps[training.index];
@@ -844,6 +866,8 @@ const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
   $('aide').addEventListener('close',()=>{aide=null;marquesAide();clearRuleSheet();});$('info').addEventListener('close',clearRuleSheet);
   // La phrase de l'accueil se lit à voix haute quand on la touche (grille commune).
   document.querySelector('#home .titre-phrase').onclick=e=>dire(e.currentTarget.textContent);
+  // Toucher la bulle du berger la lit à voix haute, comme sur l'écran titre.
+  document.querySelector('#trainingCard .mission-bulle').onclick=e=>{if(e.target.closest('button'))return;dire(`${$('trainingTitle').textContent}. ${training?.done?t('missionDone'):$('trainingInstruction').textContent}`);};
   $('aideOk').onclick=fermerAide;$('aideRegles').onclick=()=>{fermerAide();help();};
   $('aideTexte').onclick=()=>dire([$('aideAvant').hidden?'':$('aideAvant').textContent,$('aidePhrase').textContent,$('aidePourquoi').hidden?'':$('aidePourquoi').textContent].join(' ').trim());
   window.addEventListener('resize',()=>{caler();if(training)requestAnimationFrame(positionGuide);requestAnimationFrame(dessinerClotures);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);requestAnimationFrame(placerAide);requestAnimationFrame(poserObjets);});

@@ -159,7 +159,7 @@ button:active:not(:disabled){transform:translateY(2px) scale(.98)}.cell:active:n
 .training-mode #trainingInstruction{font-size:15px;min-height:42px}
 
 .training-mode:not([data-lesson-id=undo]):not([data-lesson-id=finish]) #undo{display:none}
-.training-mode:not([data-lesson-id=finish]) #hint{display:none}
+.training-mode:not([data-lesson-id=finish]) #hint,body.training-mode:not([data-lesson-id=finish]) #play .actions #hint{display:none}
 .training-mode .guide-undo{outline:4px solid #e4b343;outline-offset:3px}
 .feedback[data-tone=guide]{font-size:15px;line-height:1.35;color:#3c6349;background:#fffffff2;box-shadow:inset 0 0 0 1px #dceacb;padding:8px;min-height:40px}
 .feedback:empty{visibility:hidden}
@@ -531,3 +531,48 @@ body:has(#home:not([hidden])) .topbar{position:relative;z-index:2}
   @keyframes objet-tombe{0%{opacity:0;transform:translateY(-120px) rotate(-12deg) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
 }
 #home .titre-phrase{cursor:pointer}
+
+/* L'entraînement sur le plateau (30 novembre ; Julien : « l'interface assez tristoune », « ça manque gravement de juiciness ») :
+   le petit berger parle dans une bulle crème (celle de l'écran titre), quinze pastilles disent où on en est,
+   « Mission suivante » est une planchette clouée, et une mission réussie fait la fête. */
+body.plateau .training-card{display:flex;align-items:flex-start;gap:8px;padding:0;margin:4px 0 0;background:none;box-shadow:none;border-radius:0}
+body.plateau .training-card[hidden]{display:none}
+body.plateau .mission-visage{flex:0 0 auto;width:62px;height:62px;border-radius:50%;object-fit:cover;margin-top:6px;border:3px solid #fff3d6;
+  box-shadow:0 0 0 3px #8f5527,0 6px 10px #2b1d1055;background:#f3c98d}
+body.plateau .mission-bulle{position:relative;flex:1 1 auto;min-width:0;padding:9px 14px 11px;background:#fff7e4;color:#4b3320;cursor:pointer;
+  border-radius:16px 20px 15px 22px;box-shadow:0 2px 0 #e0c48f,0 8px 16px #5a341830;transform:rotate(-.6deg)}
+body.plateau .mission-bulle::before{content:'';position:absolute;left:-9px;top:26px;border:9px solid transparent;border-right-color:#fff7e4;border-left:0}
+body.plateau #trainingProgress{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mission-points{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px;padding:0;list-style:none}
+.mission-points li{width:10px;height:10px;border-radius:50%;background:#e8d6b2;box-shadow:inset 0 1px 1px #8f552740}
+.mission-points li.fait{background:#d9a548;box-shadow:inset 0 -1px 0 #9b6a1f,0 0 0 1px #b07c2c}
+.mission-points li.ici{background:#fff;box-shadow:0 0 0 2.5px #d9a548;transform:scale(1.25)}
+body.plateau #trainingTitle{font-size:clamp(18px,5vw,22px);font-weight:800;color:#5a3417;margin:0 0 3px;letter-spacing:-.01em}
+body.plateau #trainingInstruction{font-size:15px;line-height:1.35;min-height:0;color:#4b3320}
+body.plateau .training-card.done{background:none}
+body.plateau #trainingValidated>span{font-size:16px;color:#4f7a33}
+body.plateau #trainingValidated>span::before{content:'';display:inline-block;width:22px;height:22px;margin-right:5px;vertical-align:-5px;background:url('assets/icones/a-coche.webp') center/contain no-repeat}
+body.plateau .mission-next{display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 14px 8px 10px;border:0;border-radius:13px 16px 12px 15px;color:#fff6df;font-size:15px;font-weight:bold;text-shadow:0 1.5px 0 #4a2d14;
+  background-color:#5f9a3a;background-image:radial-gradient(circle at 8px 7px,#2f4d1c 0 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 8px) calc(100% - 7px),#2f4d1c 0 2px,transparent 2.6px),var(--grain-bois),linear-gradient(170deg,#ffffff40,#ffffff00 45%,#0000 60%,#00000026);
+  background-size:100% 100%,100% 100%,160px 160px,100% 100%;box-shadow:inset 0 3px 0 #ffffff50,inset 0 -4px 0 #00000030,0 3px 0 #3f6a24,0 6px 0 #2c4a18,0 12px 14px #2b1d1045;margin-bottom:6px}
+body.plateau .mission-next .icone{height:28px;width:auto}
+body.plateau .mission-next:active{transform:translateY(5px);box-shadow:inset 0 3px 0 #ffffff40,0 1px 0 #2c4a18,0 4px 8px #2b1d1040}
+/* Le logo ludiworld, lisible sur les décors peints. */
+body.plateau .brand{color:#fff6df;text-shadow:0 1.5px 0 #4a2d14,0 0 8px #2b1d10b0}
+body.plateau .brand i{color:#ffd66b}
+@media(prefers-reduced-motion:no-preference){
+  body.plateau .training-card:not([hidden]) .mission-bulle{animation:recit-bulle .4s cubic-bezier(.2,.8,.3,1.3) both}
+  body.plateau .training-card:not([hidden]) .mission-visage{animation:visage-coucou .5s cubic-bezier(.2,.8,.3,1.4) both}
+  @keyframes visage-coucou{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+  body.plateau .training-card.rebond .mission-bulle{animation:bulle-rebond .55s cubic-bezier(.2,.8,.3,1.4)}
+  body.plateau .training-card.rebond .mission-visage{animation:visage-saute .32s ease-in-out 4 alternate}
+  @keyframes bulle-rebond{0%{transform:rotate(-.6deg) scale(.92)}55%{transform:rotate(1deg) scale(1.05)}100%{transform:rotate(-.6deg) scale(1)}}
+  @keyframes visage-saute{to{transform:translateY(-8px) rotate(6deg)}}
+  body.plateau .training-card.done .mission-next{animation:planche-appel 1.1s ease-in-out .9s infinite}
+  @keyframes planche-appel{0%,100%{filter:brightness(1) drop-shadow(0 0 0 #ffe37a00)}50%{filter:brightness(1.15) drop-shadow(0 0 9px #ffe37a)}}
+  .mission-points li.ici{animation:point-ici 1.2s ease-in-out infinite}
+  @keyframes point-ici{50%{box-shadow:0 0 0 2.5px #d9a548,0 0 0 6px #d9a54850}}
+}
+@media(orientation:landscape) and (max-height:600px){body.plateau .mission-visage{width:46px;height:46px}body.plateau #trainingInstruction{font-size:13px}body.plateau #trainingTitle{font-size:17px}}
+body.plateau #trainingValidated{flex-wrap:wrap;row-gap:6px}
+body.plateau #trainingValidated>span{white-space:nowrap}
