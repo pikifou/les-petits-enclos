@@ -54,11 +54,12 @@ async def main():
         await page.locator('#reset').click();await page.locator('#info .primary').click()
         solution=await page.evaluate('PUZZLES.levels[0].solution')
         for row,col in enumerate(solution):await page.locator(f'[data-cell="{row*4+col}"]').press('Enter')
-        assert await page.locator('#victory').is_visible()
+        # Plus de fenêtre de victoire (tour 79, chaque monde a sa carte) : les animaux sautent de joie, puis la carte s'ouvre.
+        await page.locator('#joie').wait_for(state='visible');assert not await page.locator('#victory').is_visible()
         record=json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'));assert record['completed']==[1]
-        assert await page.locator('#winHeads img').count()==4
-        await page.reload();assert await page.locator('#victory').is_visible()
-        await page.locator('#next').click();assert await page.locator('#number').inner_text()=='2'
+        await page.locator('#carte').wait_for(state='visible',timeout=5000)
+        assert await page.locator('.carte-parc.courant').inner_text()=='2'
+        await page.locator('.carte-parc.courant').click();assert await page.locator('#number').inner_text()=='2'
         # Five chapters, automatic heads, wide and compact layouts.
         for width,height in [(390,844),(360,740),(768,1024)]:
             await page.set_viewport_size({'width':width,'height':height})

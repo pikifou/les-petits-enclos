@@ -42,19 +42,19 @@ async def main():
             assert await recit.is_hidden() and await cine.is_hidden()
             assert json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))['introSeen'] is True
             # 2. Pas d'intro la deuxième fois ; « Revoir le début de l'histoire » la remontre, « Passer » la ferme.
-            await page.locator('#map').click();await page.locator('#home .story').click();await recit.wait_for(state='visible')
+            await page.locator('#map').click();await page.locator('#carteRetour').click();await page.locator('#home .story').click();await recit.wait_for(state='visible')
             await page.locator('.recit-passer').click();assert await recit.is_hidden() and await page.locator('#home').is_visible()
             await page.locator('#continue').click()
             await page.locator('#play').wait_for(state='visible');assert await recit.is_hidden()
             # 2 bis. L'arrivée chez les pandas (une fois), puis le merci quand les vingt parcs sont remplis.
             seed={'version':2,'lang':'fr','current':21,'completed':list(range(1,21)),'introSeen':True}
             await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
-            await page.goto(URL);await page.locator('.world-card').nth(1).click()
+            await page.goto(URL);await page.locator('#homeMondes').click()
             await recit.wait_for(state='visible');assert await page.locator('#recit').get_attribute('data-histoire')=='arrivee-pandas'
             await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-arrivee-pandas.png'))
             await page.locator('.recit-suite').click(force=True);await page.locator('.recit-suite').click(force=True)
             assert await recit.is_hidden() and await page.locator('#carte').is_visible()
-            await page.locator('#carteRetour').click();await page.locator('.world-card').nth(1).click()
+            await page.locator('#carteRetour').click();await page.locator('#homeMondes').click()
             await page.wait_for_timeout(300);assert await recit.is_hidden()
             await page.locator('#carteRetour').click();await page.locator('#home').wait_for(state='visible')
             assert await page.locator('.titre-objet').count()==0  # pas encore de mangeoire : les pandas ne sont pas rangés

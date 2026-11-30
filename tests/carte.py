@@ -18,7 +18,7 @@ async def main():
             page=await ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
             page.set_default_timeout(8000)
             await page.goto(URL)
-            await page.locator('.world-card').nth(1).click()
+            await page.locator('#homeMondes').click()
             assert await page.locator('#carte').is_visible() and not await page.locator('#levels').is_visible()
             assert 'Pandas' in await page.locator('#carteTitre').inner_text()
             assert await page.locator('.carte-parc').count()==20
@@ -51,8 +51,13 @@ async def main():
             await page.evaluate("document.getElementById('language').click()")
             await page.locator('#carteRetour').click()
             assert await page.locator('#home').is_visible() and not await page.locator('#carte').is_visible()
-            # Les autres mondes gardent la liste des niveaux.
-            await page.locator('.world-card').nth(0).click();assert await page.locator('#levels').is_visible()
+            # Les cinq mondes en bas de la carte : on passe de l'un à l'autre ; ceux qui ne sont pas ouverts restent fermés.
+            await page.locator('#homeMondes').click()
+            assert await page.locator('.monde-jeton').count()==5 and await page.locator('.monde-jeton.ici').count()==1
+            assert await page.locator('.monde-jeton:disabled').count()==3
+            await page.locator('.monde-jeton').nth(0).click()
+            assert 'Lucioles' in await page.locator('#carteTitre').inner_text()
+            assert await page.locator('.carte-parc.fait').count()==20
             assert not errors,errors
             await ctx.close()
         await browser.close()

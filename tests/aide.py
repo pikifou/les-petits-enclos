@@ -107,7 +107,7 @@ async def main():
   page=await ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto(URL);await page.locator('#home').wait_for()
   nouveau=await page.evaluate("PUZZLES.levels.find(l=>l.ancien===61).id")
-  assert await page.locator('#total').inner_text()=='4 / 100 enclos rangés',await page.locator('#total').inner_text()
+  assert await page.locator('#total').inner_text()=='4 / 100',await page.locator('#total').inner_text()
   await page.locator('#map').count()
   await page.evaluate("document.getElementById('continue').click()");await page.locator('#board').wait_for()
   d=json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))

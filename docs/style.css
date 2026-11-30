@@ -480,3 +480,45 @@ body:has(#home:not([hidden])) .topbar{position:relative;z-index:2}
   .recit-planche{width:auto;height:min(88dvh,640px)}
   .recit-legende{width:min(40vw,440px)}
 }
+
+/* L'accueil refait (30 novembre, ADR-020) : l'enseigne peinte, la phrase dans une bulle lisible, le bouton pour jouer et
+   trois planchettes (les mondes, l'entraînement, l'histoire). Un seul écran, rien à faire défiler. */
+#home .title h1.titre-logo{margin:0;line-height:0}
+#home .title h1.titre-logo::after{display:none}
+#titreLogo{width:min(86vw,430px);height:auto;filter:drop-shadow(0 6px 6px #5a341840)}
+#home .titre-phrase{display:inline-block;max-width:min(88vw,340px);margin:6px auto 2px;padding:9px 16px 10px;background:#fff7e4;color:#4b3320;text-shadow:none;
+  border-radius:16px 20px 15px 22px;box-shadow:0 2px 0 #e0c48f,0 8px 16px #5a341830;transform:rotate(-1deg);font-size:clamp(15px,4.1vw,18px)}
+.titre-menu{display:flex;justify-content:center;gap:10px;margin:6px auto 0;flex-wrap:wrap}
+.planchette{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:clamp(92px,27vw,118px);min-height:76px;padding:7px 6px 8px;border:0;
+  border-radius:13px 16px 12px 15px;color:#fff6df;font-weight:bold;font-size:14px;line-height:1.05;text-shadow:0 1.5px 0 #4a2d14;cursor:pointer;
+  background-color:#b37a45;background-image:radial-gradient(circle at 9px 8px,#5b3a1e 0 2.2px,transparent 2.8px),radial-gradient(circle at calc(100% - 9px) calc(100% - 8px),#5b3a1e 0 2.2px,transparent 2.8px),var(--grain-bois),linear-gradient(170deg,#ffffff38,#ffffff00 40%,#0000 60%,#00000026);
+  background-size:100% 100%,100% 100%,160px 160px,100% 100%;box-shadow:var(--relief,0 4px 0 #6d4524);margin-bottom:8px}
+.planchette:active{transform:translateY(5px);box-shadow:var(--relief-bas,0 1px 0 #6d4524)}
+.planchette .icone{height:30px;width:auto}
+.planchette-signe{font-size:24px;line-height:30px;color:#ffe9a8;font-weight:normal}
+.planchette small{font-size:11px;font-weight:bold;opacity:.9;min-height:12px}
+.planchette:focus-visible{outline:3px solid #3671a3;outline-offset:3px}
+.titre-menu .training-entry{margin:0 0 8px}
+@media(prefers-reduced-motion:no-preference){.titre-menu{animation:titre-monte .7s .65s cubic-bezier(.3,1.5,.5,1) both}#home .titre-phrase{animation:titre-monte .6s .3s cubic-bezier(.3,1.5,.5,1) both}}
+
+/* Les cinq mondes en bas de la carte : un jeton par monde, la tête de son animal ; celui où l'on est, plus grand. */
+.carte-mondes{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:8px;pointer-events:none}
+.monde-jeton{pointer-events:auto;position:relative;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:#fff3d6;display:grid;place-items:center;
+  box-shadow:inset 0 -3px 0 #e0c48f,0 3px 0 #8a5a30,0 6px 10px #2b1d1050;cursor:pointer}
+.monde-jeton img{width:44px;height:44px;object-fit:contain}
+.monde-jeton small{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:9px;background:#5b3a1e;color:#fff6df;font-size:10px;font-weight:bold;white-space:nowrap}
+.monde-jeton.ici{width:66px;height:66px;box-shadow:0 0 0 4px #e7ba58,inset 0 -3px 0 #e0c48f,0 4px 0 #8a5a30,0 8px 12px #2b1d1060}
+.monde-jeton.ici img{width:54px;height:54px}
+.monde-jeton.range small{background:#3f6b3a}
+.monde-jeton:disabled{cursor:default;filter:grayscale(.85) brightness(.9);opacity:.85}
+.monde-jeton:active:not(:disabled){transform:translateY(3px)}
+@media(orientation:landscape) and (min-aspect-ratio:5/4){.carte-mondes{left:14px;right:auto;top:calc(env(safe-area-inset-top) + 120px);bottom:auto;flex-direction:column;align-items:center;gap:14px}}
+#home{padding-bottom:0}#home .titre-bloc{min-height:0;padding-bottom:12px}
+.titre-menu .planchette{margin:0 0 8px}
+/* Tailles selon l'écran : plus grand sur tablette ; sur un écran bas (téléphone couché), l'enseigne rétrécit et la phrase se cache. */
+#titreLogo{width:min(86vw,430px,calc((100dvh - 330px) * 2.17));min-width:180px}
+@media(min-width:700px) and (min-height:700px){#titreLogo{width:min(70vw,560px,calc((100dvh - 380px) * 2.17))}#home .titre-phrase{font-size:21px;max-width:440px;padding:12px 22px}
+  #home #continue{font-size:22px;min-width:280px;min-height:60px}.planchette{width:150px;min-height:98px;font-size:17px}.planchette .icone{height:40px}.planchette small{font-size:13px}.titre-menu{gap:16px;margin-top:12px}}
+@media(max-height:480px){#home .titre-phrase{display:none}#home #continue{margin:6px auto 8px;min-height:44px;padding:9px 20px}.planchette{min-height:62px;padding:5px}.planchette .icone{height:24px}#titreLogo{width:min(40vw,300px)}}
+.titre-menu{flex-wrap:nowrap;max-width:100%}.titre-menu .planchette{flex:0 1 auto;min-width:0}
+.monde-jeton .jeton-cadenas{position:absolute;bottom:-6px;right:-4px;width:auto;height:24px;filter:drop-shadow(0 2px 2px #2b1d1060)}

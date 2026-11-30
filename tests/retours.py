@@ -80,17 +80,16 @@ async def main():
   await hold(page,0,80);await page.locator('#board').dispatch_event('pointercancel',{'pointerId':1});await page.mouse.up();await page.wait_for_timeout(500)
   assert (await record(page))['records']['1']['errors']==0
   assert await page.locator('#board .cross').count()==0
-  # Finishing shows the victory, without stars; it is kept after a reload, and can be replayed.
+  # Finishing: no window, no stars; the animals jump for joy, then the world map opens (tour 79); the grid can be replayed from the map.
   for cell in [2,4,11,13]:await page.locator(f'[data-cell="{cell}"]').press('Enter')
-  assert await page.locator('#victory').is_visible() and await page.locator('#victory .star').count()==0
+  await page.locator('#joie').wait_for(state='visible');assert not await page.locator('#victory').is_visible() and await page.locator('.star').count()==0
   assert 1 in (await record(page))['completed']
   await page.wait_for_timeout(650)
   await page.screenshot(path=str(OUT/'retour-victoire.png'))
-  await page.reload();assert await page.locator('#victory').is_visible()
-  await page.locator('#replay').click()
-  for cell in [2,4,11,13]:await page.locator(f'[data-cell="{cell}"]').press('Enter')
-  assert await page.locator('#victory').is_visible()
-  await page.locator('#replay').click();await page.locator('#hint').click();await page.locator('#aideRegles').click()
+  await page.locator('#carte').wait_for(state='visible',timeout=5000)
+  await page.locator('.carte-parc.fait').first.click();assert await page.locator('#number').inner_text()=='1'
+  await page.goto(URL+'?level=2');await page.locator('#board').wait_for()
+  await page.locator('#hint').click();await page.locator('#aideRegles').click()
   assert await page.locator('.rule-drawing').count()==4
   await page.screenshot(path=str(OUT/'regles-dessinees.png'))
   await page.locator('#info .primary').click()
