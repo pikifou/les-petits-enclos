@@ -16,6 +16,8 @@ async def main():
         page.set_default_timeout(8000)
         page.on('pageerror',lambda e:errors.append(str(e)))
         await page.goto(URL);await page.locator('#continue').click()
+        # L'arrivée dans le monde (une fois) : on la passe.
+        if await page.locator('#recit').is_visible():await page.locator('.recit-passer').click()
         assert await page.locator('#inventory, .head-choice, #play [aria-pressed]').count()==0
         cell=page.locator('[data-cell="2"]')
         await cell.click();assert await cell.locator('.cross').count()==1

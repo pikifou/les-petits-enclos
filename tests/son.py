@@ -56,7 +56,9 @@ def geste(page, selecteur='h1'):
 
 
 def sauvegarde(fini):
-    return {'version': 2, 'lang': 'fr', 'introSeen': True, 'completed': list(range(1, fini + 1)), 'current': min(fini + 1, 100)}
+    # Les arrivées dans les mondes déjà vues : ce test écoute la musique, pas l'histoire.
+    return {'version': 2, 'lang': 'fr', 'introSeen': True, 'completed': list(range(1, fini + 1)), 'current': min(fini + 1, 100),
+            'recits': ['arrivee-' + m for m in ('lucioles', 'pandas', 'hiboux', 'moutons', 'chats')]}
 
 
 serveur = None
@@ -123,6 +125,7 @@ try:
         verifier(joue(page, 'maison'), 'retour à la carte du monde : la musique de la maison')
         page.click('#carteRetour')
         page.click('#continue')
+        if page.locator('#recit').is_visible(): page.click('.recit-passer')  # l'arrivée chez les chats, une fois
         page.wait_for_selector('#play:not([hidden])')
         verifier(joue(page, 'prairie'), 'niveau 100 depuis l\'accueil : la musique de la prairie')
         page.click('#hint'); page.click('#aideRegles')

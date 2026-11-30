@@ -109,7 +109,9 @@ async def main():
   nouveau=await page.evaluate("PUZZLES.levels.find(l=>l.ancien===61).id")
   assert await page.locator('#total').inner_text()=='4 / 100',await page.locator('#total').inner_text()
   await page.locator('#map').count()
-  await page.evaluate("document.getElementById('continue').click()");await page.locator('#board').wait_for()
+  await page.evaluate("document.getElementById('continue').click()")
+  if await page.locator('#recit').is_visible():await page.locator('.recit-passer').click()  # l'arrivée dans le monde, une fois
+  await page.locator('#board').wait_for()
   d=json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))
   assert d['version']==2 and sorted(d['completed'])==sorted([1,2,3,nouveau]) and 'bestStars' not in d,d
   assert not errors,errors;bilan.append('ancienne partie reprise');await ctx.close()

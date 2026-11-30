@@ -330,7 +330,10 @@
   // Les récompenses qui restent (ADR-015, tour 77) : à la fin d'un monde, un objet pour la ferme-jouet, posé sur la table de
   // l'écran titre. Coordonnées en pixels de l'image titre (1000 x 1792), à une place libre ; l calcule sa largeur.
   // ?objets=tous les montre tous (pour regarder sans finir le monde).
-  const OBJETS=[{monde:'pandas',img:'assets/recit/mangeoire.webp',x:460,y:1230,l:170}];
+  // Les récompenses de chaque monde (tours 77 et 79), posées sur la table de l'écran titre, en coordonnées de l'image titre :
+// x = milieu, y = haut, l = largeur.
+const OBJETS=[{monde:'pandas',img:'assets/recit/mangeoire.webp',x:460,y:1230,l:170},{monde:'lucioles',img:'assets/recit/lanterne.webp',x:640,y:1290,l:70},
+    {monde:'hiboux',img:'assets/recit/nichoir.webp',x:455,y:1385,l:80},{monde:'moutons',img:'assets/recit/moulin.webp',x:630,y:1385,l:85},{monde:'chats',img:'assets/recit/panier.webp',x:800,y:1278,l:100}];
   const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
   function poserObjets() {
     const fond=document.querySelector('.titre-fond');if(!fond||$('home').hidden)return;
@@ -593,7 +596,8 @@
       if(first) { kit?.progress('enclos_termines',completed.size);kit?.progress('dernier_niveau_termine',current);kit?.score('enclos_termines',completed.size,{better:'higher'}); }
       reportState(); kit?.checkpoint('fin-enclos'); tone('win');
       // Les cinq mondes viennent d'être rangés : la fin de l'histoire, puis l'écran de victoire de la grille.
-      if(first&&completed.size===TOTAL&&!paused){cinematic('fin',()=>{if(mode==='play'&&won)showVictory();});return;}
+      // La toute dernière grille : le merci du dernier monde (une fois), puis la fin.
+      if(first&&completed.size===TOTAL&&!paused){raconterUneFois('merci-'+world.id,()=>cinematic('fin',()=>{if(mode==='play'&&won)showVictory();}));return;}
     }
     if(paused) return;
     showVictory();

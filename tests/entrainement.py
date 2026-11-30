@@ -79,7 +79,9 @@ async def main():
   await page.reload();assert await page.locator('#trainingValidated').is_visible();await page.locator('#trainingNext').click()
   assert await page.locator('#trainingCard').is_hidden();assert await page.locator('#board .cell').count()==16
   await page.locator('[data-cell="2"]').dblclick(delay=60);record=(await saved(page))['records']
-  await page.locator('#map').click();await page.locator('#carteRetour').click();await page.locator('#training').click();await page.locator('#map').click();assert (await saved(page))['records']==record
+  await page.locator('#map').click()
+  if await page.locator('#recit').is_visible():await page.locator('.recit-passer').click()
+  await page.locator('#carteRetour').click();await page.locator('#training').click();await page.locator('#map').click();assert (await saved(page))['records']==record
   assert not errors,errors
   # Une ancienne session 3x4 ne doit pas être réinterprétée sur la nouvelle 5x5.
   old=await saved(page);adventure=old['records'];old['training']['version']=3;old['training']['completed']=list(range(16));old['training']['session']={'index':14,'stage':'try','done':False,'state':{'marks':[0,0,0,0,0,1,0,0,0,0,0,0],'heads':[-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1],'selected':-1,'errors':0},'history':[]}

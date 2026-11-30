@@ -7,6 +7,10 @@
   const QUI = {
     berger: { fr: 'Le petit berger', en: 'The little shepherd', visage: 'assets/recit/visage-berger.webp' },
     mamie: { fr: 'Grand-mère Panda', en: 'Grandma Panda', visage: 'assets/recit/mamie-panda.webp' },
+    papi: { fr: 'Grand-père Luciole', en: 'Grandpa Firefly', visage: 'assets/recit/papi-luciole.webp' },
+    chouette: { fr: 'Maman Chouette', en: 'Mother Owl', visage: 'assets/recit/maman-chouette.webp' },
+    brebis: { fr: 'Maman Brebis', en: 'Mother Ewe', visage: 'assets/recit/maman-brebis.webp' },
+    matou: { fr: 'Le vieux Matou', en: 'Old Tomcat', visage: 'assets/recit/vieux-matou.webp' },
   };
   const HISTOIRES = {
     intro: [
@@ -14,6 +18,38 @@
       { video: 'assets/cine/intro.mp4', image: 'assets/recit/histoire-1.webp' },
       { image: 'assets/recit/histoire-1.webp', fr: 'Oh non ! Les barrières de la petite ferme se sont ouvertes. Tous les animaux se sont échappés !', en: 'Oh no! The gates of the little farm came open. All the animals ran away!' },
       { image: 'assets/recit/histoire-2.webp', qui: 'berger', fr: 'Ils sont partis dans les cinq mondes. Tu m’aides à ramener chacun dans son enclos ?', en: 'They ran off into the five worlds. Will you help me bring each one back to its enclosure?' },
+    ],
+    // Les quatre autres mondes (tour 79) : l'arrivée (une page pour les lucioles, qui suivent l'intro), puis le merci.
+    'arrivee-lucioles': [
+      { image: 'assets/recit/lucioles-arrivee.webp', qui: 'berger', fr: 'Les lucioles se sont cachées dans le bois. Trouvons une place pour chacune !', en: 'The fireflies hid in the woods. Let’s find a place for each one!' },
+    ],
+    'merci-lucioles': [
+      { image: 'assets/recit/lucioles-merci.webp', fr: 'Toutes les lucioles sont rentrées dans leur enclos !', en: 'All the fireflies are back in their enclosure!' },
+      { image: 'assets/recit/lucioles-merci.webp', qui: 'papi', fr: 'Merci, petit berger ! Voici une lanterne, pour éclairer ta ferme.', en: 'Thank you, little shepherd! Here is a lantern to light up your farm.' },
+    ],
+    'arrivee-hiboux': [
+      { image: 'assets/recit/hiboux-arrivee.webp', fr: 'Les hiboux se sont envolés sur les îles de nuages. Il y en a partout !', en: 'The owls flew off to the cloud islands. They are everywhere!' },
+      { image: 'assets/recit/hiboux-arrivee.webp', qui: 'berger', fr: 'Trouvons une place pour chaque hibou. Chaque grille finie en ramène dans le grand enclos.', en: 'Let’s find a place for every owl. Each puzzle you finish brings some back to the big enclosure.' },
+    ],
+    'merci-hiboux': [
+      { image: 'assets/recit/hiboux-merci.webp', fr: 'Tous les hiboux sont rentrés dans leur enclos !', en: 'All the owls are back in their enclosure!' },
+      { image: 'assets/recit/hiboux-merci.webp', qui: 'chouette', fr: 'Merci, petit berger ! Voici un nichoir, pour ta ferme.', en: 'Thank you, little shepherd! Here is a birdhouse for your farm.' },
+    ],
+    'arrivee-moutons': [
+      { image: 'assets/recit/moutons-arrivee.webp', fr: 'Les moutons se sont dispersés dans la prairie. Il y en a partout !', en: 'The sheep wandered all over the meadow. They are everywhere!' },
+      { image: 'assets/recit/moutons-arrivee.webp', qui: 'berger', fr: 'Trouvons une place pour chaque mouton. Chaque grille finie en ramène dans le grand enclos.', en: 'Let’s find a place for every sheep. Each puzzle you finish brings some back to the big enclosure.' },
+    ],
+    'merci-moutons': [
+      { image: 'assets/recit/moutons-merci.webp', fr: 'Tous les moutons sont rentrés dans leur enclos !', en: 'All the sheep are back in their enclosure!' },
+      { image: 'assets/recit/moutons-merci.webp', qui: 'brebis', fr: 'Merci, petit berger ! Voici un petit moulin, pour ta ferme.', en: 'Thank you, little shepherd! Here is a little windmill for your farm.' },
+    ],
+    'arrivee-chats': [
+      { image: 'assets/recit/chats-arrivee.webp', fr: 'Les chats se sont cachés dans le jardin. Il y en a partout !', en: 'The cats hid in the garden. They are everywhere!' },
+      { image: 'assets/recit/chats-arrivee.webp', qui: 'berger', fr: 'Trouvons une place pour chaque chat. Chaque grille finie en ramène dans le grand enclos.', en: 'Let’s find a place for every cat. Each puzzle you finish brings some back to the big enclosure.' },
+    ],
+    'merci-chats': [
+      { image: 'assets/recit/chats-merci.webp', fr: 'Tous les chats sont rentrés dans leur enclos !', en: 'All the cats are back in their enclosure!' },
+      { image: 'assets/recit/chats-merci.webp', qui: 'matou', fr: 'Merci, petit berger ! Voici un panier tout doux, pour ta ferme.', en: 'Thank you, little shepherd! Here is a soft basket for your farm.' },
     ],
     'arrivee-pandas': [
       { image: 'assets/recit/pandas-arrivee.webp', fr: 'Les pandas se sont sauvés dans la vallée des bambous. Il y en a partout !', en: 'The pandas ran off into the bamboo valley. They are everywhere!' },

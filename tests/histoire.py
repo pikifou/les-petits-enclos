@@ -38,6 +38,10 @@ async def main():
             await page.locator('.recit-suite').click(force=True)
             assert 'berger' in await page.locator('.recit-qui').inner_text()
             await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-intro-2.png'))
+            await page.locator('.recit-suite').click(force=True)
+            # Puis l'arrivée chez les lucioles (tour 79), une page, et la grille 1.
+            await page.wait_for_function("document.querySelector('#recit').dataset.histoire==='arrivee-lucioles'")
+            await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-arrivee-lucioles.png'))
             await page.locator('.recit-suite').click(force=True);await page.locator('#play').wait_for(state='visible')
             assert await recit.is_hidden() and await cine.is_hidden()
             assert json.loads(await page.evaluate(f'localStorage.getItem("{KEY}")'))['introSeen'] is True
@@ -57,7 +61,8 @@ async def main():
             await page.locator('#carteRetour').click();await page.locator('#homeMondes').click()
             await page.wait_for_timeout(300);assert await recit.is_hidden()
             await page.locator('#carteRetour').click();await page.locator('#home').wait_for(state='visible')
-            assert await page.locator('.titre-objet').count()==0  # pas encore de mangeoire : les pandas ne sont pas rangés
+            assert await page.locator('.titre-objet[data-objet=pandas]').count()==0  # pas encore de mangeoire : les pandas ne sont pas rangés
+            assert await page.locator('.titre-objet[data-objet=lucioles]').count()==1  # la lanterne : les lucioles sont rangées
             seed={'version':2,'lang':'fr','current':40,'completed':list(range(1,40)),'introSeen':True,'recits':['arrivee-pandas']}
             await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
             await page.goto(URL+'?level=40');await page.locator('#play').wait_for(state='visible')
@@ -78,6 +83,10 @@ async def main():
             await page.evaluate(f"sessionStorage.setItem('testseed',{json.dumps(json.dumps(seed))})")
             await page.goto(URL+'?level=100');await page.locator('#play').wait_for(state='visible')
             await solve(page,100)
+            # Le merci du dernier monde (les chats), puis la fin.
+            await recit.wait_for(state='visible',timeout=8000);assert await page.locator('#recit').get_attribute('data-histoire')=='merci-chats'
+            await page.wait_for_timeout(700);await page.screenshot(path=str(OUT/f'{name}-merci-chats.png'))
+            await page.locator('.recit-suite').click(force=True);await page.locator('.recit-suite').click(force=True)
             await cine.wait_for(state='visible')
             await page.wait_for_timeout(2500)
             await page.screenshot(path=str(OUT/f'{name}-fin-video.png'))
