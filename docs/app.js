@@ -122,7 +122,9 @@
   let saved;
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
-  let lang = ['fr','en'].includes(saved.lang) ? saved.lang : navigator.language.startsWith('fr') ? 'fr' : 'en';
+  // La langue : plus de bouton (Julien, 30 novembre) ; celle de l'appareil, ou ?lang=fr / ?lang=en dans l'adresse.
+  const langAdresse=new URLSearchParams(location.search).get('lang');
+  let lang = ['fr','en'].includes(langAdresse) ? langAdresse : ['fr','en'].includes(saved.lang) ? saved.lang : navigator.language.startsWith('fr') ? 'fr' : 'en';
   // Le son se règle dans Ludiworld (kit 0.5) : musique et bruitages allumés au départ. L'ancien « sound » de la sauvegarde ne compte plus.
   let son = {musique:true,bruitages:true,voix:true}, current = 1, state, level, world, history = [], gesture = null, pendingTap = null;
   // 100 grilles (5 mondes de 20). Une partie de l'ancien jeu (200 grilles, sauvegarde version 1) garde les grilles
@@ -840,6 +842,8 @@ const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
   kit?.onWrapUp(()=>{wrapping=true;if(training?.done){$('trainingNext').hidden=true;kit.checkpoint('fin-mission');}else if(won){$('next').hidden=true;kit.checkpoint('fin-enclos');}});
   $('pause').addEventListener('cancel',event=>event.preventDefault());
   $('aide').addEventListener('close',()=>{aide=null;marquesAide();clearRuleSheet();});$('info').addEventListener('close',clearRuleSheet);
+  // La phrase de l'accueil se lit à voix haute quand on la touche (grille commune).
+  document.querySelector('#home .titre-phrase').onclick=e=>dire(e.currentTarget.textContent);
   $('aideOk').onclick=fermerAide;$('aideRegles').onclick=()=>{fermerAide();help();};
   $('aideTexte').onclick=()=>dire([$('aideAvant').hidden?'':$('aideAvant').textContent,$('aidePhrase').textContent,$('aidePourquoi').hidden?'':$('aidePourquoi').textContent].join(' ').trim());
   window.addEventListener('resize',()=>{caler();if(training)requestAnimationFrame(positionGuide);requestAnimationFrame(dessinerClotures);if(document.body.classList.contains('rule-visible'))requestAnimationFrame(fitRuleSheet);requestAnimationFrame(placerAide);requestAnimationFrame(poserObjets);});

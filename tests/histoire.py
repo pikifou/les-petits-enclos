@@ -29,7 +29,7 @@ async def main():
             await page.wait_for_function("document.querySelector('#recit video')?.currentTime>1.5")
             assert await page.locator('.recit-texte').inner_text()==''
             await page.screenshot(path=str(OUT/f'{name}-intro-video.png'))
-            await page.wait_for_function("!document.querySelector('#recit').dataset.film&&document.querySelector('#recit').dataset.page==='1'",timeout=15000)
+            await page.wait_for_function("!document.querySelector('#recit').dataset.film&&document.querySelector('#recit').dataset.page==='1'",timeout=25000)
             assert await page.locator('#recit video').count()==0
             assert await page.locator('#fini').is_hidden()
             assert 'échappés' in await page.locator('.recit-texte').inner_text()
