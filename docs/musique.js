@@ -81,7 +81,7 @@
   root.document?.addEventListener('visibilitychange', maj);
 
   root.EnclosMusique = {
-    // Le morceau de l'écran : 'maison', 'bois', 'pandas' ou 'prairie'.
+    // Le morceau de l'écran : 'maison', 'bois' (l'entraînement) ou celui d'un monde ('lucioles', 'pandas', 'hiboux', 'moutons', 'chats').
     jouer(nom) { voulue = nom; maj(); },
     // Le réglage « musique » de Ludiworld.
     activer(oui) { active = !!oui; maj(); },

@@ -240,6 +240,11 @@
     } else node.innerHTML='<span class="success-ring"></span>'+Array.from({length:8},(_,i)=>`<i class="spark" style="--angle:${i*45}deg;--distance:${rect.width*.45}px"></i>`).join('');
     $('effects').append(node);effectTimers.push(setTimeout(()=>node.remove(),kind==='error'?700:600));
   }
+  // Juiciness (tour 79) : un animal posé, et tout son enclos s'illumine un instant.
+  function enclosContent(cell){
+    if(reducedMotion)return;const z=level.regions[cell];
+    $('board').querySelectorAll('.cell').forEach((b,i)=>{if(level.regions[i]===z){b.classList.remove('enclos-joie');void b.offsetWidth;b.classList.add('enclos-joie');effectTimers.push(setTimeout(()=>b.classList.remove('enclos-joie'),700));}});
+  }
   function performAnimal(cell,before,length) {
     if(training&&!trainingGate('animal',cell))return;
     const head=state.selected,result=training?Training.place(training.index,level,state,cell,S):S.place(level,state,cell,Logic);
@@ -249,7 +254,7 @@
       effect(cell,'error',head);tone('error');
       try { navigator.vibrate?.(35); } catch { /* Haptics are optional. */ }
       refuser(cell,result.rule);
-    } else if(result.kind==='placed') {if(!won&&!training?.done)tone();}
+    } else if(result.kind==='placed') {if(!won&&!training?.done)tone();enclosContent(cell);}
     else if(result.kind==='removed') {tone('mark');}
     else if(result.kind==='full')feedback('neutral',t('allUsed'));
     if(result.kind!=='error')apresGeste();
@@ -273,13 +278,13 @@
     });
   }
   // Une musique par écran : la maison pour l'accueil, la carte et l'histoire ; un monde qui a sa musique (les pandas, tour 76) la joue ;
-  // sinon le bois pour les mondes 1 et 2 et l'entraînement, la prairie pour les mondes 3 à 5.
-  const MUSIQUE_MONDE={pandas:'pandas'};
+  // chaque monde a la sienne (tours 76 et 79) ; l'entraînement garde le bois.
+  const MUSIQUE_MONDE={lucioles:'lucioles',pandas:'pandas',hiboux:'hiboux',moutons:'moutons',chats:'chats'};
   // La vidéo de l'intro a son propre son (musique et bruitages) : elle sonne si l'un des deux est allumé, et la musique se tait pendant.
   function filmSonore(){return !!(son.musique||son.bruitages);}
   function music() {
     if(window.EnclosRecit?.film()&&filmSonore()){window.EnclosMusique?.jouer(null);return;}
-    const tune=!$('cine').hidden||window.EnclosRecit?.ouvert()||mode!=='play'?'maison':(!training&&MUSIQUE_MONDE[world.id])||(worlds.indexOf(world)<2?'bois':'prairie');
+    const tune=!$('cine').hidden||window.EnclosRecit?.ouvert()||mode!=='play'?'maison':(!training&&MUSIQUE_MONDE[world.id])||'bois';
     window.EnclosMusique?.jouer(tune);
   }
   function backdrop(w) {
@@ -334,7 +339,8 @@
 // x = milieu, y = haut, l = largeur.
 const OBJETS=[{monde:'pandas',img:'assets/recit/mangeoire.webp',x:460,y:1230,l:170},{monde:'lucioles',img:'assets/recit/lanterne.webp',x:640,y:1290,l:70},
     {monde:'hiboux',img:'assets/recit/nichoir.webp',x:455,y:1385,l:80},{monde:'moutons',img:'assets/recit/moulin.webp',x:630,y:1385,l:85},{monde:'chats',img:'assets/recit/panier.webp',x:800,y:1278,l:100}];
-  const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
+  let objetsVus;try{objetsVus=new Set(JSON.parse(localStorage.getItem(KEY+'.objets')||'[]'));}catch{objetsVus=new Set();}
+const tousLesObjets=new URLSearchParams(location.search).get('objets')==='tous';
   function poserObjets() {
     const fond=document.querySelector('.titre-fond');if(!fond||$('home').hidden)return;
     const W=fond.offsetWidth,H=fond.offsetHeight,paysage=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches;
@@ -344,7 +350,9 @@ const OBJETS=[{monde:'pandas',img:'assets/recit/mangeoire.webp',x:460,y:1230,l:1
       const i=worlds.findIndex(w=>w.id===o.monde),gagne=tousLesObjets||Array.from({length:PAR_MONDE},(_,n)=>i*PAR_MONDE+n+1).every(id=>completed.has(id));
       let im=fond.querySelector(`[data-objet="${o.monde}"]`);
       if(!gagne){if(im)im.remove();return;}
-      if(!im){im=document.createElement('img');im.className='titre-objet';im.dataset.objet=o.monde;im.src=o.img;im.alt='';fond.append(im);}
+      if(!im){im=document.createElement('img');im.className='titre-objet';im.dataset.objet=o.monde;im.src=o.img;im.alt='';fond.append(im);
+          // Une récompense qu'on voit pour la première fois tombe sur la table (une fois).
+          if(!tousLesObjets&&!objetsVus.has(o.monde)){objetsVus.add(o.monde);try{localStorage.setItem(KEY+'.objets',JSON.stringify([...objetsVus]));}catch{/* rien */}if(!reducedMotion)im.classList.add('nouveau');}}
       Object.assign(im.style,{left:ox+(o.x-o.l/2)*k+'px',top:oy+o.y*k+'px',width:o.l*k+'px'});
     });
   }

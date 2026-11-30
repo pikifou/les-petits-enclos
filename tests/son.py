@@ -115,8 +115,8 @@ try:
 
         print('Chaque monde, et la fin')
         ctx, page = nouvelle(sauvegarde(99))
-        for niveau, nom, monde in [(1, 'bois', 'Bois des Lucioles'), (21, 'pandas', 'Vallée des Pandas'), (41, 'prairie', 'Îles des Hiboux'),
-                                   (61, 'prairie', 'Prairie des Moutons'), (81, 'prairie', 'Jardin des Chats')]:
+        for niveau, nom, monde in [(1, 'lucioles', 'Bois des Lucioles'), (21, 'pandas', 'Vallée des Pandas'), (41, 'hiboux', 'Îles des Hiboux'),
+                                   (61, 'moutons', 'Prairie des Moutons'), (81, 'chats', 'Jardin des Chats')]:
             page.goto(URL + f'?level={niveau}')
             page.wait_for_selector('#play:not([hidden])')
             geste(page, '.brand')
@@ -127,10 +127,10 @@ try:
         page.click('#continue')
         if page.locator('#recit').is_visible(): page.click('.recit-passer')  # l'arrivée chez les chats, une fois
         page.wait_for_selector('#play:not([hidden])')
-        verifier(joue(page, 'prairie'), 'niveau 100 depuis l\'accueil : la musique de la prairie')
+        verifier(joue(page, 'chats'), 'niveau 100 depuis l\'accueil : la musique des chats')
         page.click('#hint'); page.click('#aideRegles')
         page.wait_for_selector('#info[open]')
-        verifier(joue(page, 'prairie', 1500), 'une fenêtre ouverte (les règles) ne coupe pas la musique')
+        verifier(joue(page, 'chats', 1500), 'une fenêtre ouverte (les règles) ne coupe pas la musique')
         page.keyboard.press('Escape')
         ctx.close()
         ctx, page = nouvelle(sauvegarde(100))
@@ -146,7 +146,7 @@ try:
         page.goto(URL + '?level=1')
         page.wait_for_selector('#play:not([hidden])')
         geste(page, '.brand')
-        joue(page, 'bois')
+        joue(page, 'lucioles')
         page.evaluate('__sonsJoues.splice(0)')
         page.locator('#board .cell').nth(5).click()
         page.wait_for_timeout(300)
@@ -165,7 +165,7 @@ try:
         page.wait_for_timeout(300)
         verifier(page.evaluate('__sonsJoues.splice(0)') == [], 'bouton bruitages : plus de bruitage')
         page.click('#music')
-        verifier(joue(page, 'bois'), 'bruitages coupés : la musique revient seule avec son bouton')
+        verifier(joue(page, 'lucioles'), 'bruitages coupés : la musique revient seule avec son bouton')
         verifier(json.loads(page.evaluate("localStorage.getItem('ludi.v1.son')")) == {'musique': True, 'bruitages': False, 'voix': True},
                  'ouvert seul : le réglage est gardé par le kit sur l\'appareil (ludi.v1.son)')
         page.reload()
@@ -175,11 +175,11 @@ try:
         page.click('#sfx')
         print('Jeu caché, puis revenu')
         geste(page, '.brand')
-        joue(page, 'bois')
+        joue(page, 'lucioles')
         page.evaluate("Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange'))")
         verifier(muette(page), 'jeu caché : la musique s\'arrête')
         page.evaluate("Object.defineProperty(document, 'hidden', {value: false, configurable: true}); document.dispatchEvent(new Event('visibilitychange'))")
-        verifier(joue(page, 'bois'), 'jeu revenu : la musique reprend')
+        verifier(joue(page, 'lucioles'), 'jeu revenu : la musique reprend')
         ctx.close()
 
         print('Une vieille sauvegarde avec sound: false')
@@ -260,7 +260,7 @@ addEventListener('message', e => {
           for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) out.push(new URL(r.url).pathname);
           return out; })()""")
         musiques = sorted(p.rsplit('/', 1)[-1] for p in en_cache if '/musique/' in p)
-        verifier(musiques == ['bois.mp3', 'maison.mp3', 'pandas.mp3', 'prairie.mp3'], f'les quatre musiques sont dans le cache hors ligne ({musiques})')
+        verifier(musiques == ['bois.mp3', 'chats.mp3', 'hiboux.mp3', 'lucioles.mp3', 'maison.mp3', 'moutons.mp3', 'pandas.mp3'], f'les sept musiques sont dans le cache hors ligne ({musiques})')
         verifier(any(p.endswith('/musique.js') for p in en_cache), 'musique.js est dans le cache')
         ctx.set_offline(True)
         page.reload()
